@@ -5,6 +5,7 @@ import { distanceFor } from "../lib/distances.js";
 import { calculateBudget, costBreakdown, costLines, employerGap, HOME_SIZES, MOVE_TYPES, pickAllowed, RESERVE_WEEKS, savingsTips } from "../lib/calculator.js";
 import { createFunnel } from "../lib/calculator-analytics.js";
 import { buildEstimateEmail } from "../lib/estimate-email.js";
+import { buildEmployerRequest } from "../lib/employer-coverage.js";
 
 const form = document.querySelector("#calculator");
 const ids = ["fromState","toState","distance","size","type","travel","housing","setup","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"];
@@ -547,6 +548,37 @@ fields.toState?.addEventListener("change", applyStateDistance);
 routeGuideLink?.addEventListener("click", () => track("route_guide_clicked"));
 
 reset?.addEventListener("click", resetCalculator);
+
+const employerCoverageFields = [...document.querySelectorAll("[data-employer-coverage]")];
+const employerRequestText = document.querySelector("#employerRequestText");
+const employerRequestStatus = document.querySelector("#employerRequestStatus");
+const generateEmployerRequest = document.querySelector("#generateEmployerRequest");
+const copyEmployerRequest = document.querySelector("#copyEmployerRequest");
+
+generateEmployerRequest?.addEventListener("click", () => {
+  const statuses = Object.fromEntries(employerCoverageFields.map(field => [field.dataset.employerCoverage, field.value]));
+  const from = stateData.states[fields.fromState.value]?.name ?? fields.fromState.value;
+  const to = stateData.states[fields.toState.value]?.name ?? fields.toState.value;
+  const route = fields.fromState.value === fields.toState.value ? `within ${from}` : `${from} to ${to}`;
+  if (employerRequestText) employerRequestText.value = buildEmployerRequest(statuses, route);
+  if (employerRequestStatus) employerRequestStatus.textContent = "Draft generated. Review and edit it before copying.";
+});
+
+copyEmployerRequest?.addEventListener("click", async () => {
+  const message = employerRequestText?.value ?? "";
+  if (!message.trim()) {
+    if (employerRequestStatus) employerRequestStatus.textContent = "Generate the message first.";
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(message);
+    if (employerRequestStatus) employerRequestStatus.textContent = "Message copied. Review it before sending.";
+  } catch {
+    employerRequestText?.focus();
+    employerRequestText?.select();
+    if (employerRequestStatus) employerRequestStatus.textContent = "Clipboard access is unavailable. The message is selected so you can copy it manually.";
+  }
+});
 
 const shareUrl = () => {
   const params = new URLSearchParams();
