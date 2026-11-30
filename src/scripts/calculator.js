@@ -535,8 +535,15 @@ form?.addEventListener("submit", event => {
 
 // Capture phase so the interaction is recorded before the field handlers run
 // calculate(), which lets the first valid estimate count as a funnel step.
-form?.addEventListener("input", () => funnel.interaction(), true);
-form?.addEventListener("change", () => funnel.interaction(), true);
+const isEmployerDraftInteraction = event =>
+  event.target?.closest?.("[data-employer-coverage], #employerRequestText");
+
+form?.addEventListener("input", event => {
+  if (!isEmployerDraftInteraction(event)) funnel.interaction();
+}, true);
+form?.addEventListener("change", event => {
+  if (!isEmployerDraftInteraction(event)) funnel.interaction();
+}, true);
 
 fields.fromState?.addEventListener("change", applyStateDistance);
 fields.toState?.addEventListener("change", applyStateDistance);
