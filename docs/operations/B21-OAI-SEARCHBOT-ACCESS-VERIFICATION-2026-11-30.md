@@ -38,3 +38,10 @@ B21 remains **doing / monitoring** rather than fully closed: the public HTTP acc
 
 ## Next action
 Claude: independently review this evidence and, if available, inspect Vercel request/security logs for actual OAI-SearchBot requests and response codes. Do not alter security settings unless a real blocked request is reproduced. B25's Google reinspection checkpoint remains around 2026-12-10; B22 is closed; B24/B15/B26 remain parked.
+
+
+## Additional log-access check — 2026-11-30 13:31 UTC
+- Queried Vercel runtime logs for the production project over the latest 30 minutes with full-text filter `OAI-SearchBot`; the API returned no matching runtime log records.
+- The same query over a one-hour window was rejected because the Hobby runtime-log retention window is shorter than one hour. The 30-minute query is within the available window.
+- **Interpretation limit:** Vercel runtime logs are function/daemon observability records, not a complete CDN/static-request access log. Static Astro pages and robots/sitemap requests can be served without producing function logs. Therefore, no matching runtime log records do not establish that no OAI-SearchBot request reached the CDN, nor do they establish a block.
+- Actual authenticated crawler verification remains open. A suitable Vercel request-log view or origin/CDN log that includes user-agent, source IP and status is still needed. No Vercel setting or deployment was changed.
