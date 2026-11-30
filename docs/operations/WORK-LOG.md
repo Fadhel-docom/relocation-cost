@@ -3047,6 +3047,6 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 - Added a user-triggered employer request draft listing only not-covered and not-sure categories, with editable textarea and copy action. The text asks for written confirmation of coverage limits, payment method/timing, receipts/deadlines and repayment terms; it includes no amounts and does not infer category-level inclusion in the employer gap.
 - Coverage statuses/draft are not part of calculator share parameters, saved-input localStorage, analytics, print or email payloads. No server send/storage.
 - No gross-up, tax rate/math, new page, price/formula/coefficient change, employer-gap change or deployment.
-- Added pure message-builder module and tests, including coverage against every existing `costLines()` category. Full validation awaits GitHub Actions on the PR; no local test/build claim.
+- Added pure message-builder module and tests, including coverage against every existing `costLines()` category. GitHub Actions `Validate calculator and site` passed (tests + production build); `Build` passed `npm test`, `npm run build` and `verify-seo.mjs`; Vercel preview reached READY. Rendered-page workflow was cancelled during Playwright browser setup before page checks, so no rendered-browser pass is claimed.
 - Implementation report: `docs/operations/B28-EMPLOYER-OFFER-STEP-2-IMPLEMENTATION-2026-11-30.md`.
 - **Claude next:** review one PR once and return ACCEPT / ACCEPT WITH SMALL FIX / REJECT. Do not merge until Claude review.
