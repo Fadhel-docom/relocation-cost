@@ -1,12 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { EMPLOYER_COVERAGE_CATEGORIES, buildEmployerRequest } from "./employer-coverage.js";
+import { costLines } from "./calculator.js";
 
 test("coverage categories map to the existing calculator cost sections", () => {
   assert.deepEqual(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => key), [
     "move", "travel", "housing", "setup", "extras", "fuel", "insurance",
     "packing", "equipment", "utilities", "storage", "tips", "specialty", "access",
   ]);
+});
+
+test("every existing user-entered cost line has a coverage category", () => {
+  const values = Object.fromEntries(EMPLOYER_COVERAGE_CATEGORIES.filter(({ key }) => key !== "move").map(({ key }) => [key, 1]));
+  const existingKeys = costLines(values).map(({ key }) => key);
+  const coverageKeys = new Set(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => key));
+  for (const key of existingKeys) assert.ok(coverageKeys.has(key), `missing coverage category for ${key}`);
 });
 
 test("request lists only categories marked not covered or not sure", () => {
