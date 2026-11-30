@@ -1115,3 +1115,47 @@ The existing B22 competitor report remains current. moveBuddha's publicly stated
 Review PR #309 as one consolidated B22 package: companion competitor report, live verification report, and operations updates. Independently reproduce the flow, check the remaining QA gaps, and return one verdict: ACCEPT / ACCEPT WITH SMALL FIX / REJECT. If a reproducible visitor-facing defect exists, make only the smallest justified correction on this same PR branch and document before/after evidence. If none, recommend closing B22 with the remaining limitations. Do not create exploratory PRs, reopen B24/B15/B26, change pricing/formulas/coefficients, or disturb B25's Dec 10 checkpoint.
 
 **Reports:** `docs/operations/B22-CORE-CALCULATOR-COMPETITIVE-RECHECK-2026-11-28.md`; `docs/operations/B22-LIVE-VERIFICATION-AND-CLAUDE-HANDOFF-2026-11-28.md`.
+
+
+## ChatGPT — B25 GSC follow-up and search-intent diagnosis | 2026-11-30 12:52 UTC
+
+**Scope:** B25 only. Re-read the full operations rules, value-before-publishing policy, WORK-LOG and BACKLOG. Continued from the Nov 28 checkpoint using the newly connected OpenSEO Search Console property and an independent direct Search Console connector. No production changes.
+
+### Current Google Search Console evidence
+
+Property: `https://relocation-cost-psi.vercel.app/`.
+
+- Final GSC data, 2026-08-27 through 2026-11-27: 801 impressions and 1 click in the page/country/device aggregates. Page rows account for the one click on `/moving-cost/co-to-wa/` (6 impressions, avg position 18.5).
+- Homepage: 660 impressions, 0 clicks, avg position 44.1 over the three-month period.
+- Last 28 days (2026-10-31..2026-11-27): 640 page impressions, 1 click; previous 28 days (2026-10-03..2026-10-30): 167 impressions, 0 clicks. Homepage impressions rose from 130 to 530 and average position improved from 56.6 to 41.0, but still no homepage clicks. This is a strong visibility increase, not evidence of a CTR improvement or stable ranking.
+- Current 28-day query rows: `relocation package calculator` 80 impressions / avg position 30.7; `relocation expenses calculator` 43 / 31.6; `calculate relocation costs` 35 / 40.6; `calculating relocation costs` 32 / 44.9; `relocation tools calculator` 34 / 38.6; `relocation expenses estimate` 29 / 47.3; `relocation compensation calculator` 26 / 49.6. All query rows returned 0 clicks; the page aggregate has one click, so do not attribute that click to a query.
+- Three-month query+page sample maps `relocation package calculator` (104 impressions / position 33.6) and `relocation expenses calculator` (50 / 33.5) to the homepage, not the dedicated calculator. This is consistent with the calculator not yet being in Google's indexed URL set; it is not a reason to rewrite homepage copy.
+- Three near-ranking query rows (positions 5–20) have tiny samples: `moving companies colorado to washington` (2 impressions / 12.5), `moving out of alaska cost calculator` (3 / 14.7), and `relocation expense calculator` (1 / 17). No new page or keyword expansion is justified from these samples.
+
+### Fresh URL Inspection — 2026-11-30
+
+Ten priority URLs inspected. Google returned:
+- `URL is unknown to Google`: `/calculator/`, `/methodology/`, `/moving-cost/`, `/moving-cost/cities/`, `/guides/employer-relocation-package/`.
+- `Submitted and indexed`: homepage, `/moving-cost/co-to-wa/`, `/moving-cost/ca-to-tx/`, and `/guides/moving-cost/` (trailing slash).
+- `/guides/moving-cost` (without slash) is an alternate URL correctly canonicalized to `/guides/moving-cost/`; do not treat it as a second indexing failure.
+- The indexed `co-to-wa` route inspection lists `/moving-cost/` as a referring URL; the indexed `ca-to-tx` inspection lists `/calculator/` as a referring URL. This does not override the current inspection verdicts for those source URLs and is not proof that Google has indexed them.
+- A direct second Search Console connector independently confirmed `/calculator/` and `/moving-cost/` as unknown to Google. Both responses have neutral verdict and unspecified robots, fetch and indexing states; neither proves a block, fetch failure or content rejection.
+
+### Sitemap and source review
+
+- Direct Search Console sitemap inventory: `sitemap-0.xml` has 115 submitted, 0 errors, 0 warnings, not pending; last downloaded 2026-11-24 16:49 UTC. Sitemap index has 115 submitted, 0 errors, 0 warnings; last downloaded 2026-11-20. The returned `indexed=0` field is deprecated; do not use it as site-wide indexed count.
+- Read current `astro.config.mjs`, `public/robots.txt`, `src/pages/index.astro` and `src/pages/calculator.astro` on main. Astro sitemap integration and `trailingSlash: always` are configured; robots allows all and declares the sitemap index. Homepage title/description already explicitly cover US moving cost and relocation-package calculator intent; homepage links to `/calculator/` in the quick-start form, CTA and supporting copy. Calculator page has a self URL in WebApplication and BreadcrumbList structured data and a specific moving-cost/employer-package title/description.
+- No concrete canonical, robots, sitemap or missing-homepage-link defect found in source. No title rewrite, mass internal-link change, new page, sitemap resubmission or production code change is justified by current evidence.
+
+### Decision and next action
+
+1. Keep B25 P0 open. The main problem remains a Google discovery/exploration gap for the calculator and key hubs, not a confirmed technical block. Preserve the current homepage intent and copy while the calculator is unindexed.
+2. Do not resubmit the unchanged sitemap: it was downloaded recently and reports zero errors/warnings.
+3. Do not use Google's Indexing API for these pages: Google's published eligibility is limited to pages with `JobPosting` or `BroadcastEvent` embedded in `VideoObject`; ordinary calculator and guide pages are not eligible. See https://developers.google.com/search/apis/indexing-api/v3/quickstart and https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl.
+4. Current API tools support URL Inspection and sitemap reads, but do not expose the Search Console UI's `Request indexing` action or the Page indexing reason-group/Crawl Stats reports. A browser automation connection was not active, so no UI request was made. Do not claim indexing was requested.
+5. **Claude handoff:** use the authenticated Search Console UI (if available) to run a live URL test on `/calculator/`, `/moving-cost/`, `/moving-cost/cities/`, `/methodology/`, and `/guides/employer-relocation-package/`. If live test confirms HTTP 200, allowed crawling, indexable content and expected canonical, submit one UI `Request indexing` per priority URL and record the exact result; otherwise report the precise live-test blocker and do not submit. Also obtain the current Page indexing reason table and Crawl Stats host-availability evidence if the UI exposes them. Do not change production source without a reproduced defect.
+6. After any successful request or verified fix, re-inspect in GSC after Google has had time to crawl; do not equate request acceptance with indexing.
+
+**Tests/changes:** read-only GSC, URL Inspection, sitemap inventory and repository source review. No code, content, metadata, canonical, robots, prices, formulas, route data, sitemap, deployment or IndexNow changes. No application build required. Direct browser fetch via web reader failed with cache miss; the live GSC UI test was not available in the current connection.
+
+**Evidence:** GSC property and date ranges above; OpenSEO project performance and URL Inspection; direct Search Console sitemap + URL Inspection connector; repository source files on `main`; Google documentation links above.
