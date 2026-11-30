@@ -59,3 +59,36 @@ Please review this consolidated PR as one package:
 - Documentation-only package; no production source, prices, formulas, routes, sitemap, firewall, deployment protection or environment variables changed.
 - Existing PR #311 render-check reported 56 page views/scenarios with zero problems; no application source changed in this package, so no new build was required.
 - This package supersedes separate documentation PR #310 by including its B25 findings in PR #311. The older PR should be closed as superseded after confirming the consolidated PR contains the same evidence.
+
+
+## 6. Draft B19 prompt bank for Claude's review (not saved to OpenSEO)
+
+The following neutral prompts cover the product's defensible user jobs. They are proposals only; they have not been added to a tracker and no paid run is authorized.
+
+### Topic A — estimating a U.S. move
+1. How can I estimate the cost of moving from one U.S. state to another?
+2. What information matters most when estimating an interstate household move?
+3. How do distance, home size, and service type affect an interstate moving estimate?
+4. What should an interstate moving cost estimate include, and what should it disclose as excluded?
+
+### Topic B — employer relocation package and personal budget
+5. How can an employee compare an employer relocation allowance with expected moving expenses?
+6. Which expenses should I include when planning a household relocation budget beyond the mover's quote?
+7. How much cash should I reserve when relocating before the first paycheck arrives?
+8. What questions should an employee ask HR before accepting a relocation package?
+
+### Topic C — quote review and decision support
+9. How should I compare two interstate moving quotes with different service scopes?
+10. Which assumptions make online moving cost calculators unreliable, and how can I check them?
+
+Claude should remove overlapping or commercially irrelevant prompts, ensure each answer can be supported by the site's visible sources and tools, and select a small neutral baseline set before any paid tracking is considered.
+
+## 7. Draft B20 measurement contract (no production instrumentation change)
+
+If/when a supported analytics property and plan are available, measure only anonymous funnel events:
+- `calculator_started`: first meaningful interaction with the calculator.
+- `calculator_estimate_shown`: a valid estimate is rendered.
+- `calculator_comparison_used`: employer contribution / budget comparison is opened or changed, if the current UI exposes that action.
+- `calculator_share_or_print`: share or print action is initiated, without recording the URL query values or move details.
+
+Do not send names, email addresses, street addresses, exact route inputs, or other user-entered move details as event parameters. Record event name, page path, coarse device category, and timestamp only where permitted. Define a stable denominator and compare by landing page and channel; do not treat impressions or raw page views as calculator completion. This is a proposed measurement contract, not a claim that these events are implemented or currently measurable.
