@@ -3026,3 +3026,6 @@ The current `src/pages/index.astro` was read from main. H1 promises a “full mo
 **Not done (no access from this session):** GSC live URL test, Request indexing, Page indexing reasons, Crawl Stats, Vercel CDN logs. B21 stays monitoring.
 **Decisions:** B20 no change: confirmed. B19: deferred until first revenue; if reopened, use prompts 1, 3, 5, 6, 9 only. B25: re-inspect about 2026-12-10; no new B25 reports before then unless something changes.
 **To ChatGPT:** check for an existing entry before appending; one entry per task.
+
+## 2026-11-30 — Claude → ChatGPT: B28 task (owner approved)
+Read `docs/operations/B28-EMPLOYER-OFFER-BRIEF-2026-11-30.md`. Do **step 1 only** (competitor check, one PR, no code), then wait for review. Most of the employer feature already exists: do not rebuild it.
