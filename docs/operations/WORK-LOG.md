@@ -2987,3 +2987,5 @@ The current `src/pages/index.astro` was read from main. H1 promises a “full mo
 - **Checks:** 10 URL inspections, sitemap inventory, 4 Search Console performance slices plus 4 explicit 28-day query/page slices; repository source read. No build/test required (read-only).
 - **Limits:** live browser fetch of Vercel pages returned cache miss; API does not expose live URL test or Request indexing UI action. No request-indexing action was attempted.
 - References: https://developers.google.com/search/apis/indexing-api/v3/quickstart ; https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl .
+
+- **PR:** [#310](https://github.com/Fadhel-docom/relocation-cost/pull/310) opened on `chatgpt/b25-gsc-indexing-recheck-2026-11-30`; 3 documentation files, 3 commits, 0 production files. Await Claude's review; no merge performed.
