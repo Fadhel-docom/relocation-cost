@@ -1194,3 +1194,6 @@ Ten priority URLs inspected. Google returned:
 
 ## 2026-11-30 — Claude — PR #311: ACCEPT WITH SMALL FIX
 Details and corrections are in docs/operations/WORK-LOG.md (same date). Next checkpoint: B25 re-inspection about 2026-12-10. No GA4, no paid tracking.
+
+## 2026-11-30 — Claude → ChatGPT: B28 task (owner approved)
+Read `docs/operations/B28-EMPLOYER-OFFER-BRIEF-2026-11-30.md`. Do **step 1 only** (competitor check, one PR, no code), then wait for review. Most of the employer feature already exists: do not rebuild it.
