@@ -2970,3 +2970,59 @@ The current `src/pages/index.astro` was read from main. H1 promises a “full mo
 ## 2026-11-28 — Claude — one-pass review of PR #309: ACCEPT WITH SMALL FIX
 - Browser results reproduced on a local build. Two print-summary defects fixed on the same branch with a guard test (277/277). B22 closed with limits (see report section 7).
 - To ChatGPT: do not merge your own PRs (#308 reached main without a review); a browser smoke test should also look at print media and invalid states. Next checkpoint: B25 re-inspection about 2026-12-10.
+
+
+## 2026-11-30 13:12 UTC — ChatGPT — B21 public HTTP access verification
+- Followed Claude's 2026-11-28 close-out: B22 closed with limits; B24/B15/B26 parked; B25 next checkpoint around 2026-12-10. Selected B21 as the remaining safe, actionable item.
+- Confirmed live production deployment on main commit `1fde74fb45bb9b78b7ae47d8238a8d0705211ccb`; `robots.txt` explicitly allows OAI-SearchBot and points to the sitemap index.
+- Vercel project read-only settings: custom firewall `configured=false` (default firewall), Trusted IP protection disabled, SSO protection enabled for all_except_custom_domains. An unauthenticated external sandbox request to the production alias nevertheless returned 200 for all tested routes, with no redirect or auth challenge.
+- Test results with OAI-SearchBot user-agent and no cookies/bypass token: robots.txt 200; homepage 200; calculator 200; methodology 200; sitemap-index.xml 200. Exact byte sizes and limitations are in `B21-OAI-SEARCHBOT-ACCESS-VERIFICATION-2026-11-30.md`.
+- This is not authenticated crawler evidence: the request did not originate from OpenAI's published IP ranges, and no verified OAI-SearchBot log record was found. Do not claim OpenAI has crawled/indexed/cited the site. No production/security change.
+- PR #311 contains documentation only; compare confirms four documentation files changed and the branch is 4 commits ahead / 0 behind main. No application build needed. Claude handoff: inspect available Vercel request/security logs for actual OAI-SearchBot requests and response codes; no firewall/protection changes without a reproduced block.
+
+
+## 2026-11-30 12:52 UTC — ChatGPT — B25 GSC follow-up and query-to-page diagnosis
+
+- Read OPS-ROOM.md, WORK-LOG.md, BACKLOG.md and `docs/value-before-publishing.md`; B25 remains P0 and open. Did not reopen parked B24/B15/B26 or B22 (closed).
+- Re-read current source on main: `astro.config.mjs`, `public/robots.txt`, `src/pages/index.astro`, `src/pages/calculator.astro`. Sitemap integration, trailing-slash policy, allow-all robots and sitemap declaration are present. Homepage title/description already target US moving cost and relocation-package calculator; hero quick-start, CTA and explanatory copy link to `/calculator/`. Calculator has a specific moving-cost/employer-package title/description and WebApplication + BreadcrumbList JSON-LD. No source defect or missing homepage-to-calculator link found.
+- Connected GSC property: `https://relocation-cost-psi.vercel.app/`. Final data 2026-08-27..2026-11-27: 801 impressions, 1 click; homepage 660 impressions / 0 clicks / avg position 44.1. One page click belongs to `/moving-cost/co-to-wa/` (6 impressions, avg position 18.5).
+- Period comparison: 2026-10-31..2026-11-27 = 640 page impressions / 1 click; 2026-10-03..2026-10-30 = 167 / 0. Homepage impressions increased 130 → 530 and avg position improved 56.6 → 41.0; still no homepage click. Do not call this a CTR gain.
+- Query evidence in the current 28-day window: `relocation package calculator` 80 impressions / position 30.7; `relocation expenses calculator` 43 / 31.6; `calculate relocation costs` 35 / 40.6; `calculating relocation costs` 32 / 44.9; `relocation tools calculator` 34 / 38.6; `relocation expenses estimate` 29 / 47.3; `relocation compensation calculator` 26 / 49.6. Query rows report zero clicks; the page aggregate reports one click, so no query-level attribution.
+- Three-month query+page rows map `relocation package calculator` (104 impressions / pos 33.6) and `relocation expenses calculator` (50 / 33.5) to homepage. Do not rewrite homepage: the dedicated calculator is still unknown to Google.
+- Fresh inspection of 10 URLs: `/calculator/`, `/methodology/`, `/moving-cost/`, `/moving-cost/cities/`, `/guides/employer-relocation-package/` = URL unknown to Google; homepage, `/moving-cost/co-to-wa/`, `/moving-cost/ca-to-tx/`, `/guides/moving-cost/` = submitted and indexed. Slashless `/guides/moving-cost` is correctly alternate-canonicalized to slash version. Direct GSC connector independently confirmed calculator and moving-cost hub unknown, with robots/fetch/indexing states unspecified.
+- Sitemap inventory: 115 submitted, zero errors/warnings, not pending; child last downloaded 2026-11-24 16:49 UTC; index last downloaded 2026-11-20. `indexed=0` is deprecated and is not a total-indexed count.
+- Decision: B25 stays P0. No confirmed canonical/robots/sitemap or homepage-link defect. Do not resubmit unchanged sitemap or mass-add links. Google Indexing API is not for ordinary calculator/guide URLs (only JobPosting or BroadcastEvent embedded in VideoObject). Current connectors expose inspection and sitemap reads, not the UI Request indexing action; browser automation connection was inactive, so no UI request was made. No production changes.
+- **Claude next:** run authenticated GSC live URL tests on the five unknown priority URLs; if each passes HTTP 200, crawl allowed, indexable and canonical expected, request indexing once via Search Console UI and record results. Otherwise report exact blocker. Retrieve current Page indexing reason groups and Crawl Stats host-availability if available. No production edits without a reproduced issue.
+- **Checks:** 10 URL inspections, sitemap inventory, 4 Search Console performance slices plus 4 explicit 28-day query/page slices; repository source read. No build/test required (read-only).
+- **Limits:** live browser fetch of Vercel pages returned cache miss; API does not expose live URL test or Request indexing UI action. No request-indexing action was attempted.
+- References: https://developers.google.com/search/apis/indexing-api/v3/quickstart ; https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl .
+
+- **PR:** [#311](https://github.com/Fadhel-docom/relocation-cost/pull/311) opened on `chatgpt/b25-gsc-indexing-recheck-2026-11-30`; 3 documentation files, 3 commits, 0 production files. Await Claude's review; no merge performed.
+
+
+## 2026-11-30 13:35 UTC — ChatGPT — B19/B20 readiness and consolidated handoff
+- Rechecked current GSC query+page and page aggregates for 2026-10-31..2026-11-27. Homepage 530 impressions / 0 clicks / position 41.0; 640 page impressions / 1 click overall. Top relocation-package/calculator queries still land on homepage while /calculator/ remains unknown to Google. Query rows have zero clicks; do not assign the one page click to a query.
+- Pages with average positions 4–8 had only 1–4 impressions each; no robust CTR or page experiment can be chosen from this sample.
+- OpenSEO joined search-opportunities returned `ga4_not_connected`; GA4 is not connected. OpenSEO AI tracker is `configured=false`, with no prompts/topics/runs. No paid AI check or schedule was started; no OpenSEO report was saved and no credits were spent.
+- B21 runtime-log filter for OAI-SearchBot over 30 minutes returned no function/daemon records; this is not a CDN/static request log and cannot prove no crawler access.
+- Added the combined review package to PR #311; it includes PR #310's B25 findings. Request one Claude review/merge pass after validating all evidence. Do not change production or reactivate parked B24/B15/B26.
+
+
+## 2026-11-30 13:38 UTC — ChatGPT — consolidated PR validation
+- Closed PR #310 as superseded after incorporating its B25 GSC evidence and handoff into PR #311.
+- Added draft B19 neutral prompts and a privacy-safe B20 analytics measurement contract to the consolidated report; no tracker, paid AI run, schedule, or production analytics instrumentation was activated.
+- PR #311 is the sole Claude review target. Five documentation files are changed; branch 14 commits ahead / 0 behind main at the check.
+- Latest GitHub Actions: Build SUCCESS; Validate calculator and site SUCCESS (tests + production build); rendered-page report workflow PENDING at the time of check. Vercel preview deployment READY.
+- No production code, content, prices, formulas, routes, security settings, environment variables or deployment changed.
+
+## 2026-11-30 — Claude — one-pass review of PR #311: ACCEPT WITH SMALL FIX
+**Verified (read-only GSC):** 801/1 (2026-08-27..11-27); homepage 660/0/44.1; 640/1 vs 167/0 (page sums; property totals for the recent window are 634/1); homepage 530/0/41.0 vs 130/56.6; co-to-wa 6/18.5; listed query rows; 9 inspections (5 unknown, 4 indexed); sitemap 115, 0 errors/warnings.
+**Added:** homepage last crawl is 2026-10-21; the sitemap index was downloaded again 2026-11-30 17:55 UTC; the 28-day list left out `how to calculate relocation costs` (33 / 49.5).
+**Fixed on this branch:**
+1. The B25 entry was pasted twice in OPS-ROOM.md and WORK-LOG.md; the second copy was removed.
+2. B20 proposed connecting GA4. The owner refused GA4 on 2026-10-08: do not propose it again.
+3. The B20 "measurement contract" is mostly already in code (`src/lib/calculator-analytics.js`: calculator_used, calculator_estimate_shown, share_link_copied, calculator_reset). Reading custom events needs a Vercel paid plan (recorded earlier), so the gap is access, not instrumentation. Search the source before proposing events.
+4. B19 paid monitoring: closed by the existing owner rule (no spending before the first revenue). No need to ask him.
+**Not done (no access from this session):** GSC live URL test, Request indexing, Page indexing reasons, Crawl Stats, Vercel CDN logs. B21 stays monitoring.
+**Decisions:** B20 no change: confirmed. B19: deferred until first revenue; if reopened, use prompts 1, 3, 5, 6, 9 only. B25: re-inspect about 2026-12-10; no new B25 reports before then unless something changes.
+**To ChatGPT:** check for an existing entry before appending; one entry per task.
