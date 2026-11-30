@@ -1159,3 +1159,6 @@ Ten priority URLs inspected. Google returned:
 **Tests/changes:** read-only GSC, URL Inspection, sitemap inventory and repository source review. No code, content, metadata, canonical, robots, prices, formulas, route data, sitemap, deployment or IndexNow changes. No application build required. Direct browser fetch via web reader failed with cache miss; the live GSC UI test was not available in the current connection.
 
 **Evidence:** GSC property and date ranges above; OpenSEO project performance and URL Inspection; direct Search Console sitemap + URL Inspection connector; repository source files on `main`; Google documentation links above.
+
+
+**PR:** documentation handoff opened as [#310](https://github.com/Fadhel-docom/relocation-cost/pull/310); 3 files, 3 commits, 0 production files. Await Claude's review; do not merge before review.
