@@ -1,0 +1,43 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { EMPLOYER_COVERAGE_CATEGORIES, buildEmployerRequest } from "./employer-coverage.js";
+
+test("coverage categories map to the existing calculator cost sections", () => {
+  assert.deepEqual(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => key), [
+    "move", "travel", "housing", "setup", "extras", "fuel", "insurance",
+    "packing", "equipment", "utilities", "storage", "tips", "specialty", "access",
+  ]);
+});
+
+test("request lists only categories marked not covered or not sure", () => {
+  const message = buildEmployerRequest({
+    move: "covered",
+    travel: "not-covered",
+    housing: "not-sure",
+    setup: "covered",
+  }, "California to Texas");
+  assert.match(message, /California to Texas/);
+  assert.match(message, /Marked as not covered:\n- Travel to the new location/);
+  assert.match(message, /Coverage I still need clarified:\n- Temporary housing/);
+  assert.doesNotMatch(message, /Deposits and setup costs/);
+  assert.doesNotMatch(message, /Moving \/ transport estimate/);
+});
+
+test("all-covered selections ask for confirmation without inventing a gap or amount", () => {
+  const statuses = Object.fromEntries(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => [key, "covered"]));
+  const message = buildEmployerRequest(statuses);
+  assert.match(message, /all listed categories as covered/);
+  assert.doesNotMatch(message, /\$[0-9]/);
+  assert.doesNotMatch(message, /gap|shortfall/i);
+});
+
+test("missing or invalid statuses are treated as not sure", () => {
+  const message = buildEmployerRequest({ move: "invalid" });
+  assert.match(message, /Moving \/ transport estimate/);
+  assert.match(message, /Coverage I still need clarified/);
+});
+
+test("message contains no user-entered amounts or tracking payload", () => {
+  const message = buildEmployerRequest({ travel: "not-covered" });
+  assert.doesNotMatch(message, /\$|USD|amount:|employerCash|employerDirect/);
+});
