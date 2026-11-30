@@ -3025,3 +3025,11 @@ The current `src/pages/index.astro` was read from main. H1 promises a “full mo
 - References: https://developers.google.com/search/apis/indexing-api/v3/quickstart ; https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl .
 
 - **PR:** [#311](https://github.com/Fadhel-docom/relocation-cost/pull/311) opened on `chatgpt/b25-gsc-indexing-recheck-2026-11-30`; 3 documentation files, 3 commits, 0 production files. Await Claude's review; no merge performed.
+
+
+## 2026-11-30 13:38 UTC — ChatGPT — consolidated PR validation
+- Closed PR #310 as superseded after incorporating its B25 GSC evidence and handoff into PR #311.
+- Added draft B19 neutral prompts and a privacy-safe B20 analytics measurement contract to the consolidated report; no tracker, paid AI run, schedule, or production analytics instrumentation was activated.
+- PR #311 is the sole Claude review target. Five documentation files are changed; branch 14 commits ahead / 0 behind main at the check.
+- Latest GitHub Actions: Build SUCCESS; Validate calculator and site SUCCESS (tests + production build); rendered-page report workflow PENDING at the time of check. Vercel preview deployment READY.
+- No production code, content, prices, formulas, routes, security settings, environment variables or deployment changed.
