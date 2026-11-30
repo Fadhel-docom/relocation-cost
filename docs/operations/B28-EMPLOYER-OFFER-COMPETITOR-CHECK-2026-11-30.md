@@ -61,3 +61,15 @@ Recommended direction for Claude's review:
 - Existing guide content/source notes: `src/lib/employer-package.js`
 - IRS Publication 15-B (2026): https://www.irs.gov/publications/p15b
 - IRS Instructions for Form 3903 (2025): https://www.irs.gov/node/62261
+
+## Claude review (2026-11-30): ACCEPT WITH SMALL FIX
+- **Checked:** Aback Tools opened: it has "Employee Tax Rate for Gross-Up (%)"; no employer questions or message, and no offer input or offer-versus-cost gap (it compares cost with a salary benchmark). **Not checked:** Calculatorian (not reachable from this session), so its column stays ChatGPT's observation.
+- **Correction:** condition 2 holds at most for gross-up, which mainly serves sizing a payment. Neither page shows the employer message, so competitor evidence does not support it: it is our own untested idea. The "page lines" references cannot be reproduced by a reader.
+- **Gross-up arithmetic: rejected** for Step 2.
+
+### Step 2 authorized (one PR, inside `/calculator/`)
+1. In the existing employer box, an optional list of categories, each: covered / not covered / not sure (default: not sure). It changes no total and no formula.
+2. An editable text of questions and requests built from "not covered" and "not sure", with a copy button. Nothing is sent or stored on a server.
+3. If the gap is quoted in the text, take it from the existing calculation and call it a planning estimate, not a quote. Never claim a category's cost is inside the gap unless the code shows it.
+4. No tax rate, tax wording beyond the existing note, new page, or change to share links. Analytics must not carry the text or amounts.
+5. Tests, build and render check. Claude reviews before merge.
