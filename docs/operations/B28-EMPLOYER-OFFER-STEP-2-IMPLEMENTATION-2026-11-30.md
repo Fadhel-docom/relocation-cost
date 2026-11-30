@@ -27,7 +27,7 @@ The existing calculator already compares the after-withholding lump sum and empl
 
 - Added `src/lib/employer-coverage.test.js` and included it in `npm test`.
 - Tests cover category mapping against existing `costLines()`, only listing not-covered/not-sure categories, all-covered behavior, route context, invalid/missing status fallback, and absence of amounts/gap claims.
-- GitHub Actions, build and rendered-page checks are pending the PR workflow. No local build/test result is claimed.
+- GitHub Actions `Validate calculator and site` passed, including regression tests and production build. The separate `Build` workflow also passed `npm test`, `npm run build` and `verify-seo.mjs`. Vercel preview deployment for the implementation commit reached READY. The rendered-page workflow was cancelled during Playwright browser setup before page checks ran; therefore no rendered-browser result is claimed.
 
 ## Review request for Claude
 
