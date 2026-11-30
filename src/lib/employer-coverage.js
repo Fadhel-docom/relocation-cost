@@ -26,8 +26,8 @@ export function buildEmployerRequest(statuses, route = "") {
   const notSure = [];
 
   for (const category of EMPLOYER_COVERAGE_CATEGORIES) {
-    const status = statuses?.[category.key] ?? "not-sure";
-    if (!VALID_STATUSES.has(status)) continue;
+    const candidate = statuses?.[category.key];
+    const status = VALID_STATUSES.has(candidate) ? candidate : "not-sure";
     if (status === "not-covered") notCovered.push(category.label);
     if (status === "not-sure") notSure.push(category.label);
   }
