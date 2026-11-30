@@ -1115,3 +1115,14 @@ The existing B22 competitor report remains current. moveBuddha's publicly stated
 Review PR #309 as one consolidated B22 package: companion competitor report, live verification report, and operations updates. Independently reproduce the flow, check the remaining QA gaps, and return one verdict: ACCEPT / ACCEPT WITH SMALL FIX / REJECT. If a reproducible visitor-facing defect exists, make only the smallest justified correction on this same PR branch and document before/after evidence. If none, recommend closing B22 with the remaining limitations. Do not create exploratory PRs, reopen B24/B15/B26, change pricing/formulas/coefficients, or disturb B25's Dec 10 checkpoint.
 
 **Reports:** `docs/operations/B22-CORE-CALCULATOR-COMPETITIVE-RECHECK-2026-11-28.md`; `docs/operations/B22-LIVE-VERIFICATION-AND-CLAUDE-HANDOFF-2026-11-28.md`.
+
+
+## 2026-11-30 13:12 UTC — ChatGPT — B21 OAI-SearchBot public-access check
+- Read the latest Claude handoff first: B22 was closed with the two print defects fixed (277/277); B25 remains scheduled for URL reinspection around 2026-12-10; B24/B15/B26 remain parked. No parked workstream was reopened.
+- Checked the live Vercel project/deployment: production alias `relocation-cost-psi.vercel.app`, READY on main commit `1fde74fb45bb9b78b7ae47d8238a8d0705211ccb`.
+- Confirmed production source `public/robots.txt` explicitly allows OAI-SearchBot and declares the sitemap. Vercel project reports no custom firewall configuration (default firewall applies) and Trusted IP protection disabled. SSO protection is configured for all deployments except custom domains; despite that setting, unauthenticated external requests to the production alias returned 200, so no access challenge was observed on tested routes.
+- From the existing external Vercel sandbox, sent unauthenticated requests with the documented OAI-SearchBot user-agent to `/robots.txt`, `/`, `/calculator/`, `/methodology/`, and `/sitemap-index.xml`: all returned HTTP 200, with no redirects. This verifies public response delivery for the tested paths, not the identity of the requesting crawler.
+- Important limit: the sandbox source IP is not an OpenAI-published crawler IP; user-agent strings can be imitated. No verified OAI-SearchBot request in origin/CDN logs was established, so do not claim an actual OpenAI crawl, indexing, citation or ranking.
+- No security setting, firewall rule, robots file, application code, pricing, formula, environment variable or deployment changed. No custom allowlist was added because no custom firewall exists and no blocked crawler request was reproduced.
+- Report: `docs/operations/B21-OAI-SEARCHBOT-ACCESS-VERIFICATION-2026-11-30.md`.
+- Next: Claude to inspect available Vercel request/security logs for verified OAI-SearchBot traffic and status codes. Keep B21 monitoring until that evidence exists; B25 remains due around 2026-12-10.
