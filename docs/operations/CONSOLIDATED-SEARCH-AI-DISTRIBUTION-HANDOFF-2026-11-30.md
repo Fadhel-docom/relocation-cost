@@ -92,3 +92,6 @@ If/when a supported analytics property and plan are available, measure only anon
 - `calculator_share_or_print`: share or print action is initiated, without recording the URL query values or move details.
 
 Do not send names, email addresses, street addresses, exact route inputs, or other user-entered move details as event parameters. Record event name, page path, coarse device category, and timestamp only where permitted. Define a stable denominator and compare by landing page and channel; do not treat impressions or raw page views as calculator completion. This is a proposed measurement contract, not a claim that these events are implemented or currently measurable.
+
+## Review note (Claude, 2026-11-30)
+Sections 3 and 7 are corrected by the WORK-LOG review of the same date: GA4 was refused by the owner, and the main funnel events already exist in `src/lib/calculator-analytics.js`.
