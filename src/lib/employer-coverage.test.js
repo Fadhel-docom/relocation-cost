@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { EMPLOYER_COVERAGE_CATEGORIES, buildEmployerRequest } from "./employer-coverage.js";
 import { costLines } from "./calculator.js";
+import { readFileSync } from "node:fs";
 
 test("coverage categories map to the existing calculator cost sections", () => {
   assert.deepEqual(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => key), [
@@ -48,4 +49,11 @@ test("missing or invalid statuses are treated as not sure", () => {
 test("message contains no user-entered amounts or tracking payload", () => {
   const message = buildEmployerRequest({ travel: "not-covered" });
   assert.doesNotMatch(message, /\$|USD|amount:|employerCash|employerDirect/);
+});
+
+test("coverage selections and editable message are excluded from analytics interactions", () => {
+  const script = readFileSync(new URL("../scripts/calculator.js", import.meta.url), "utf8");
+  assert.match(script, /const isEmployerDraftInteraction = event =>/);
+  assert.match(script, /if \(!isEmployerDraftInteraction\(event\)\) funnel\.interaction\(\)/);
+  assert.doesNotMatch(script, /const ids = \[[^\]]*(?:employerCoverage|employerRequestText)/);
 });
