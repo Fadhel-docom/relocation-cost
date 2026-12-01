@@ -505,6 +505,12 @@ const resetCalculator = () => {
   try { localStorage.removeItem("relocation-cost-inputs"); } catch {}
   closeOptionalDetails();
   shareStatus.textContent = "";
+  // The coverage checklist and the draft are not in `ids`; clear them here.
+  document.querySelectorAll("[data-employer-coverage]").forEach(field => { field.value = "not-sure"; });
+  const draft = document.querySelector("#employerRequestText");
+  if (draft) draft.value = "";
+  const draftStatus = document.querySelector("#employerRequestStatus");
+  if (draftStatus) draftStatus.textContent = "";
   // Reset the funnel before rendering defaults, so the default estimate is not
   // misattributed to the previous user attempt.
   funnel.reset();

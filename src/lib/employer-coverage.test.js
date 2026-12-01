@@ -57,3 +57,10 @@ test("coverage selections and editable message are excluded from analytics inter
   assert.match(script, /if \(!isEmployerDraftInteraction\(event\)\) funnel\.interaction\(\)/);
   assert.doesNotMatch(script, /const ids = \[[^\]]*(?:employerCoverage|employerRequestText)/);
 });
+
+test("reset clears the coverage choices and the draft message", () => {
+  const script = readFileSync(new URL("../scripts/calculator.js", import.meta.url), "utf8");
+  const reset = script.slice(script.indexOf("const resetCalculator"), script.indexOf("// Start state"));
+  assert.match(reset, /\[data-employer-coverage\]/);
+  assert.match(reset, /draft\.value = ""/);
+});

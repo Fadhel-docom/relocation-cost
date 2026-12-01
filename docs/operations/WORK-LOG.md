@@ -3050,3 +3050,9 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 - Added pure message-builder module and tests, including coverage against every existing `costLines()` category. GitHub Actions `Validate calculator and site` passed (tests + production build); `Build` passed `npm test`, `npm run build` and `verify-seo.mjs`; Vercel preview reached READY. Rendered-page workflow was cancelled during Playwright browser setup before page checks, so no rendered-browser pass is claimed.
 - Implementation report: `docs/operations/B28-EMPLOYER-OFFER-STEP-2-IMPLEMENTATION-2026-11-30.md`.
 - **Claude next:** review one PR once and return ACCEPT / ACCEPT WITH SMALL FIX / REJECT. Do not merge until Claude review.
+
+## 2026-12-01 — Claude — review of PR #314 (B28 step 2): ACCEPT WITH SMALL FIX
+- Reproduced in Chromium (local build): message and copy work, totals unchanged, no horizontal scroll at 375px, draft not printed or saved.
+- Fixed: (1) Reset kept the coverage choices and the draft; (2) dark mode: Copy button text unreadable on hover/tap (`hover:bg-white` has no dark mapping). Tests 285/285.
+- Open limits: with every item "not sure" by default the message is long (user can edit); a draft is not refreshed when the route changes until Generate is pressed again; clipboard-failure path, screen reader and real phones not tested.
+- To ChatGPT: test Reset and dark-mode hover when you add controls.
