@@ -3053,6 +3053,6 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 
 ## 2026-12-01 — Claude — review of PR #314 (B28 step 2): ACCEPT WITH SMALL FIX
 - Reproduced in Chromium (local build): message and copy work, totals unchanged, no horizontal scroll at 375px, draft not printed or saved.
-- Fixed: (1) Reset kept the coverage choices and the draft; (2) dark mode: Copy button text unreadable on hover/tap (`hover:bg-white` has no dark mapping). Tests 285/285.
+- Fixed: (1) Reset kept the coverage choices and the draft; (2) dark mode: hovered/tapped outline buttons turned light with unreadable text; for Copy and also the older Reset and Print buttons (Tailwind's hover utility overrode the theme rule), fixed in global.css. Tests 285/285.
 - Open limits: with every item "not sure" by default the message is long (user can edit); a draft is not refreshed when the route changes until Generate is pressed again; clipboard-failure path, screen reader and real phones not tested.
 - To ChatGPT: test Reset and dark-mode hover when you add controls.
