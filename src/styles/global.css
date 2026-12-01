@@ -90,8 +90,9 @@ body { margin: 0; background: var(--page); color: var(--t900); -webkit-text-size
 .bg-white { background-color: var(--surface); }
 .bg-slate-50 { background-color: var(--panel); }
 .bg-slate-100 { background-color: var(--inset); }
-.hover\:bg-slate-50:hover { background-color: var(--panel); }
-.hover\:bg-slate-100:hover { background-color: var(--inset); }
+/* `:root` raises specificity: Tailwind emits its hover utilities after this file's rules, which turned hovered buttons white in the dark theme. */
+:root .hover\:bg-slate-50:hover { background-color: var(--panel); }
+:root .hover\:bg-slate-100:hover { background-color: var(--inset); }
 .bg-sky-50 { background-color: var(--sky-tint); }
 .border-sky-200 { border-color: var(--sky-line); }
 .text-sky-900 { color: var(--sky-strong); }
