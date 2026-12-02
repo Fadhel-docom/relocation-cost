@@ -38,6 +38,7 @@ test("refundable deposits have a separate cash-only input and are not described 
   assert.match(script, /params.has\("setup"\) \|\| params.has\("depositReserve"\)/);
   assert.match(script, /dismissLegacyDepositNotice\?\.addEventListener\("click"/);
   assert.match(script, /legacyDepositNotice.hidden = true/);
+  assert.match(script, /fields\.setup\?\.focus\(\)/);
 });
 
 test("saved or shared optional values reveal the relevant section", () => {

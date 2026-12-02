@@ -596,6 +596,8 @@ reset?.addEventListener("click", resetCalculator);
 
 dismissLegacyDepositNotice?.addEventListener("click", () => {
   if (legacyDepositNotice) legacyDepositNotice.hidden = true;
+  // The focused button just disappeared: hand focus to the field the visitor was asked to review.
+  fields.setup?.focus();
   // Persist the reviewed schema so this legacy warning does not return on the
   // next visit. The visitor remains responsible for splitting any old amount.
   try {
