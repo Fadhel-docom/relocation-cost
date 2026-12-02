@@ -22,7 +22,7 @@ function requireNumbers(object, keys, label) {
 export function buildEstimateEmail({ route, miles, sizeLabel, typeLabel, result, lines = [], employer = null, shareUrl = "" }) {
   if (!route || !sizeLabel || !typeLabel) throw new TypeError("route, sizeLabel and typeLabel are required.");
   if (!Number.isFinite(miles)) throw new TypeError("miles must be a finite number.");
-  requireNumbers(result, ["move", "other", "contingency", "total", "rangeLow", "rangeHigh", "reserve", "cashNeeded"], "result");
+  requireNumbers(result, ["move", "other", "contingency", "total", "rangeLow", "rangeHigh", "depositReserve", "reserve", "cashNeeded"], "result");
 
   const range = `${money(result.rangeLow)}–${money(result.rangeHigh)}`;
   if (result.publishedRange) requireNumbers(result.publishedRange, ["totalLow", "totalHigh", "n"], "result.publishedRange");
@@ -42,7 +42,9 @@ export function buildEstimateEmail({ route, miles, sizeLabel, typeLabel, result,
       `Estimated budget: ${money(result.total)}`,
       `Model planning band: ${range}`,
       ...publishedRangeLine,
-      ...(result.reserve > 0 ? [`Cash buffer: ${money(result.reserve)}`, `Cash to have ready: ${money(result.cashNeeded)}`] : []),
+      ...(result.depositReserve > 0 ? [`Refundable deposit cash (not an expense): ${money(result.depositReserve)}`] : []),
+      ...(result.reserve > 0 ? [`Living cash buffer: ${money(result.reserve)}`] : []),
+      ...(result.depositReserve > 0 || result.reserve > 0 ? [`Cash to have ready: ${money(result.cashNeeded)}`] : []),
     ],
     breakdown: [`Move ${money(result.move)} + other costs ${money(result.other)} + contingency ${money(result.contingency)}`],
     employer: employer ? [`Covered by your employer: ${money(employer.covered)}`, `Employer gap: ${gapWording(employer.gap)}`] : [],
