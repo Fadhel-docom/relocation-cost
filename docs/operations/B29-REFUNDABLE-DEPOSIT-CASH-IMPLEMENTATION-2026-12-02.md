@@ -42,8 +42,15 @@ Our implementation addresses the first, clearly evidenced accounting error witho
 - It does not change permanent other costs, the estimate, contingency, or either planning range.
 - Combining refundable deposit cash with the living buffer adds both amounts once.
 - Negative, non-finite, and above-limit values are rejected.
-- Deposit reserve is not returned by `costLines()`.
+- Deposit reserve is not returned by `costLines()` or copied into the permanent-cost tracker.
 - Employer checklist, print, email, page-copy, legacy-estimate warning and invalid-print clearing paths are covered by tests.
+
+## Final preview validation
+
+- Vercel preview for commit `8106a5408f4b91d85dd9ed1fe546672290d2689b` reached **READY**.
+- The build's `prebuild` ran `npm test`: **287 passed, 0 failed**. Astro then built **116 pages** and completed deployment.
+- Earlier preview attempts caught stale setup-label assertions in `tracker.test.js` and `home-answer.test.js`; both tests were aligned with the new nonrefundable setup label before the final green build.
+- No manual Playwright/browser interaction test was run. Claude's review should still check actual keyboard/mobile behavior and the legacy URL/local-storage warning.
 
 ## Claude's one-pass review checklist
 
