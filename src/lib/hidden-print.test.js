@@ -11,5 +11,5 @@ test("the hidden attribute wins over utility display classes", () => {
 test("an invalid input also clears the printable summary", () => {
   const script = read("../scripts/calculator.js");
   const body = script.slice(script.indexOf("const clearResults"), script.indexOf("compareCards, ...sizeCompareCards].forEach", script.indexOf("const clearResults")));
-  for (const id of ["printTotal", "printRange", "printDistance", "printEmployerRow", "printCashRow"]) assert.ok(body.includes(`"${id}"`), id);
+  for (const id of ["printTotal", "printRange", "printDistance", "printEmployerRow", "printDepositReserveRow", "printCashRow"]) assert.ok(body.includes(`"${id}"`), id);
 });
