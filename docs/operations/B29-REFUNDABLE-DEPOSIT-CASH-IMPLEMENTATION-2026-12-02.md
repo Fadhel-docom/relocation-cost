@@ -25,6 +25,7 @@ Our implementation addresses the first, clearly evidenced accounting error witho
 - The value follows the existing local save/share/reset flow, and is included in print and email summaries as a separate cash requirement.
 - The employer coverage checklist distinguishes refundable deposit cash from nonrefundable setup fees.
 - Older share links remain parseable: if the new query parameter is absent, the value defaults to zero. If an older shared URL or saved local estimate has a nonzero setup amount but no `depositReserve` field, the page shows a warning to manually split any refundable portion. No automatic inference or silent reclassification is attempted.
+- The separate budget-tracking feature continues to track only permanent expense lines; `depositReserve` is deliberately excluded from planned expense keys.
 - Employer comparison copy now states that reimbursement timing is not modelled and tells the visitor to confirm whether they must pay first.
 
 ## Explicit non-changes and remaining limits
