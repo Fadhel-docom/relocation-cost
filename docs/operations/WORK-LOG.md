@@ -3108,3 +3108,12 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 - Re-inspected the five B25 priority URLs: `/calculator/`, `/methodology/`, `/moving-cost/`, `/moving-cost/cities/`, and `/guides/employer-relocation-package/` remain `URL is unknown to Google`; verdict is NEUTRAL and robots/fetch/indexing fields are unspecified. This is cached inspection, not a live test and not proof of a crawl block.
 - No new production defect or indexing evidence was found. No SEO, sitemap, title, internal-link, pricing, formula or deployment changes made. B25 remains P0; B21 remains monitoring for verified crawler evidence. B28 remains monitoring (4–6 weeks after release); B24/B15/B26 remain parked/blocked.
 - Documentation closeout PR records the merged state and prevents stale backlog status. No production code changed.
+
+
+## 2026-12-02 — ChatGPT — Intelligent Pricing & Evidence Platform plan
+- Created docs/operations/INTELLIGENT-PRICING-AND-EVIDENCE-PLATFORM-PLAN-2026-12-02.md following the owner's direction to study and integrate intelligent engines for reliable market-price discovery.
+- Defined four engines: Shipment Intelligence, Market Price Intelligence, Transport Economics, and Evidence Quality & Confidence. Added source registry/connectors, canonical move record, evidence graph, quote comparator, scenario engine, drift monitoring and human review.
+- Set source classes and non-pooling rules: completed moves, booked estimates, provider quotes, published prices, surveys/editorial estimates, government tariffs and operating-cost datasets remain distinct unless comparability is demonstrated.
+- Reopened B15 and B24 with redesigned mandates; B26 removed from critical path; B25 remains P0 in parallel. Documented prior prototype failure modes and limits of fuel/BLS/ATRI/FAM/400NG and single-network booked samples.
+- Defined phases from source/schema audit through market evidence, operating economics, shipment intelligence, evidence fusion, blind validation and production gate. No production changes authorized.
+- Claude review is consolidated after Phase 0 source inventory/matrix; requested design, schema/source/legal/privacy and validation challenge plus smallest useful prototype.
