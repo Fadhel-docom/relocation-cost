@@ -234,6 +234,23 @@ test("itemized costs are added to other costs exactly as typed and get the 10% c
   assert.deepEqual([...ITEMIZED_KEYS], ["fuel", "insurance", "packing", "equipment", "utilities", "storage", "tips", "specialty", "access"]);
 });
 
+test("refundable deposits increase cash needed but never become an expense or change the price range", () => {
+  const plain = calculateBudget({ distance: 1000, size: 1.35, type: DIY });
+  const deposit = calculateBudget({ distance: 1000, size: 1.35, type: DIY, depositReserve: 1800 });
+  assertClose(deposit.depositReserve, 1800);
+  assertClose(deposit.other, plain.other);
+  assertClose(deposit.total, plain.total);
+  assertClose(deposit.contingency, plain.contingency);
+  assertClose(deposit.rangeLow, plain.rangeLow);
+  assertClose(deposit.rangeHigh, plain.rangeHigh);
+  assertClose(deposit.cashNeeded, plain.cashNeeded + 1800);
+  const bothReserves = calculateBudget({ distance: 1000, size: 1.35, type: DIY, depositReserve: 1800, reserveWeeks: 2, weeklyLiving: 300 });
+  assertClose(bothReserves.cashNeeded, plain.total + 1800 + 600);
+  assert.equal(costLines({ depositReserve: 1800 }).length, 0);
+  const gap = employerGap({ employerCash: 500 }, deposit);
+  assertClose(gap.gapWithBuffer, deposit.cashNeeded - 500);
+});
+
 test("cash buffer is weeks times weekly living cost, outside contingency and range", () => {
   const plain = calculateBudget({ distance: 1000, size: 1.35, type: DIY });
   const buffered = calculateBudget({ distance: 1000, size: 1.35, type: DIY, reserveWeeks: 6, weeklyLiving: 450 });
@@ -251,6 +268,9 @@ test("itemized costs, weekly living cost and reserve weeks are validated", () =>
     assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, [key]: 1000001 }), RangeError, key);
     assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, [key]: Number.NaN }), RangeError, key);
   }
+  assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, depositReserve: -1 }), RangeError);
+  assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, depositReserve: 1000001 }), RangeError);
+  assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, depositReserve: Number.NaN }), RangeError);
   assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, weeklyLiving: -5 }), RangeError);
   assert.throws(() => calculateBudget({ distance: 1000, size: 1.35, type: TRUCK, weeklyLiving: 100001 }), RangeError);
   for (const reserveWeeks of [1, 3, 5, 52, -2, Number.NaN]) {

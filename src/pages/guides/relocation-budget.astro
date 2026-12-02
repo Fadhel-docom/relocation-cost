@@ -18,7 +18,7 @@ const lines = [
   { label: "Move (rental truck + labor, 2 bedrooms)", amount: full.move },
   { label: "Travel", amount: example.travel },
   { label: "Temporary housing", amount: example.housing },
-  { label: "Deposits / setup", amount: example.setup },
+  { label: "Nonrefundable setup fees", amount: example.setup },
   { label: "Packing / extras", amount: example.extras },
   { label: "10% planning buffer", amount: full.contingency }
 ];
@@ -39,7 +39,7 @@ const path = "/guides/relocation-budget/";
     <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700">
       <li><strong>Transport and moving services:</strong> truck rental or movers, fuel, tolls, packing materials and any coverage you choose to buy.</li>
       <li><strong>Travel and temporary accommodation:</strong> getting yourself and your household there, plus lodging if housing is not ready on arrival.</li>
-      <li><strong>Deposits, setup and essential purchases:</strong> rental deposits, first payments, utility setup fees and items you will not bring with you.</li>
+      <li><strong>Deposits, setup and essential purchases:</strong> first payments, utility setup fees and items you will not bring with you. A deposit you expect to get back is temporary cash, not a cost: enter it as refundable deposit cash in the calculator.</li>
       <li><strong>Contingency:</strong> money set aside for costs you cannot predict yet.</li>
     </ol>
 
@@ -67,7 +67,7 @@ const path = "/guides/relocation-budget/";
     <p class="mt-4 leading-7 text-slate-700">The move alone comes to {money(withoutExtras.total)} with the buffer. Adding the other relocation costs lifts the budget to {money(full.total)}, and those costs make up about {extrasShare}% of the spending before the buffer. That is why the guide treats the move as only one of four buckets. The indicative range for the full budget is {money(full.rangeLow)} to {money(full.rangeHigh)}.</p>
 
     <h2 class="mt-10 text-2xl font-bold">Using the calculator for a first draft</h2>
-    <p class="mt-4 leading-7 text-slate-700">The <a class="font-semibold text-sky-700 underline" href="/calculator/">calculator</a> gives you a planning estimate for the move from the states, distance, home size and move type you choose. The fields under “Other relocation costs” match the buckets above: travel, temporary housing, deposits and setup, and packing or extras. Enter the amounts you already know and leave the rest at zero until you have a figure.</p>
+    <p class="mt-4 leading-7 text-slate-700">The <a class="font-semibold text-sky-700 underline" href="/calculator/">calculator</a> gives you a planning estimate for the move from the states, distance, home size and move type you choose. The fields under “Other relocation costs” match the buckets above: travel, temporary housing, nonrefundable setup fees, and packing or extras. Enter the amounts you already know and leave the rest at zero until you have a figure.</p>
     <p class="mt-4 leading-7 text-slate-700">To see how a specific route compares across move types, open a route guide such as <a class="font-semibold text-sky-700 underline" href="/moving-cost/ca-to-tx/">California to Texas</a>, or browse <a class="font-semibold text-sky-700 underline" href="/moving-cost/">all route guides</a>. To understand how the estimate is built, read the <a class="font-semibold text-sky-700 underline" href="/methodology/">methodology</a>.</p>
     <GuideNext current={path} />
   </article>

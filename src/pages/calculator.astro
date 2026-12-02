@@ -91,7 +91,10 @@ const breadcrumbJsonLd = {
           <div class="mt-4 grid gap-5 sm:grid-cols-2">
             <label class="block text-sm font-semibold">Travel <span class="font-normal text-slate-500">(USD)</span><input id="travel" type="number" min="0" max="1000000" value="0" aria-describedby="inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" /></label>
             <label class="block text-sm font-semibold">Temporary housing <span class="font-normal text-slate-500">(USD)</span><input id="housing" type="number" min="0" max="1000000" value="0" aria-describedby="inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" /></label>
-            <label class="block text-sm font-semibold">Deposits / setup <span class="font-normal text-slate-500">(USD)</span><input id="setup" type="number" min="0" max="1000000" value="0" aria-describedby="inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" /></label>
+            <label class="block text-sm font-semibold">Nonrefundable setup fees <span class="font-normal text-slate-500">(USD)</span><input id="setup" type="number" min="0" max="1000000" value="0" aria-describedby="inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" /></label>
+            <label class="block text-sm font-semibold">Refundable deposit cash <span class="font-normal text-slate-500">(USD)</span><input id="depositReserve" type="number" min="0" max="1000000" value="0" aria-describedby="depositReserveHelp inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" /></label>
+            <p id="depositReserveHelp" class="sm:col-span-2 text-xs leading-5 text-slate-500">Enter deposits you expect to pay upfront and reasonably expect to get back, such as a refundable housing security deposit. This is temporary cash tied up—not a permanent expense—so it is excluded from the estimate, contingency and price ranges. Put nonrefundable fees under setup.</p>
+            <p id="legacyDepositNotice" class="sm:col-span-2 text-xs leading-5 text-amber-800" hidden>This saved or shared estimate predates the separate refundable-deposit field. Review the setup amount: if it includes any refundable deposit, subtract that amount from Nonrefundable setup fees and enter it under Refundable deposit cash.</p>
             <label class="block text-sm font-semibold">Packing / extras <span class="font-normal text-slate-500">(USD)</span><input id="extras" type="number" min="0" max="1000000" value="0" aria-describedby="inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" /></label>
           </div>
         </details>
@@ -127,7 +130,8 @@ const breadcrumbJsonLd = {
               <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Moving / transport estimate</span><select data-employer-coverage="move" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Moving / transport estimate coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
               <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Travel to the new location</span><select data-employer-coverage="travel" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Travel to the new location coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
               <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Temporary housing</span><select data-employer-coverage="housing" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Temporary housing coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
-              <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Deposits and setup costs</span><select data-employer-coverage="setup" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Deposits and setup costs coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
+              <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Nonrefundable setup fees</span><select data-employer-coverage="setup" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Nonrefundable setup fees coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
+              <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Refundable deposit cash</span><select data-employer-coverage="depositReserve" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Refundable deposit cash coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
               <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Packing and other extras</span><select data-employer-coverage="extras" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Packing and other extras coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
               <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Fuel</span><select data-employer-coverage="fuel" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Fuel coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
               <label class="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm"><span>Moving insurance / protection</span><select data-employer-coverage="insurance" class="max-w-36 rounded-lg border border-slate-300 px-2 py-2 text-sm" aria-label="Moving insurance / protection coverage"><option value="not-sure">Not sure</option><option value="covered">Covered</option><option value="not-covered">Not covered</option></select></label>
@@ -193,17 +197,18 @@ const breadcrumbJsonLd = {
         </div>
         <p class="mt-3 text-xs leading-5 text-slate-500">Model planning band: fixed at {margin.label}, not a market percentile or statistical interval. Full-service moves also show a separate CMR booked-price range where available. Benchmark data reviewed {reviewDate}. <a class="font-semibold text-sky-300 underline" href="#trust-heading">Sources</a></p>
         <div id="cashBox" class="mt-5 space-y-2 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm" hidden>
-          <div class="flex justify-between"><span class="text-slate-400">Cash buffer</span><strong id="reserveResult">$0</strong></div>
+          <div id="depositReserveRow" class="flex justify-between" hidden><span class="text-slate-400">Refundable deposit cash</span><strong id="depositReserveResult">$0</strong></div>
+          <div id="livingReserveRow" class="flex justify-between" hidden><span class="text-slate-400">Living cash buffer</span><strong id="reserveResult">$0</strong></div>
           <div class="flex justify-between border-t border-slate-800 pt-2"><span class="text-slate-300">Cash to have ready</span><strong id="cashNeededResult">$0</strong></div>
-          <p class="text-xs leading-5 text-slate-500">Budget plus your cash buffer. The buffer is outside the contingency and the indicative range.</p>
+          <p class="text-xs leading-5 text-slate-500">Budget plus refundable deposit cash and your living buffer. Refundable deposits are temporary cash tied up, not an estimated expense; both reserves are outside the contingency and price ranges.</p>
         </div>
         <div id="employerBox" class="mt-5 space-y-2 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm" hidden>
           <p class="font-semibold text-slate-200">Employer package</p>
           <div class="flex justify-between"><span class="text-slate-400">Covered by your employer</span><strong id="employerCovered">$0</strong></div>
           <div class="flex justify-between border-t border-slate-800 pt-2"><span id="employerGapLabel" class="text-slate-300">Gap you would pay</span><strong id="employerGapValue">$0</strong></div>
           <p id="employerGapRange" class="text-xs leading-5 text-slate-400"></p>
-          <p id="employerBufferRow" class="text-xs leading-5 text-slate-400" hidden>Including your cash buffer: <strong id="employerBufferGap" class="text-slate-200"></strong></p>
-          <p class="text-xs leading-5 text-slate-500">Estimated budget minus what the employer covers. It is not a tax calculation, and a planning estimate is not a quote.</p>
+          <p id="employerBufferRow" class="text-xs leading-5 text-slate-400" hidden><span id="employerBufferLabel">Including cash reserves:</span> <strong id="employerBufferGap" class="text-slate-200"></strong></p>
+          <p class="text-xs leading-5 text-slate-500">Estimated budget minus the employer support amounts you entered. This is not a tax calculation or quote, and it does not model when a reimbursement arrives. Confirm whether you must pay first.</p>
         </div>
         <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm">
           <p class="font-semibold text-slate-200">Published truck-rental average</p>
@@ -254,7 +259,8 @@ const breadcrumbJsonLd = {
         <div id="printPublishedRangeRow" class="flex justify-between" hidden><dt class="text-slate-700">Published full-service range</dt><dd id="printPublishedRange" class="font-semibold"></dd></div>
         <div id="printEmployerRow" class="flex justify-between" hidden><dt class="text-slate-700">Covered by your employer</dt><dd id="printEmployer" class="font-semibold"></dd></div>
         <div id="printEmployerGapRow" class="flex justify-between" hidden><dt class="font-bold">Employer gap</dt><dd id="printEmployerGap" class="font-bold"></dd></div>
-        <div id="printReserveRow" class="flex justify-between" hidden><dt class="text-slate-700">Cash buffer</dt><dd id="printReserve" class="font-semibold"></dd></div>
+        <div id="printDepositReserveRow" class="flex justify-between" hidden><dt class="text-slate-700">Refundable deposit cash</dt><dd id="printDepositReserve" class="font-semibold"></dd></div>
+        <div id="printReserveRow" class="flex justify-between" hidden><dt class="text-slate-700">Living cash buffer</dt><dd id="printReserve" class="font-semibold"></dd></div>
         <div id="printCashRow" class="flex justify-between" hidden><dt class="font-bold">Cash to have ready</dt><dd id="printCash" class="font-bold"></dd></div>
       </dl>
       <p class="mt-4 text-xs leading-5 text-slate-600">Planning estimate, not a quote. Distance is an approximate driving distance between state center points (a straight line where no road route was found) unless you entered your own miles. Costs left at $0 are left out of the total. Replace these assumptions with route-specific provider quotes.</p>
@@ -263,7 +269,7 @@ const breadcrumbJsonLd = {
 
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="breakdown-heading">
       <h2 id="breakdown-heading" class="text-2xl font-bold tracking-tight">Where your budget goes</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Each part of the estimated budget as a share of the total. The cash buffer is not included, because it is cash you hold rather than an estimated expense.</p>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Each part of the estimated budget as a share of the total. Refundable deposit cash and the living buffer are not included, because they are cash reserves rather than estimated expenses.</p>
       <div id="breakdownBar" class="mt-5 flex h-5 w-full overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Cost breakdown is not available yet"></div>
       <ul id="breakdownList" class="mt-5 grid gap-x-8 gap-y-3 text-sm sm:grid-cols-2"></ul>
       <p id="breakdownNote" class="mt-3 text-xs leading-5 text-slate-500">Shares are rounded to whole percentages that add up to 100%.</p>
@@ -300,7 +306,7 @@ const breadcrumbJsonLd = {
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Cash buffer and cash to have ready</dt>
-          <dd class="text-slate-600">Weeks to cover times your weekly living costs. It is cash you plan to hold until your first income, so it is added after the estimate and is not part of the contingency or the range.</dd>
+          <dd class="text-slate-600">Cash to have ready adds refundable deposits you expect to pay upfront and get back, plus weeks to cover times your weekly living costs. These are cash reserves, not permanent expenses, so they are added after the estimate and excluded from contingency and price ranges.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Contingency (10%)</dt>
@@ -420,7 +426,7 @@ const breadcrumbJsonLd = {
         </div>
         <div>
           <h3 class="font-semibold">2. Known extra costs</h3>
-          <p class="mt-2 text-sm leading-6 text-slate-600">Travel, temporary housing, deposits/setup, and packing/extras are added exactly as you enter them. Unknown items remain at zero until you have an amount.</p>
+          <p class="mt-2 text-sm leading-6 text-slate-600">Travel, temporary housing, nonrefundable setup fees, and packing/extras are added to estimated expenses. Refundable deposit cash is shown separately as a temporary cash requirement, not a permanent cost. Unknown items remain at zero until you have an amount.</p>
         </div>
         <div>
           <h3 class="font-semibold">3. Planning buffer</h3>
