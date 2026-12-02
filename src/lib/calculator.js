@@ -178,7 +178,7 @@ export function costBreakdown(input, result) {
     { key: "move", label: "Move", amount: result.move },
     { key: "travel", label: "Travel", amount: get("travel") },
     { key: "housing", label: "Temporary housing", amount: get("housing") },
-    { key: "setup", label: "One-time setup fees", amount: get("setup") },
+    { key: "setup", label: "Nonrefundable setup fees", amount: get("setup") },
     {
       key: "extras",
       label: "Packing, extras and itemized costs",
