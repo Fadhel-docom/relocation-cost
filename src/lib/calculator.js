@@ -170,8 +170,8 @@ export function calculateBudget(
 }
 
 // Where the budget goes: each part of the total with its share. Percentages are
-// whole numbers that always add up to 100 (largest-remainder rounding). The cash
-// buffer is not part of the total, so it is not part of the breakdown either.
+// whole numbers that always add up to 100 (largest-remainder rounding). Refundable
+// deposit cash and the living buffer are not expenses, so neither enters the breakdown.
 export function costBreakdown(input, result) {
   const get = key => input[key] ?? 0;
   const parts = [
