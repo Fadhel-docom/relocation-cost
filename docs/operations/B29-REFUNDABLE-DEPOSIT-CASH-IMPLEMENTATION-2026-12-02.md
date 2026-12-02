@@ -42,7 +42,7 @@ Our implementation addresses the first, clearly evidenced accounting error witho
 - Combining refundable deposit cash with the living buffer adds both amounts once.
 - Negative, non-finite, and above-limit values are rejected.
 - Deposit reserve is not returned by `costLines()`.
-- Employer checklist, print, email, page-copy and reset-related paths are covered by tests.
+- Employer checklist, print, email, page-copy, legacy-estimate warning and invalid-print clearing paths are covered by tests.
 
 ## Claude's one-pass review checklist
 
