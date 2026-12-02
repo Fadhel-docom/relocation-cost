@@ -48,8 +48,9 @@ test("cleanAmounts keeps only known lines above zero", () => {
 });
 
 test("plannedFromCalculator copies only user-entered costs", () => {
-  const saved = { fromState: "CA", distance: "900", size: "1", fuel: "300", tips: "50", movers: "999", other: "5", employerCash: "800", weeklyLiving: "400", storage: "0", packing: "abc" };
+  const saved = { fromState: "CA", distance: "900", size: "1", fuel: "300", tips: "50", movers: "999", other: "5", employerCash: "800", weeklyLiving: "400", storage: "0", packing: "abc", depositReserve: "1800" };
   assert.deepEqual(plannedFromCalculator(saved), { fuel: 300, tips: 50 });
+  assert.ok(!CALCULATOR_COST_KEYS.includes("depositReserve"), "temporary refundable deposits are not planned expenses");
   assert.deepEqual(plannedFromCalculator(null), {});
   assert.ok(!CALCULATOR_COST_KEYS.includes("movers") && !CALCULATOR_COST_KEYS.includes("other"));
 });
