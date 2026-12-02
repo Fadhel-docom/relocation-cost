@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 
 test("coverage categories map to the existing calculator cost sections", () => {
   assert.deepEqual(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => key), [
-    "move", "travel", "housing", "setup", "extras", "fuel", "insurance",
+    "move", "travel", "housing", "setup", "depositReserve", "extras", "fuel", "insurance",
     "packing", "equipment", "utilities", "storage", "tips", "specialty", "access",
   ]);
 });
@@ -24,11 +24,13 @@ test("request lists only categories marked not covered or not sure", () => {
     travel: "not-covered",
     housing: "not-sure",
     setup: "covered",
+    depositReserve: "not-covered",
   }, "California to Texas");
   assert.match(message, /California to Texas/);
   assert.match(message, /Marked as not covered:\n- Travel to the new location/);
   assert.match(message, /Coverage I still need clarified:\n- Temporary housing/);
-  assert.doesNotMatch(message, /Deposits and setup costs/);
+  assert.doesNotMatch(message, /Nonrefundable setup fees/);
+  assert.match(message, /- Refundable deposit cash/);
   assert.doesNotMatch(message, /Moving \/ transport estimate/);
 });
 
