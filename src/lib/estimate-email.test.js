@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { MAX_HREF_LENGTH, buildEstimateEmail } from "./estimate-email.js";
 import { calculateBudget, costLines, employerGap, ITEMIZED_KEYS } from "./calculator.js";
 
-const IDS = ["fromState", "toState", "distance", "size", "type", "travel", "housing", "setup", "extras", ...ITEMIZED_KEYS, "employerCash", "employerDirect", "reserveWeeks", "weeklyLiving"];
+const IDS = ["fromState", "toState", "distance", "size", "type", "travel", "housing", "setup", "depositReserve", "extras", ...ITEMIZED_KEYS, "employerCash", "employerDirect", "reserveWeeks", "weeklyLiving"];
 const shareUrlFor = values => "https://relocation-cost-psi.vercel.app/calculator/?" + new URLSearchParams(IDS.map(id => [id, String(values[id] ?? "0")])).toString();
 
 function scenario(extra = {}) {
@@ -52,9 +52,10 @@ test("entered costs, cash buffer and employer gap appear only when present", () 
   const plain = parse(buildEstimateEmail(scenario()).href).body;
   assert.doesNotMatch(plain, /Costs you entered|Cash to have ready|Employer gap/);
 
-  const rich = scenario({ fuel: 300, storage: 150, reserveWeeks: 4, weeklyLiving: 500, employerCash: 800 });
+  const rich = scenario({ fuel: 300, storage: 150, depositReserve: 1200, reserveWeeks: 4, weeklyLiving: 500, employerCash: 800 });
   const body = parse(buildEstimateEmail(rich).href).body;
   assert.match(body, /Costs you entered:\r\n- Fuel: \$300\r\n- Storage: \$150/);
+  assert.ok(body.includes(`Refundable deposit cash (not an expense): ${fmt(1200)}`));
   assert.ok(body.includes(`Cash to have ready: ${fmt(rich.result.cashNeeded)}`));
   assert.ok(body.includes(`Covered by your employer: ${fmt(800)}`));
   assert.match(body, /Employer gap: (You pay|\$[\d,]+ left over|Fully covered)/);
