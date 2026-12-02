@@ -502,9 +502,14 @@ const loadQuery = () => {
 const loadSaved = () => {
   try {
     const saved = JSON.parse(localStorage.getItem("relocation-cost-inputs") || "null");
-    if (saved) ids.forEach(id => {
-      if (saved[id] !== undefined) fields[id].value = saved[id];
-    });
+    if (saved) {
+      ids.forEach(id => {
+        if (saved[id] !== undefined) fields[id].value = saved[id];
+      });
+      if (legacyDepositNotice && saved.depositReserve === undefined && Number(saved.setup) > 0) {
+        legacyDepositNotice.hidden = false;
+      }
+    }
   } catch {}
 };
 
