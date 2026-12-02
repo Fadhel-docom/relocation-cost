@@ -11,6 +11,7 @@ const form = document.querySelector("#calculator");
 const ids = ["fromState","toState","distance","size","type","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"];
 const defaults = { fromState: "CA", toState: "TX", distance: "", size: "1", type: "0.65", travel: "0", housing: "0", setup: "0", depositReserve: "0", extras: "0", fuel: "0", insurance: "0", packing: "0", equipment: "0", utilities: "0", storage: "0", tips: "0", specialty: "0", access: "0", employerCash: "0", employerDirect: "0", reserveWeeks: "0", weeklyLiving: "0" };
 const fields = Object.fromEntries(ids.map(id => [id, document.querySelector("#" + id)]));
+const legacyDepositNotice = document.querySelector("#legacyDepositNotice");
 const optionalDetails = [
   { id: "other-costs-details", inputIds: ["travel", "housing", "setup", "depositReserve", "extras"] },
   { id: "itemized-costs-details", inputIds: ["fuel", "insurance", "packing", "equipment", "utilities", "storage", "tips", "specialty", "access"] },
