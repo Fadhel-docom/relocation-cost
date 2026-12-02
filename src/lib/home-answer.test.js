@@ -49,7 +49,7 @@ test("the move cost is never set below the published truck-rental average, for e
 });
 
 test("each cost the answer lists has its own field in the calculator, entered by the person", () => {
-  for (const label of ["Travel", "Temporary housing", "Deposits / setup", "Packing materials", "Moving insurance", "Storage"]) {
+  for (const label of ["Travel", "Temporary housing", "One-time setup fees", "Packing materials", "Moving insurance", "Storage"]) {
     assert.ok(calculator.includes(`>${label} `), label);
   }
   const empty = calculateBudget({ distance: 500, size: 1, type: 1 });
