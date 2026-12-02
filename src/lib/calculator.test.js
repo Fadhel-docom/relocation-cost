@@ -244,6 +244,8 @@ test("refundable deposits increase cash needed but never become an expense or ch
   assertClose(deposit.rangeLow, plain.rangeLow);
   assertClose(deposit.rangeHigh, plain.rangeHigh);
   assertClose(deposit.cashNeeded, plain.cashNeeded + 1800);
+  const bothReserves = calculateBudget({ distance: 1000, size: 1.35, type: DIY, depositReserve: 1800, reserveWeeks: 2, weeklyLiving: 300 });
+  assertClose(bothReserves.cashNeeded, plain.total + 1800 + 600);
   assert.equal(costLines({ depositReserve: 1800 }).length, 0);
   const gap = employerGap({ employerCash: 500 }, deposit);
   assertClose(gap.gapWithBuffer, deposit.cashNeeded - 500);
