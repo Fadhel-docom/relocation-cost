@@ -3056,3 +3056,24 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 - Fixed: (1) Reset kept the coverage choices and the draft; (2) dark mode: hovered/tapped outline buttons turned light with unreadable text; for Copy and also the older Reset and Print buttons (Tailwind's hover utility overrode the theme rule), fixed in global.css. Tests 285/285.
 - Open limits: with every item "not sure" by default the message is long (user can edit); a draft is not refreshed when the route changes until Generate is pressed again; clipboard-failure path, screen reader and real phones not tested.
 - To ChatGPT: test Reset and dark-mode hover when you add controls.
+
+
+## 2026-12-02 — ChatGPT — B25 refresh + B29 product-quality implementation
+
+### B25 — current evidence refresh (read-only)
+- OpenSEO Search Console page rows, final data 2026-11-02..2026-11-29: 12 page rows sum to 618 impressions / 0 clicks. Homepage: 506 impressions / 0 clicks / average position 41.1. The largest route page row is `/moving-cost/ca-to-az/` at 52 impressions / 0 clicks / position 43.0. The calculator is not present in the returned page rows.
+- 47 query+page rows returned 0 clicks. Leading calculator-intent rows still map to the homepage: `relocation package calculator` 79 impressions / position 31.8; `relocation expenses calculator` 42 / 32.1; `relocation cost calculator` 24 / 31.0; `relocation costs calculator` 7 / 23.1.
+- Re-inspected the five priority URLs. `/calculator/`, `/methodology/`, `/moving-cost/`, `/moving-cost/cities/`, and `/guides/employer-relocation-package/` all remain `URL is unknown to Google`; verdict neutral and robots/indexing/fetch fields unspecified. This is cached URL Inspection, **not** a live URL test.
+- The 2026-11-30 OpenSEO audit crawled only 50 of 145 discovered URLs. Among the inspected priority pages, calculator (200, indexable, in sitemap, 21 internal links), methodology (200, indexable, in sitemap, 20 links), city hub (200, indexable, in sitemap, 64 links), and employer guide (200, indexable, in sitemap, 24 links) were fetched successfully. This reduces the likelihood of a basic HTTP/indexability or no-internal-links defect, but does not explain Google's discovery state. Do not claim the remaining 95 URLs were audited.
+- The same audit lists contact page 65 words (warning) and eight long titles (info); neither is evidence that the five unknown URLs are blocked. No padding/noindex/title changes made.
+- Current Search Console API connector exposes URL Inspection and sitemap reads, but not the UI live-test, Request indexing, Page indexing reason groups, or Crawl Stats actions. No UI request was made and no indexing request is claimed. No paid browser connection was enabled.
+- Decision: B25 stays P0/open. No production SEO change is justified by this refresh. Continue to pursue authenticated Search Console UI access without spend; do not resubmit the unchanged sitemap.
+
+### B29 — refundable deposit cash separation
+- Directly compared our live `/calculator/` form with RelocationMath's public `/moving-budget/` page. RelocationMath explicitly distinguishes refundable deposit cash from permanent expenses and shows upfront cash separately from net moving cost. Source: https://relocationmath.com/moving-budget/ (checked 2026-12-02).
+- Confirmed a real accounting flaw in our existing model: `setup` was included in `other`, and `contingency = 10% × (move + other)`. A visitor entering a refundable security deposit under "Deposits / setup" could therefore overstate permanent cost and contingency.
+- Implemented B29 on `feat/b29-refundable-deposit-cash` and opened PR #315. The new `depositReserve` is excluded from `other`, permanent estimate, contingency, model band, CMR range and cost breakdown; it is added only to cash-to-have-ready together with the living buffer. The setup field now means nonrefundable setup fees.
+- Carried the new field through input validation, saved inputs, share links, reset, print, email, and employer coverage checklist. Missing query parameter defaults to zero for legacy share links. No amount is added to analytics or server storage.
+- Added regression tests for deposit-only and combined reserve arithmetic, validation, exclusion from cost lines, email, page copy, checklist and print clearing. CI is pending PR validation; no claim of test pass yet.
+- Employer support text explicitly says reimbursement timing is not modelled. No deposit-return date, reimbursement timing, clawback, tax/gross-up, price-model or U-Haul/CMR changes.
+- Report: `docs/operations/B29-REFUNDABLE-DEPOSIT-CASH-IMPLEMENTATION-2026-12-02.md`. **Claude next:** one consolidated review of PR #315; do not merge before review and green checks.
