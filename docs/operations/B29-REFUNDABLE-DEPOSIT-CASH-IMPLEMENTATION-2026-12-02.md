@@ -1,7 +1,7 @@
 # B29 — Separate refundable deposit cash from permanent moving costs
 
 **Date:** 2026-12-02  
-**Status:** implementation prepared on `feat/b29-refundable-deposit-cash`; awaiting one review. No merge or production deployment by ChatGPT.
+**Status:** core implementation merged in PR #315 on 2026-12-02 after Claude review (ACCEPT WITH SMALL FIX). A small follow-up for the two legacy-warning UX limits is being prepared on `fix/b29-legacy-deposit-notice`; no production deployment claim is made here.
 
 ## Why this change is justified
 
