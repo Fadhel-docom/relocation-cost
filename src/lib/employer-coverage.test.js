@@ -4,7 +4,7 @@ import { EMPLOYER_COVERAGE_CATEGORIES, buildEmployerRequest } from "./employer-c
 import { costLines } from "./calculator.js";
 import { readFileSync } from "node:fs";
 
-test("coverage categories map to the existing calculator cost sections", () => {
+test("coverage categories include permanent costs and temporary cash requirements", () => {
   assert.deepEqual(EMPLOYER_COVERAGE_CATEGORIES.map(({ key }) => key), [
     "move", "travel", "housing", "setup", "depositReserve", "extras", "fuel", "insurance",
     "packing", "equipment", "utilities", "storage", "tips", "specialty", "access",
