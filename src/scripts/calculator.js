@@ -532,6 +532,7 @@ const resetCalculator = () => {
 
   try { localStorage.removeItem("relocation-cost-inputs"); } catch {}
   closeOptionalDetails();
+  if (legacyDepositNotice) legacyDepositNotice.hidden = true;
   shareStatus.textContent = "";
   // The coverage checklist and the draft are not in `ids`; clear them here.
   document.querySelectorAll("[data-employer-coverage]").forEach(field => { field.value = "not-sure"; });
