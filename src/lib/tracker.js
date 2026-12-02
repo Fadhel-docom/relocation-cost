@@ -4,7 +4,7 @@ export const TRACKER_LINES = Object.freeze([
   { key: "movers", label: "Movers or truck rental (your quote)" },
   { key: "travel", label: "Travel" },
   { key: "housing", label: "Temporary housing" },
-  { key: "setup", label: "One-time setup fees" },
+  { key: "setup", label: "Nonrefundable setup fees" },
   { key: "extras", label: "Packing / extras" },
   { key: "fuel", label: "Fuel" },
   { key: "insurance", label: "Moving insurance" },
