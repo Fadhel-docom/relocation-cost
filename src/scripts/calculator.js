@@ -493,6 +493,10 @@ const loadQuery = () => {
   ids.forEach(id => {
     if (params.has(id)) fields[id].value = params.get(id);
   });
+  if (legacyDepositNotice && params.size > 0) {
+    const legacySetup = params.has("setup") && !params.has("depositReserve") && Number(params.get("setup")) > 0;
+    legacyDepositNotice.hidden = !legacySetup;
+  }
 };
 
 const loadSaved = () => {
