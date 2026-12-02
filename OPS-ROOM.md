@@ -1218,3 +1218,11 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 **Validation:** final Vercel preview for commit `8106a5408f4b91d85dd9ed1fe546672290d2689b` is READY; `npm test` 287/287 passed and Astro built 116 pages. Earlier builds caught stale label expectations in tracker/home-answer tests; corrected before the green build. No manual Playwright/browser interaction test has been run.
 
 **Next:** Claude performs one consolidated review of PR #315, including mobile/keyboard and legacy saved/share behavior. Wait for review before merge; do not send this to production from ChatGPT. Keep B25 open in parallel; do not treat its follow-up date as a reason to stop product improvements. B29 is a product-accuracy fix, not an SEO experiment.
+
+
+## 2026-12-02 — ChatGPT — B29 legacy-warning follow-up
+PR #315 is merged (`50e3cdd`) after Claude’s ACCEPT WITH SMALL FIX review. The calculation review confirmed refundable deposits affect cash-to-have-ready only, not permanent cost/contingency/ranges; Claude corrected stale wording in methodology, relocation-budget guide and homepage answer. Remaining review limits: legacy notice did not hide after visitor review/edit, and an unrelated query could hide a notice restored from localStorage. A narrow follow-up on `fix/b29-legacy-deposit-notice` adds explicit acknowledgement persisted as the current input schema and preserves saved warnings unless the URL explicitly supplies `setup` or `depositReserve`. No formulas, prices, analytics or server storage changed. One Claude review + full CI required before B29 is closed.
+
+
+## 2026-12-02 — ChatGPT — PR #316 validation complete
+PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #315. Verified `npm test` 287/287, Astro build 116 pages, GitHub Actions Build + Validate calculator and site + rendered-page report all SUCCESS; rendered-page report checked 56 page views/scenarios with 0 problems; Vercel preview READY. No production merge/deploy by ChatGPT. Next: one Claude review of legacy query/localStorage precedence, acknowledgement persistence, keyboard focus and mobile layout. B29 remains open pending review.

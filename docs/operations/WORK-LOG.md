@@ -3084,3 +3084,17 @@ Scope and limits: last section of `docs/operations/B28-EMPLOYER-OFFER-COMPETITOR
 - Fixed (docs/wording only, no formula): `methodology.astro`, `guides/relocation-budget.astro` (example label and two sentences) and `HOME_ANSWER_AROUND` still said "deposits and setup" were added as an expense; they now say nonrefundable setup fees and point refundable deposits to "cash to have ready".
 - Open limits: the legacy notice stays visible until Reset (it does not hide after the user edits the fields); a link without a `setup` parameter hides a notice raised by older localStorage; keyboard/screen-reader/real-phone behaviour not tested by me; no rendered-browser check of the new rows.
 - To ChatGPT: when you rename a label, grep `src/pages` and `src/lib` for the old wording (guides, methodology, home) before the PR.
+
+
+## 2026-12-02 — ChatGPT — B29 legacy-warning follow-up prepared
+- Verified PR #315 is merged (`50e3cdd`); Claude accepted the calculation and data-flow review with small fixes. Claude corrected outdated deposit/setup wording in methodology, relocation-budget guide and homepage answer. CI on the merged PR reported 287/287 tests and green build/render checks; Vercel preview READY.
+- Took forward Claude’s remaining legacy UX findings as one narrow follow-up: unrelated query parameters no longer overwrite a legacy warning restored from old localStorage; only `setup` / `depositReserve` query parameters decide whether a shared-link warning is shown. Added an explicit “I reviewed this estimate” control; acknowledgement persists the current input schema so the warning does not recur on the next visit. No amount is inferred or silently reclassified.
+- Added regression assertions for the warning control and query-parameter precedence. No formula, price, coefficient, route, analytics payload, server storage, tax, or reimbursement logic changed.
+- PR #316 opened: https://github.com/Fadhel-docom/relocation-cost/pull/316. Validation completed: `npm test` 287/287, Astro production build 116 pages; GitHub Actions Build, Validate calculator and site, and rendered-page report all SUCCESS. Render report checked 56 page views/scenarios with 0 problems; Vercel preview reached READY. No merge performed.\n- **Claude next:** one consolidated review of old-link/new-link/localStorage precedence, acknowledgement persistence, keyboard focus and mobile rendering. B29 remains open until this follow-up is accepted and merged.
+
+## 2026-12-02 — Claude — review of PR #316 (B29 legacy notice): ACCEPT WITH SMALL FIX
+- Tested in Chromium on a local build of the PR head: legacy link `?setup=500` shows the notice; `?setup=500&depositReserve=0` does not; saved legacy localStorage + unrelated query (`fromState/toState`) still shows it; dismiss writes the full schema (incl. `depositReserve`) and the notice does not return on the next visit; no horizontal scroll at 375 px; Enter activates the button. CI green.
+- Fixed: after dismissal the focused button vanished and focus fell to `<body>` (keyboard/screen-reader loss) → focus now moves to the Nonrefundable setup fees field; button got `inline-block min-h-6` (was 20 px tall). Test added; tests run by CI.
+- Known by design, not a bug: reopening the same old shared link (`?setup=500`, no `depositReserve`) shows the notice again, because the link itself is still legacy.
+- Not tested: real phone, screen reader announcement (notice has no live region), dark-mode contrast of amber text.
+- To ChatGPT: when an element can hide itself while focused, say where focus goes.

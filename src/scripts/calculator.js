@@ -12,6 +12,7 @@ const ids = ["fromState","toState","distance","size","type","travel","housing","
 const defaults = { fromState: "CA", toState: "TX", distance: "", size: "1", type: "0.65", travel: "0", housing: "0", setup: "0", depositReserve: "0", extras: "0", fuel: "0", insurance: "0", packing: "0", equipment: "0", utilities: "0", storage: "0", tips: "0", specialty: "0", access: "0", employerCash: "0", employerDirect: "0", reserveWeeks: "0", weeklyLiving: "0" };
 const fields = Object.fromEntries(ids.map(id => [id, document.querySelector("#" + id)]));
 const legacyDepositNotice = document.querySelector("#legacyDepositNotice");
+const dismissLegacyDepositNotice = document.querySelector("#dismissLegacyDepositNotice");
 const optionalDetails = [
   { id: "other-costs-details", inputIds: ["travel", "housing", "setup", "depositReserve", "extras"] },
   { id: "itemized-costs-details", inputIds: ["fuel", "insurance", "packing", "equipment", "utilities", "storage", "tips", "specialty", "access"] },
@@ -493,7 +494,9 @@ const loadQuery = () => {
   ids.forEach(id => {
     if (params.has(id)) fields[id].value = params.get(id);
   });
-  if (legacyDepositNotice && ids.some(id => params.has(id))) {
+  // Only deposit-related query parameters override a legacy warning restored
+  // from localStorage. Unrelated route/size parameters must not hide it.
+  if (legacyDepositNotice && (params.has("setup") || params.has("depositReserve"))) {
     const legacySetup = params.has("setup") && !params.has("depositReserve") && Number(params.get("setup")) > 0;
     legacyDepositNotice.hidden = !legacySetup;
   }
@@ -590,6 +593,20 @@ fields.toState?.addEventListener("change", applyStateDistance);
 routeGuideLink?.addEventListener("click", () => track("route_guide_clicked"));
 
 reset?.addEventListener("click", resetCalculator);
+
+dismissLegacyDepositNotice?.addEventListener("click", () => {
+  if (legacyDepositNotice) legacyDepositNotice.hidden = true;
+  // The focused button just disappeared: hand focus to the field the visitor was asked to review.
+  fields.setup?.focus();
+  // Persist the reviewed schema so this legacy warning does not return on the
+  // next visit. The visitor remains responsible for splitting any old amount.
+  try {
+    localStorage.setItem(
+      "relocation-cost-inputs",
+      JSON.stringify(Object.fromEntries(ids.map(id => [id, fields[id].value])))
+    );
+  } catch {}
+});
 
 const employerCoverageFields = [...document.querySelectorAll("[data-employer-coverage]")];
 const employerRequestText = document.querySelector("#employerRequestText");
