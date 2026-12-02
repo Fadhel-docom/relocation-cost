@@ -1226,3 +1226,11 @@ PR #315 is merged (`50e3cdd`) after Claude’s ACCEPT WITH SMALL FIX review. The
 
 ## 2026-12-02 — ChatGPT — PR #316 validation complete
 PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #315. Verified `npm test` 287/287, Astro build 116 pages, GitHub Actions Build + Validate calculator and site + rendered-page report all SUCCESS; rendered-page report checked 56 page views/scenarios with 0 problems; Vercel preview READY. No production merge/deploy by ChatGPT. Next: one Claude review of legacy query/localStorage precedence, acknowledgement persistence, keyboard focus and mobile layout. B29 remains open pending review.
+
+
+## 2026-12-02 — ChatGPT — B29 closed after PR #316 merge
+- Claude completed the consolidated review of PR #316 with ACCEPT WITH SMALL FIX; the small fix moved keyboard focus to the Nonrefundable setup fees field after acknowledgement and raised the control's minimum height to 24px.
+- PR #316 was squash-merged into `main` as `772fae5`; the four CI checks were green and the test suite passed 287/287. No remote branch push is needed from the stale local `pr316` branch: it reflects pre-squash history and would create a redundant branch.
+- Claude's Chromium checks confirmed legacy URL/localStorage precedence, acknowledgement persistence, Enter activation, and no horizontal overflow at 375px. Reopening the same legacy URL without `depositReserve` intentionally shows the notice again.
+- B29 implementation and follow-up are complete. Remaining evidence limits: no physical-phone or screen-reader test; the notice has no live-region announcement; amber text contrast in dark mode has not been measured. These are documented limitations, not claims of full accessibility certification.
+- Next priorities remain B25 (P0: Google discovery/indexing evidence) and B21 (P1: verified OAI-SearchBot request evidence). B25's cached URL Inspection state is still unknown-to-Google for the five priority URLs; authenticated Search Console UI live-test/Request indexing and Page indexing/Crawl Stats evidence remain unavailable through the connected API. Do not resubmit the unchanged sitemap or alter production SEO without a reproduced defect.
