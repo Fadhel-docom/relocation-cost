@@ -241,7 +241,7 @@ export function costLines(input) {
   const lines = [
     ["travel", "Travel"],
     ["housing", "Temporary housing"],
-    ["setup", "One-time setup fees"],
+    ["setup", "Nonrefundable setup fees"],
     ["extras", "Packing / extras"],
     ["fuel", "Fuel"],
     ["insurance", "Moving insurance"],
