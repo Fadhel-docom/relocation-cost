@@ -8,11 +8,11 @@ import { buildEstimateEmail } from "../lib/estimate-email.js";
 import { buildEmployerRequest } from "../lib/employer-coverage.js";
 
 const form = document.querySelector("#calculator");
-const ids = ["fromState","toState","distance","size","type","travel","housing","setup","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"];
-const defaults = { fromState: "CA", toState: "TX", distance: "", size: "1", type: "0.65", travel: "0", housing: "0", setup: "0", extras: "0", fuel: "0", insurance: "0", packing: "0", equipment: "0", utilities: "0", storage: "0", tips: "0", specialty: "0", access: "0", employerCash: "0", employerDirect: "0", reserveWeeks: "0", weeklyLiving: "0" };
+const ids = ["fromState","toState","distance","size","type","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"];
+const defaults = { fromState: "CA", toState: "TX", distance: "", size: "1", type: "0.65", travel: "0", housing: "0", setup: "0", depositReserve: "0", extras: "0", fuel: "0", insurance: "0", packing: "0", equipment: "0", utilities: "0", storage: "0", tips: "0", specialty: "0", access: "0", employerCash: "0", employerDirect: "0", reserveWeeks: "0", weeklyLiving: "0" };
 const fields = Object.fromEntries(ids.map(id => [id, document.querySelector("#" + id)]));
 const optionalDetails = [
-  { id: "other-costs-details", inputIds: ["travel", "housing", "setup", "extras"] },
+  { id: "other-costs-details", inputIds: ["travel", "housing", "setup", "depositReserve", "extras"] },
   { id: "itemized-costs-details", inputIds: ["fuel", "insurance", "packing", "equipment", "utilities", "storage", "tips", "specialty", "access"] },
   { id: "employer-package-details", inputIds: ["employerCash", "employerDirect"] },
   { id: "cash-buffer-details", inputIds: ["reserveWeeks", "weeklyLiving"] }
@@ -60,6 +60,9 @@ const printCosts = document.querySelector("#printCosts");
 const printEl = id => document.querySelector("#" + id);
 const cashBox = document.querySelector("#cashBox");
 const reserveResult = document.querySelector("#reserveResult");
+const depositReserveResult = document.querySelector("#depositReserveResult");
+const depositReserveRow = document.querySelector("#depositReserveRow");
+const livingReserveRow = document.querySelector("#livingReserveRow");
 const cashNeededResult = document.querySelector("#cashNeededResult");
 const employerBox = document.querySelector("#employerBox");
 const employerCovered = document.querySelector("#employerCovered");
@@ -67,6 +70,7 @@ const employerGapValue = document.querySelector("#employerGapValue");
 const employerGapLabel = document.querySelector("#employerGapLabel");
 const employerGapRange = document.querySelector("#employerGapRange");
 const employerBufferRow = document.querySelector("#employerBufferRow");
+const employerBufferLabel = document.querySelector("#employerBufferLabel");
 const employerBufferGap = document.querySelector("#employerBufferGap");
 const marketBenchmark = document.querySelector("#marketBenchmark");
 const floorNote = document.querySelector("#floorNote");
@@ -92,6 +96,7 @@ const limits = {
   travel: { min: 0, max: 1000000 },
   housing: { min: 0, max: 1000000 },
   setup: { min: 0, max: 1000000 },
+  depositReserve: { min: 0, max: 1000000 },
   extras: { min: 0, max: 1000000 },
   fuel: { min: 0, max: 1000000 },
   insurance: { min: 0, max: 1000000 },
@@ -208,6 +213,7 @@ const inputs = (overrides = {}) => ({
   travel: num("travel"),
   housing: num("housing"),
   setup: num("setup"),
+  depositReserve: num("depositReserve"),
   extras: num("extras"),
   fuel: num("fuel"),
   insurance: num("insurance"),
@@ -290,6 +296,9 @@ const renderPrint = (inputData, resultData) => {
   text("printDistance", `${inputData.distance.toLocaleString("en-US")} miles`);
   text("printSize", fields.size.selectedOptions[0]?.textContent ?? "");
   text("printType", fields.type.selectedOptions[0]?.textContent ?? "");
+  text("printDepositReserve", money(resultData.depositReserve));
+  const depositRow = printEl("printDepositReserveRow");
+  if (depositRow) depositRow.hidden = resultData.depositReserve <= 0;
   text("printMove", money(resultData.move));
   text("printOther", money(resultData.other));
   text("printContingency", money(resultData.contingency));
@@ -319,11 +328,12 @@ const renderPrint = (inputData, resultData) => {
     printCosts.append(item);
   });
 
-  const hasReserve = resultData.reserve > 0;
+  const hasDepositReserve = resultData.depositReserve > 0;
+  const hasLivingReserve = resultData.reserve > 0;
   const reserveRow = printEl("printReserveRow");
   const cashRow = printEl("printCashRow");
-  if (reserveRow) reserveRow.hidden = !hasReserve;
-  if (cashRow) cashRow.hidden = !hasReserve;
+  if (reserveRow) reserveRow.hidden = !hasLivingReserve;
+  if (cashRow) cashRow.hidden = !(hasDepositReserve || hasLivingReserve);
   text("printReserve", money(resultData.reserve));
   text("printCash", money(resultData.cashNeeded));
 };
@@ -345,6 +355,9 @@ const renderEmployer = (inputData, resultData) => {
   set(employerGapValue, money(Math.abs(gap.gap)));
   set(employerGapRange, `Across the indicative range: ${gapText(gap.gapLow)} to ${gapText(gap.gapHigh)}`);
   if (employerBufferRow) employerBufferRow.hidden = gap.gapWithBuffer === null;
+  if (employerBufferLabel) employerBufferLabel.textContent = inputData.depositReserve > 0 && resultData.reserve > 0
+    ? "Including refundable deposits and living cash buffer:"
+    : inputData.depositReserve > 0 ? "Including refundable deposit cash:" : "Including living cash buffer:";
   if (gap.gapWithBuffer !== null) set(employerBufferGap, gapText(gap.gapWithBuffer));
   set(printEl("printEmployer"), money(gap.covered));
   set(printEl("printEmployerGap"), gapText(gap.gap));
@@ -354,11 +367,13 @@ const renderEmployer = (inputData, resultData) => {
 // estimate on screen next to the error message.
 const clearResults = () => {
   const dash = "—";
-  [result, moveResult, otherResult, contingencyResult, range, publishedRange, mobileTotal, mobileRange, marketBenchmark, reserveResult, cashNeededResult]
+  [result, moveResult, otherResult, contingencyResult, range, publishedRange, mobileTotal, mobileRange, marketBenchmark, depositReserveResult, reserveResult, cashNeededResult]
     .forEach(el => { if (el) el.textContent = dash; });
   if (floorNote) floorNote.hidden = true;
   if (publishedRangeBox) publishedRangeBox.hidden = true;
   if (cashBox) cashBox.hidden = true;
+  if (depositReserveRow) depositReserveRow.hidden = true;
+  if (livingReserveRow) livingReserveRow.hidden = true;
   if (employerBox) employerBox.hidden = true;
   if (breakdownBar) {
     breakdownBar.replaceChildren();
@@ -374,9 +389,9 @@ const clearResults = () => {
   if (tipsList) tipsList.replaceChildren();
   // The browser's own print menu bypasses the print button, so the printable
   // summary must not keep the last valid figures either.
-  ["printRoute", "printDistance", "printSize", "printType", "printMove", "printOther", "printContingency", "printTotal", "printRange"]
+  ["printRoute", "printDistance", "printSize", "printType", "printDepositReserve", "printMove", "printOther", "printContingency", "printTotal", "printRange"]
     .forEach(id => { const el = printEl(id); if (el) el.textContent = dash; });
-  ["printPublishedRangeRow", "printEmployerRow", "printEmployerGapRow", "printReserveRow", "printCashRow"]
+  ["printPublishedRangeRow", "printEmployerRow", "printEmployerGapRow", "printDepositReserveRow", "printReserveRow", "printCashRow"]
     .forEach(id => { const el = printEl(id); if (el) el.hidden = true; });
   if (printCosts) {
     const message = document.createElement("li");
@@ -420,8 +435,11 @@ const calculate = () => {
   }
   if (floorNote) floorNote.hidden = !resultData.moveFloored;
   if (cashBox) {
-    cashBox.hidden = resultData.reserve <= 0;
+    cashBox.hidden = resultData.reserve <= 0 && resultData.depositReserve <= 0;
+    depositReserveResult.textContent = money(resultData.depositReserve);
     reserveResult.textContent = money(resultData.reserve);
+    if (depositReserveRow) depositReserveRow.hidden = resultData.depositReserve <= 0;
+    if (livingReserveRow) livingReserveRow.hidden = resultData.reserve <= 0;
     cashNeededResult.textContent = money(resultData.cashNeeded);
   }
 
@@ -554,7 +572,7 @@ form?.addEventListener("change", event => {
 fields.fromState?.addEventListener("change", applyStateDistance);
 fields.toState?.addEventListener("change", applyStateDistance);
 
-["distance","size","type","travel","housing","setup","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"].forEach(id =>
+["distance","size","type","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"].forEach(id =>
   fields[id]?.addEventListener("input", calculate)
 );
 
