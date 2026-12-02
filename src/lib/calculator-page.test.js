@@ -24,6 +24,13 @@ test("optional calculator sections start collapsed and remain keyboard-discovera
   }
 });
 
+test("refundable deposits have a separate cash-only input and are not described as expenses", () => {
+  assert.match(page, /id="depositReserve"/);
+  assert.match(page, /Refundable deposit cash/);
+  assert.match(page, /excluded from the estimate, contingency and price ranges/);
+  assert.match(script, /depositReserve: num\("depositReserve"\)/);
+});
+
 test("saved or shared optional values reveal the relevant section", () => {
   assert.match(script, /const revealOptionalDetails = \(\) =>/);
   assert.match(script, /hasSavedOrSharedValue/);
