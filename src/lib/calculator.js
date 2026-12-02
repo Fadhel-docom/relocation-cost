@@ -40,6 +40,7 @@ const INPUT_LIMITS = {
   travel: { min: 0, max: 1000000 },
   housing: { min: 0, max: 1000000 },
   setup: { min: 0, max: 1000000 },
+  depositReserve: { min: 0, max: 1000000 },
   extras: { min: 0, max: 1000000 },
   fuel: { min: 0, max: 1000000 },
   insurance: { min: 0, max: 1000000 },
@@ -87,7 +88,7 @@ export function getFullServiceRange(distance, size) {
 
 export function calculateBudget(
   {
-    distance, size, type, travel = 0, housing = 0, setup = 0, extras = 0,
+    distance, size, type, travel = 0, housing = 0, setup = 0, depositReserve = 0, extras = 0,
     fuel = 0, insurance = 0, packing = 0, equipment = 0, utilities = 0,
     storage = 0, tips = 0, specialty = 0, access = 0,
     reserveWeeks = 0, weeklyLiving = 0,
@@ -99,6 +100,7 @@ export function calculateBudget(
     validateNumber("travel", travel, INPUT_LIMITS.travel);
     validateNumber("housing", housing, INPUT_LIMITS.housing);
     validateNumber("setup", setup, INPUT_LIMITS.setup);
+    validateNumber("depositReserve", depositReserve, INPUT_LIMITS.depositReserve);
     validateNumber("extras", extras, INPUT_LIMITS.extras);
     validateNumber("fuel", fuel, INPUT_LIMITS.fuel);
     validateNumber("insurance", insurance, INPUT_LIMITS.insurance);
@@ -148,14 +150,17 @@ export function calculateBudget(
   // The cash buffer is money the user plans to hold until the first income, not
   // an estimated expense: it is outside the contingency and the indicative range.
   const reserve = reserveWeeks * weeklyLiving;
+  // Refundable deposits are temporary cash tied up, not permanent moving costs.
+  const cashNeeded = total + depositReserve + reserve;
 
   return {
     move,
     moveFloored,
     other,
     contingency,
+    depositReserve,
     reserve,
-    cashNeeded: total + reserve,
+    cashNeeded,
     total,
     rangeLow: total * DEFAULT_RANGE_LOW,
     rangeHigh: total * DEFAULT_RANGE_HIGH,
@@ -173,7 +178,7 @@ export function costBreakdown(input, result) {
     { key: "move", label: "Move", amount: result.move },
     { key: "travel", label: "Travel", amount: get("travel") },
     { key: "housing", label: "Temporary housing", amount: get("housing") },
-    { key: "setup", label: "Deposits / setup", amount: get("setup") },
+    { key: "setup", label: "One-time setup fees", amount: get("setup") },
     {
       key: "extras",
       label: "Packing, extras and itemized costs",
@@ -269,7 +274,7 @@ export function employerGap({ employerCash = 0, employerDirect = 0 }, result) {
     gap,
     gapLow: result.rangeLow - covered,
     gapHigh: result.rangeHigh - covered,
-    gapWithBuffer: result.reserve > 0 ? result.cashNeeded - covered : null,
+    gapWithBuffer: (result.depositReserve > 0 || result.reserve > 0) ? result.cashNeeded - covered : null,
     status: gap > 0 ? "short" : gap < 0 ? "surplus" : "even",
   };
 }
