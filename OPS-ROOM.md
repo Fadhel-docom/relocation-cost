@@ -1260,3 +1260,11 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Important property correction: connected Search Console property is `https://relocation-cost-psi.vercel.app/`, not `relocation-cost.com`. Inspecting the latter is denied because it is outside the selected property. On the correct Vercel property, all five priority URLs remain cached `URL is unknown to Google` with neutral verdict and unspecified robots/fetch/indexing fields. Not a live test or proof of a block.
 - Connected OpenSEO API still lacks Live URL Test, Request indexing, Page indexing reason groups and Crawl Stats. Next: authenticated Search Console UI on the five Vercel-property URLs; record live HTTP/crawl/indexability/canonical results; request indexing once only if checks pass; capture Page indexing reasons and Crawl Stats if available. No mass requests, sitemap resubmission, or unsupported production SEO edits.
 - Full evidence and exact query/page figures: `docs/operations/WORK-LOG.md` (2026-12-03 entry).
+
+
+## 2026-12-03 — B31 closed; B20 product-led visibility work prepared for Claude
+- Claude merged PR #319 at `76ec0d8`. Production Vercel deployment is READY on the same commit. Vercel fetch HTTP 200 confirms the quote comparator and refundable-deposit field are present. The initial web-index HTML was stale cache; Verify live site workflow #283 confirmed the published commit and required phrases across nine pages.
+- B31's five criteria all PASS on deployed code; see `docs/operations/B31-LIVE-ACCEPTANCE-AND-DISTRIBUTION-2026-12-03.md` and the updated BACKLOG/WORK-LOG.
+- B20 is now executing product-led discovery work without repeating GSC: clearer calculator/homepage title, H1 and descriptions; contextual links to `/calculator/#quote-comparator` from four relevant pages; three unpublished article drafts under `docs/marketing/drafts/`.
+- No prices, estimate formula, coefficients, analytics, indexing requests, sitemap changes or production publication of the draft posts. No traffic uplift is claimed.
+- Next: one Claude review of the consolidated PR for SEO title quality, internal-link placement, editorial accuracy and tests. Do not merge before review. After merge, verify production title/link HTML and keep drafts unpublished pending editorial/source review.
