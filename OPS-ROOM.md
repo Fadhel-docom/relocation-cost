@@ -1252,3 +1252,11 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - المطلوب: مراجعة Claude واحدة موحدة لـ PR #318 فقط، وفق الأسئلة داخل ملف المصفوفة. لا تبدأ Phase 2–5 قبل قرار GO/NO-GO مكتوب جديد.
 - B25 لا يزال P0 ويستمر بالتوازي؛ لا يؤخره عمل محرك الأسعار.
 - لا تغيير في الإنتاج أو الأسعار أو المعادلات أو المعاملات. سجل التفاصيل والقيود والاختبارات في `docs/operations/WORK-LOG.md`، وحالة B30 في `docs/operations/BACKLOG.md`.
+
+
+## 2026-12-03 — Latest handoff after Claude's PR #318 review
+- Claude's **ACCEPT WITH SMALL FIX** corrections are merged in `main` at `7cba36b`; four CI checks green. CMR window and PODS evidence are corrected in the matrix. B30 Phase 0 is accepted/closed; Phase 1 price calibration remains NO-GO until new qualifying evidence and a written owner decision.
+- B25 remains P0. Fresh GSC final window 2026-11-03..11-30: 611 impressions / 0 clicks; homepage 498 / 0 / position 41.1. Calculator-intent queries still map to homepage (package calculator 82 / pos 32.2; expenses calculator 40 / 32.4; cost calculator 23 / 30.2).
+- Important property correction: connected Search Console property is `https://relocation-cost-psi.vercel.app/`, not `relocation-cost.com`. Inspecting the latter is denied because it is outside the selected property. On the correct Vercel property, all five priority URLs remain cached `URL is unknown to Google` with neutral verdict and unspecified robots/fetch/indexing fields. Not a live test or proof of a block.
+- Connected OpenSEO API still lacks Live URL Test, Request indexing, Page indexing reason groups and Crawl Stats. Next: authenticated Search Console UI on the five Vercel-property URLs; record live HTTP/crawl/indexability/canonical results; request indexing once only if checks pass; capture Page indexing reasons and Crawl Stats if available. No mass requests, sitemap resubmission, or unsupported production SEO edits.
+- Full evidence and exact query/page figures: `docs/operations/WORK-LOG.md` (2026-12-03 entry).
