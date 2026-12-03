@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { compareQuotes } from "./quote-comparator.js";
 
 const quote = (overrides = {}) => ({
@@ -69,4 +70,20 @@ test("blank optional fees are treated as zero without becoming market assumption
 test("rejects malformed quote collections", () => {
   assert.equal(compareQuotes([]).valid, false);
   assert.equal(compareQuotes([quote()]).valid, false);
+});
+
+test("preserves all declared estimate types and treats invalid types as unknown", () => {
+  for (const bindingStatus of ["binding", "non-binding", "not-to-exceed", "unknown"]) {
+    const result = compareQuotes([quote({ bindingStatus }), quote({ id: "B" })]);
+    assert.equal(result.quotes[0].bindingStatus, bindingStatus);
+  }
+  const invalid = compareQuotes([quote({ bindingStatus: "guaranteed-cheapest" }), quote({ id: "B" })]);
+  assert.equal(invalid.quotes[0].bindingStatus, "unknown");
+});
+
+test("quote comparison stays local and includes a responsive stacked mobile layout", () => {
+  const component = readFileSync(new URL("../components/QuoteComparator.astro", import.meta.url), "utf8");
+  assert.doesNotMatch(component, /localStorage|sessionStorage|fetch\\s*\\(|sendBeacon|@vercel\\/analytics|track\\s*\\(/i);
+  assert.match(component, /grid gap-5 lg:grid-cols-2/);
+  assert.match(component, /not saved, sent to us, or included in analytics/);
 });
