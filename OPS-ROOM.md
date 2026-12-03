@@ -1296,3 +1296,12 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Completed B17 Prototype A as research only: `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`. 14 FAM Exhibit 612.3-1 provides both average ft³ and average net lb for 27 listed item types; 3 candidate types are deliberately blank because an item-specific pair was not verified in this pass. Source caveats and scope are recorded.
 - Prototype A stop decision: sufficient to retain a limited seed dictionary, insufficient to claim comprehensive household coverage. Stop here; do not fill blanks using estimates, dimensions, or a generic lb/ft³ rule. Prototype B and all production work remain untouched.
 - No prices, price coefficients, calculator formulas, UI, route data, or production files changed.
+
+
+## 2026-12-03 — B17 Prototype A full Exhibit 612.3-1 audit (PR only)
+
+- Re-read the complete item table in the official U.S. Department of State 14 FAM Exhibit 612.3-1 (CT:LOG-363; 2022-10-05), alongside 14 FAM 612.3-1 guidance (CT:LOG-418; 2025-06-05). This is a Foreign Service planning reference, not a representative U.S. household survey or consumer-price dataset.
+- The prior three blanks were incorrect: the exhibit contains Sofa, 2-cushion (35 ft³ / 245 lb), Sofa, 3-cushion (50 / 350), three refrigerator capacity bands (30 / 210; 45 / 315; 60 / 420), and Washing machine (25 / 200). All values are average cubic feet per piece and average estimated net pounds per piece, copied as listed.
+- B17 dictionary now has 33 rows with both source fields. It keeps sofa and refrigerator subtypes distinct; it does not use the general unlisted-item density rule as item-specific evidence. No conversions, quantities, presets, coefficients, prices or formula changes.
+- This change is proposed in a PR branch only. No direct push to main. Prototype B remains NOT STARTED by explicit owner instruction.
+- Official source: https://fam.state.gov/FAM/14FAM/14FAM0610.html
