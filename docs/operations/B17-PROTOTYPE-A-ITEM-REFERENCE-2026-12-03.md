@@ -1,26 +1,42 @@
 # B17 Prototype A — sourced household-item reference list
 
-**Date:** 2026-12-03  
+**Date:** 2026-12-03 (full Exhibit audit follow-up)  
 **Status:** research-only inventory dictionary; not production data  
-**Scope:** 30 candidate item labels; no prices, rates, coefficients, household totals, bedroom mapping, vehicle-fit logic, or production changes.
+**Scope:** 33 source-listed item rows; no prices, rates, coefficients, household totals, bedroom mapping, vehicle-fit logic, or production changes.
 
-## Source decision
+## Source and full-table audit
 
-The usable primary source found for this prototype is the U.S. Department of State's **14 FAM 612.3-1 / Exhibit 612.3-1, “Personal Effects Net Weight and Cubic Foot Measure for Estimating Net Shipment or Storage Weights.”**
+The complete item table in the U.S. Department of State's **14 FAM Exhibit 612.3-1, “Personal Effects Net Weight and Cubic Foot Measure for Estimating Net Shipment or Storage Weights”** was reviewed, not just the earlier extracted living-room/dining-room/bedroom rows.
 
-- Guidance section 14 FAM 612.3-1: https://fam.state.gov/FAM/14FAM/14FAM0610.html
-- Exhibit data revision shown on the table: CT:LOG-363, 2022-10-05.
-- Explanatory guidance revision: CT:LOG-418, 2025-06-05.
+- Official source: https://fam.state.gov/FAM/14FAM/14FAM0610.html
+- Exhibit revision: CT:LOG-363, 2022-10-05.
+- Related explanatory guidance 14 FAM 612.3-1: CT:LOG-418, 2025-06-05.
+- The exhibit columns are **Average Cubic Feet per Piece** and **Average Estimated Net Weight (Pounds)**.
+- The exhibit is a Foreign Service household-effects planning guide, not a representative survey of U.S. households or a consumer-moving price dataset.
+- The guidance says the figures are averages for guidance; actual shipment weight should be weighed where possible. Fragile-item estimates may include preliminary packing/crating materials. The cubic-foot value indicates item size. The general 7 lb/ft³ screening rule in the guidance is for unlisted articles and is not substituted for missing item-level observations.
 
-The exhibit supplies both **average cubic feet per piece** and **average estimated net weight in pounds** for the listed items. It is an official Foreign Service household-effects planning guide, not a representative survey of all U.S. households or a consumer-moving dataset. The source itself says the figures are averages for guidance, actual shipment weight should be obtained by weighing where possible, and the cubic-foot column indicates item size. It also notes that the listed weights for fragile items normally include preliminary packing/crating materials.
+### Results of the three requested searches
+
+All three item families are present in the full Exhibit, so the previous blanks are corrected:
+
+| Requested item | Exact Exhibit wording | Average ft³ per piece | Average estimated net lb per piece |
+|---|---|---:|---:|
+| Sofa | Sofa, 2-cushion | 35 | 245 |
+| Sofa | Sofa, 3-cushion | 50 | 350 |
+| Refrigerator | Refrigerator (6 cubic feet or less) | 30 | 210 |
+| Refrigerator | Refrigerator (7 to 10 cubic feet) | 45 | 315 |
+| Refrigerator | Refrigerator (11 cubic feet and over) | 60 | 420 |
+| Washer | Washing machine | 25 | 200 |
+
+**Important precision:** the source does not provide one generic sofa or one generic refrigerator value. Sofa is differentiated by cushion count; refrigerator is differentiated by appliance capacity. The dictionary preserves those source categories rather than collapsing them into a single assumed household item.
 
 ## Prototype A item dictionary
 
-All values below are copied as published in 14 FAM Exhibit 612.3-1. “Per piece” means one listed article/set as described by the source. No derived or converted values are included.
+Values below are transcribed as published in Exhibit 612.3-1. “Per piece” means one listed article or set as described by the source. No conversions or derived values are included.
 
 | # | Room/group | Item as described by source | Average ft³ per piece | Average net lb per piece | Source |
 |---:|---|---|---:|---:|---|
-| 1 | Living room | Bench, fireplace or piano type | 5 | 35 | 14 FAM Exhibit 612.3-1 |
+| 1 | Living room | Bench (fireplace or piano type) | 5 | 35 | 14 FAM Exhibit 612.3-1 |
 | 2 | Living room | Bookcase | 20 | 125 | 14 FAM Exhibit 612.3-1 |
 | 3 | Living room | Bookshelves, sectional | 3 | 25 | 14 FAM Exhibit 612.3-1 |
 | 4 | Living room | Chair, occasional | 15 | 90 | 14 FAM Exhibit 612.3-1 |
@@ -47,25 +63,28 @@ All values below are copied as published in 14 FAM Exhibit 612.3-1. “Per piece
 | 25 | Bedroom | Bed, king-size (including spring and mattress) | 70 | 400 | 14 FAM Exhibit 612.3-1 |
 | 26 | Bedroom | Bed, single (including spring and mattress) | 40 | 200 | 14 FAM Exhibit 612.3-1 |
 | 27 | Bedroom | Chair, boudoir | 10 | 40 | 14 FAM Exhibit 612.3-1 |
-| 28 | Not specified in this extraction | Sofa / standard three-seat sofa |  |  | No item-specific pair verified in this prototype; intentionally blank |
-| 29 | Kitchen/appliance | Refrigerator, household |  |  | No item-specific pair verified in this prototype; intentionally blank |
-| 30 | Laundry/appliance | Washer, household |  |  | No item-specific pair verified in this prototype; intentionally blank |
+| 28 | Miscellaneous (source section) | Sofa, 2-cushion | 35 | 245 | 14 FAM Exhibit 612.3-1 |
+| 29 | Miscellaneous (source section) | Sofa, 3-cushion | 50 | 350 | 14 FAM Exhibit 612.3-1 |
+| 30 | Appliances | Refrigerator (6 cubic feet or less) | 30 | 210 | 14 FAM Exhibit 612.3-1 |
+| 31 | Appliances | Refrigerator (7 to 10 cubic feet) | 45 | 315 | 14 FAM Exhibit 612.3-1 |
+| 32 | Appliances | Refrigerator (11 cubic feet and over) | 60 | 420 | 14 FAM Exhibit 612.3-1 |
+| 33 | Appliances | Washing machine | 25 | 200 | 14 FAM Exhibit 612.3-1 |
 
 ## Interpretation and restrictions
 
-1. The 27 populated rows are source averages, not guaranteed measurements, statistical ranges, or universal consumer-household constants.
-2. The three blank rows are intentionally unfilled. Do not infer values from dimensions, online listings, another item's average, or a pounds-per-cubic-foot conversion.
-3. Do not fill a blank with the 14 FAM general screening rule for unlisted goods. This prototype deliberately preserves missing item-level evidence rather than turning a general rule into a per-item coefficient.
-4. Keep weight and volume as two independent source fields. Do not derive one from the other.
-5. The source does not establish typical item quantities by bedroom count, household size, or family composition. Quantities must remain user-entered; no preset quantity assumptions are authorized by this prototype.
-6. This list does not establish vehicle classes, usable truck cube, payload limits, number of trips, shipment allocation, moving prices, or DIY rental prices.
+1. All 33 rows have both fields in the same primary reference. They are source averages, not guaranteed measurements, statistical ranges, or universal consumer-household constants.
+2. Do not collapse sofa cushion categories or refrigerator capacity categories. If the visitor cannot identify the matching source category, the model must preserve uncertainty rather than silently choose one.
+3. Keep weight and volume as independent source fields. Do not derive one from the other.
+4. The source does not establish typical item quantities by bedroom count, household size, or family composition. Quantities must remain user-entered; no preset quantity assumptions are authorized.
+5. This list does not establish vehicle classes, usable truck cube, payload limits, number of trips, shipment allocation, moving prices, or DIY rental prices.
+6. The general unlisted-item density rule is not an item-specific source value and must not be used to fill or manufacture named-item rows.
 
 ## Stop / continuation decision
 
-**Prototype A's source gate is met for a limited seed dictionary:** 27 named items have both source fields in one official primary reference; 3 candidate item types remain blank. This is sufficient to preserve a research-only item dictionary, but not sufficient to claim broad household coverage or build a complete household inventory model.
+**Prototype A source coverage is improved:** the full Exhibit audit resolves all three previously blank candidate families through six source-specific rows (two sofa variants, three refrigerator capacity bands, one washing machine). This is still a limited seed dictionary, not a comprehensive household inventory or a representative consumer shipment dataset.
 
-Stop Prototype A here. Do not expand by importing unsupported secondary numbers. A future extension requires item-level primary sources with both volume and weight, or a separately approved source-quality rule. Prototype B (vehicle-fit) is not part of this work.
+Stop Prototype A here. Do not begin Prototype B, vehicle fit, household presets, production inventory UI, or price integration under this task. Those require separate authorization and additional evidence.
 
 ## Production boundary
 
-No production files, calculator formulas, prices, coefficients, route data, UI, or deployments were changed. This document is research evidence only.
+No production files, calculator formulas, prices, coefficients, household-size assumptions, route data, UI, or deployments changed. This is research evidence only.

@@ -3249,3 +3249,10 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - Prepared the article as `/compare-moving-company-quotes/` with source-linked interstate rules, clear state-move scope, links to the quote comparator, and one contextual inbound link from the existing “reading a moving quote” guide. Existing source-reviewed draft retained; the other two drafts remain unpublished and untouched.
 - This is a separate content PR. It is not merged or published yet; CI/build/render checks and Claude's editorial/legal-source review remain required. No claim of search uplift or indexing is made.
 - B25 remains separate and blocked on authenticated Search Console UI evidence; do not conflate article publication with resolving URL discovery.
+## 2026-12-03 — B17 Prototype A full Exhibit 612.3-1 audit (PR only)
+
+- Re-read the complete item table in the official U.S. Department of State 14 FAM Exhibit 612.3-1 (CT:LOG-363; 2022-10-05), alongside 14 FAM 612.3-1 guidance (CT:LOG-418; 2025-06-05). This is a Foreign Service planning reference, not a representative U.S. household survey or consumer-price dataset.
+- The prior three blanks were incorrect: the exhibit contains Sofa, 2-cushion (35 ft³ / 245 lb), Sofa, 3-cushion (50 / 350), three refrigerator capacity bands (30 / 210; 45 / 315; 60 / 420), and Washing machine (25 / 200). All values are average cubic feet per piece and average estimated net pounds per piece, copied as listed.
+- B17 dictionary now has 33 rows with both source fields. It keeps sofa and refrigerator subtypes distinct; it does not use the general unlisted-item density rule as item-specific evidence. No conversions, quantities, presets, coefficients, prices or formula changes.
+- This change is proposed in a PR branch only. No direct push to main. Prototype B remains NOT STARTED by explicit owner instruction.
+- Official source: https://fam.state.gov/FAM/14FAM/14FAM0610.html
