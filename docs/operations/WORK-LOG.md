@@ -3241,3 +3241,11 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - Added `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`: 27 item rows have both source values; 3 candidate rows (standard sofa, household refrigerator, household washer) remain blank because no item-specific pair was verified in this pass. No imputation, conversions, quantities, prices, rates, or coefficients.
 - Stop decision: the source gate is met for a limited 27-item seed list, not for comprehensive household coverage. Stop Prototype A here; do not import unsupported secondary values. Prototype B is not started.
 - No production code/data/formula/price/UI/route/deployment changes.
+
+
+## 2026-12-03 — B20 product-led visibility: first FMCSA guide prepared for publication (separate PR)
+
+- Selected `compare-moving-company-quotes.md` from the three existing FMCSA-reviewed drafts because it directly supports the quote comparator already live in the calculator and answers a clear decision-stage task.
+- Prepared the article as `/compare-moving-company-quotes/` with source-linked interstate rules, clear state-move scope, links to the quote comparator, and one contextual inbound link from the existing “reading a moving quote” guide. Existing source-reviewed draft retained; the other two drafts remain unpublished and untouched.
+- This is a separate content PR. It is not merged or published yet; CI/build/render checks and Claude's editorial/legal-source review remain required. No claim of search uplift or indexing is made.
+- B25 remains separate and blocked on authenticated Search Console UI evidence; do not conflate article publication with resolving URL discovery.
