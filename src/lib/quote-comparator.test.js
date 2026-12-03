@@ -35,7 +35,7 @@ test("flags service-scope differences instead of implying equal offers", () => {
     quote({ id: "B", services: { packing: "additional", valuation: "included", storage: "unknown", access: "included", fuel: "unknown" } }),
   ]);
   assert.equal(result.comparison.sameScope, false);
-  assert.deepEqual(result.comparison.scopeDifferences, ["packing"]);
+  assert.deepEqual(result.comparison.scopeDifferences, ["packing", "storage", "fuel"]);
 });
 
 test("treats unconfirmed service inclusions as unknown, not included", () => {
@@ -86,4 +86,15 @@ test("quote comparison stays local and includes a responsive stacked mobile layo
   assert.doesNotMatch(component, /localStorage|sessionStorage|fetch\s*\(|sendBeacon|@vercel\/analytics|track\s*\(/i);
   assert.match(component, /grid gap-5 lg:grid-cols-2/);
   assert.match(component, /not saved, sent to us, or included in analytics/);
+});
+
+test("two unknown statuses are not reported as matching scope", () => {
+  const result = compareQuotes([quote({ services: {} }), quote({ id: "B", services: {} })]);
+  assert.equal(result.comparison.sameScope, false);
+  assert.equal(result.comparison.scopeDifferences.length, 5);
+});
+
+test("an extra fee without an amount is reported as missing", () => {
+  const result = compareQuotes([quote({ services: { packing: "additional" }, fees: {} }), quote({ id: "B", services: {}, fees: {} })]);
+  assert.deepEqual(result.comparison.missingFees, [{ id: "A", key: "packing" }]);
 });

@@ -36,10 +36,15 @@ export function compareQuotes(quotes) {
 
   const [first, second] = normalized;
   const lowerQuoteId = first.adjustedTotal === second.adjustedTotal ? null : first.adjustedTotal < second.adjustedTotal ? first.id : second.id;
-  const scopeDifferences = QUOTE_SERVICE_FIELDS.filter(key => first.services[key] !== second.services[key]);
+  // "unknown" never counts as a match, even when both offers are unknown.
+  const scopeDifferences = QUOTE_SERVICE_FIELDS.filter(key => first.services[key] !== second.services[key] || first.services[key] === "unknown");
+  // Marked as an extra fee but no amount entered: that quote's total is incomplete.
+  const missingFees = normalized.flatMap(quote => QUOTE_SERVICE_FIELDS
+    .filter(key => quote.services[key] === "additional" && !(quote.fees[key] > 0))
+    .map(key => ({ id: quote.id, key })));
   return {
     valid: true,
     quotes: normalized,
-    comparison: { lowerQuoteId, difference: Math.abs(first.adjustedTotal - second.adjustedTotal), sameScope: scopeDifferences.length === 0, scopeDifferences },
+    comparison: { lowerQuoteId, difference: Math.abs(first.adjustedTotal - second.adjustedTotal), sameScope: scopeDifferences.length === 0, scopeDifferences, missingFees },
   };
 }

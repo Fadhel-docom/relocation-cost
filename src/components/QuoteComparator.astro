@@ -128,6 +128,10 @@ const fees = [
     summary.querySelector("[data-quote-scope]").textContent = data.comparison.sameScope
       ? "The service-inclusion statuses match for all listed categories."
       : `Service status differs or is unknown for: ${data.comparison.scopeDifferences.join(", ")}. Review these items before comparing totals.`;
+    const missing = data.comparison.missingFees.map(item => `${item.key} (Quote ${item.id})`);
+    if (missing.length) {
+      summary.querySelector("[data-quote-winner]").textContent = `${winner} Incomplete: marked as an extra fee with no amount entered: ${missing.join(", ")}.`;
+    }
   };
   cards.forEach(card => card.addEventListener("input", render));
   cards.forEach(card => card.addEventListener("change", render));
