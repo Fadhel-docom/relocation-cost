@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import GuideSchema from "../components/GuideSchema.astro";
+import GuideNext from "../components/GuideNext.astro";
+
+const path = "/compare-moving-company-quotes/";
+const title = "How to Compare Two Moving Company Quotes Without Comparing Only the Headline Price";
+const description = "Compare interstate moving estimates by inventory, estimate type, included services, valuation, extra charges and written conditions—not just the headline price.";
+---
+<Layout title="How to Compare Moving Company Quotes | Relocation Cost" description={description}>
+  <article class="mx-auto max-w-3xl px-5 py-14">
+    <GuideSchema title={title} description={description} path={path} />
+    <p class="text-sm font-semibold uppercase tracking-widest text-sky-700">Moving guide</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">{title}</h1>
+    <p class="mt-5 text-lg leading-8 text-slate-600">Two moving estimates can show different totals because they may describe different inventory, dates or services. A lower number is not enough to show that two offers cover the same move.</p>
+
+    <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-6 text-slate-700">
+      <p><strong>Scope:</strong> This guide focuses on interstate household-goods moves. Rules for moves within one state can differ. It is a plain-language summary of public guidance, not legal advice. Read the official FMCSA pages and the terms of your own written estimate.</p>
+    </div>
+
+    <h2 class="mt-10 text-2xl font-bold">1. Make sure both offers describe the same move</h2>
+    <p class="mt-4 leading-7 text-slate-700">Compare the pickup and delivery locations, inventory, shipment size, requested services, access conditions and pickup or delivery dates. If one mover priced fewer items or a different service, the totals are not directly comparable.</p>
+    <p class="mt-4 leading-7 text-slate-700">Ask each mover to correct the inventory or scope in its written estimate before comparing the amounts. For interstate moves, FMCSA's Subpart D explains when a physical survey is required: generally when the origin is within 50 miles of the mover's or agent's place of business, unless the customer waives it in a signed written agreement before loading. See <a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/protect-your-move/how-to/subpartD" target="_blank" rel="noopener noreferrer">FMCSA's estimating-charge rules</a>.</p>
+
+    <h2 class="mt-10 text-2xl font-bold">2. Identify the estimate type and read its conditions</h2>
+    <p class="mt-4 leading-7 text-slate-700">FMCSA describes two federal estimate types for interstate moves: <strong>binding</strong> and <strong>non-binding</strong>. A binding estimate is based on the quantities and services listed. If additional items or services are added, or certain unforeseen conditions arise, the mover must prepare a new binding estimate to include them. A non-binding estimate is not a guaranteed final cost; final charges are based on actual shipment weight, services provided and the mover's tariff. Read the written terms and ask the mover to explain anything unclear.</p>
+    <p class="mt-4 leading-7 text-slate-700">For a non-binding estimate, FMCSA says the mover cannot require more than 110% of the estimate at delivery. That is an at-delivery rule, not a reason to ignore separately requested additional services or tariff-defined impracticable operations. Review the applicable terms and ask the mover about any exception. <a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/what-binding-move-estimate" target="_blank" rel="noopener noreferrer">Read FMCSA's explanation of binding and non-binding estimates</a>.</p>
+
+    <h2 class="mt-10 text-2xl font-bold">3. Compare what each offer includes</h2>
+    <p class="mt-4 leading-7 text-slate-700">Review the same categories on both offers:</p>
+    <ul class="mt-4 list-disc space-y-2 pl-6 leading-7 text-slate-700">
+      <li>Packing and packing materials</li>
+      <li>Valuation or liability protection selected</li>
+      <li>Storage, including handling and delivery conditions</li>
+      <li>Stairs, elevators, long carries and other access requirements</li>
+      <li>Fuel or other listed surcharges</li>
+    </ul>
+    <p class="mt-4 leading-7 text-slate-700">Mark each category as included, an additional charge, or not confirmed. “Not confirmed” is not proof that a service is included.</p>
+    <p class="mt-4 leading-7 text-slate-700">Be careful with the word “insurance.” FMCSA distinguishes a mover's valuation or liability options from separate third-party insurance. Interstate movers must offer Full Value Protection and Released Value; Released Value is limited liability, not full replacement coverage. Ask for the exact option, cost, deductible and written terms. <a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/understanding-valuation-and-insurance-options" target="_blank" rel="noopener noreferrer">FMCSA: Understanding Valuation and Insurance Options</a>.</p>
+
+    <h2 class="mt-10 text-2xl font-bold">4. Add only charges that are actually stated</h2>
+    <p class="mt-4 leading-7 text-slate-700">Start with the amount in the written estimate. Add a fee only when the document identifies it and it is not already included in the quoted amount. Do not count the same charge twice. If a fee is possible but its amount is unknown, ask the mover for clarification rather than guessing.</p>
+    <p class="mt-4 leading-7 text-slate-700">The <a class="font-semibold text-sky-700 underline" href="/calculator/#quote-comparator">moving quote comparison tool</a> lets you enter two offers, record estimate wording and service statuses, and add known extra fees. It does not fetch market prices, predict missing charges or decide which company is best. Your entries stay in the current browser tab.</p>
+
+    <h2 class="mt-10 text-2xl font-bold">5. Check the company and the paperwork</h2>
+    <p class="mt-4 leading-7 text-slate-700">Confirm whether you are dealing with the mover that will transport the shipment or a broker arranging the move. For interstate moves, use <a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/protect-your-move/search-mover" target="_blank" rel="noopener noreferrer">FMCSA's mover search</a> to check registration and complaint history. Keep the written estimate, inventory, order for service and bill of lading, and read completed documents before signing.</p>
+
+    <h2 class="mt-10 text-2xl font-bold">6. Ask about unresolved differences in writing</h2>
+    <p class="mt-4 leading-7 text-slate-700">Before choosing, ask about exclusions, inventory changes, pickup and delivery conditions, payment terms, valuation and how additional services are priced. Keep the revised written estimate and any explanation with your moving documents.</p>
+    <p class="mt-4 leading-7 text-slate-700">A useful comparison does not manufacture certainty. It shows what is known, what charges are stated, and what still needs an answer.</p>
+
+    <h2 class="mt-10 text-2xl font-bold">Official FMCSA references</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-6 text-sm leading-6 text-slate-700">
+      <li><a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/what-binding-move-estimate" target="_blank" rel="noopener noreferrer">What is a binding move estimate?</a></li>
+      <li><a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/protect-your-move/how-to/subpartD" target="_blank" rel="noopener noreferrer">Estimating Charges (Subpart D)</a></li>
+      <li><a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/understanding-valuation-and-insurance-options" target="_blank" rel="noopener noreferrer">Understanding Valuation and Insurance Options</a></li>
+      <li><a class="text-sky-700 underline" href="https://www.fmcsa.dot.gov/protect-your-move/select-mover" target="_blank" rel="noopener noreferrer">Steps to Select a Mover</a></li>
+    </ul>
+    <GuideNext current={path} />
+  </article>
+</Layout>
