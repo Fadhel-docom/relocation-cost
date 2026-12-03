@@ -1,0 +1,138 @@
+---
+const services = [
+  ["packing", "Packing"],
+  ["valuation", "Valuation / protection"],
+  ["storage", "Storage"],
+  ["access", "Stairs / long carry"],
+  ["fuel", "Fuel surcharge"],
+];
+const fees = [
+  ["packing", "Packing fee"],
+  ["valuation", "Valuation / protection fee"],
+  ["storage", "Storage fee"],
+  ["access", "Access / long-carry fee"],
+  ["fuel", "Fuel surcharge"],
+  ["other", "Other known fees"],
+];
+---
+<section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 print:hidden" aria-labelledby="quote-compare-heading" id="quote-comparator">
+  <div class="max-w-3xl">
+    <p class="text-sm font-semibold uppercase tracking-widest text-sky-700">Use your real offers</p>
+    <h2 id="quote-compare-heading" class="mt-2 text-2xl font-bold tracking-tight">Compare two moving quotes</h2>
+    <p class="mt-3 text-sm leading-6 text-slate-600">Enter the prices and extra fees shown on the estimates you received. We add only the amounts you enter, then show whether the offers cover the same services. This does not predict missing fees or decide which provider is best.</p>
+    <p class="mt-2 text-xs leading-5 text-slate-500">Your entries stay in this browser tab: they are not saved, sent to us, or included in analytics. Do not enter names, addresses, phone numbers, or other personal details.</p>
+  </div>
+  <div class="mt-6 grid gap-5 lg:grid-cols-2">
+    {["A", "B"].map((id, index) => (
+      <article data-quote-card={id} class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <h3 class="text-lg font-bold">Quote {id}</h3>
+        <label class="mt-4 block text-sm font-semibold">Provider label <span class="font-normal text-slate-500">(optional; no personal details)</span>
+          <input data-quote-label type="text" maxlength="40" placeholder={index === 0 ? "Company A" : "Company B"} class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5" />
+        </label>
+        <label class="mt-4 block text-sm font-semibold">Quoted amount (USD)
+          <input data-quote-base type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0.00" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5" />
+        </label>
+        <label class="mt-4 block text-sm font-semibold">Estimate type
+          <select data-quote-binding class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5">
+            <option value="unknown">Not sure / not stated</option>
+            <option value="binding">Binding estimate</option>
+            <option value="non-binding">Non-binding estimate</option>
+            <option value="not-to-exceed">Not-to-exceed estimate</option>
+          </select>
+        </label>
+        <fieldset class="mt-5">
+          <legend class="text-sm font-semibold">What does the quote include?</legend>
+          <p class="mt-1 text-xs leading-5 text-slate-500">Choose the status stated in the offer. “Not sure” is not treated as included.</p>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2">
+            {services.map(([key, label]) => (
+              <label class="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                <span>{label}</span>
+                <select data-quote-service={key} aria-label={`${label} in quote ${id}`} class="max-w-28 rounded-md border border-slate-300 px-2 py-1.5">
+                  <option value="unknown">Not sure</option>
+                  <option value="included">Included</option>
+                  <option value="additional">Extra fee</option>
+                </select>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <details class="mt-5 rounded-lg border border-slate-200 bg-white p-3">
+          <summary class="cursor-pointer text-sm font-semibold">Add known extra fees (optional)</summary>
+          <p class="mt-2 text-xs leading-5 text-slate-500">Enter only charges not already included in the quoted amount. Leave unknown fees blank; they are not guessed.</p>
+          <div class="mt-3 grid gap-3 sm:grid-cols-2">
+            {fees.map(([key, label]) => (
+              <label class="block text-xs font-semibold">{label} (USD)
+                <input data-quote-fee={key} type="number" min="0" max="1000000" step="0.01" inputmode="decimal" value="0" class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              </label>
+            ))}
+          </div>
+        </details>
+        <div class="mt-4 rounded-lg bg-slate-900 p-4 text-white" aria-live="polite">
+          <p class="text-xs text-slate-300">Quote + entered extra fees</p>
+          <p data-quote-adjusted class="mt-1 text-2xl font-bold">Enter quote amount</p>
+          <p data-quote-fees-total class="mt-1 text-xs text-slate-300">Additional fees: —</p>
+          <p data-quote-status class="mt-2 text-xs leading-5 text-slate-300"></p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div id="quote-comparison-summary" class="mt-6 rounded-xl border border-sky-200 bg-sky-50 p-5" hidden aria-live="polite">
+    <h3 class="font-bold text-slate-900">Comparison</h3>
+    <p data-quote-winner class="mt-2 text-sm leading-6 text-slate-800"></p>
+    <p data-quote-scope class="mt-2 text-sm leading-6 text-slate-700"></p>
+    <p data-quote-caveat class="mt-2 text-xs leading-5 text-slate-600">A lower entered total is not automatically the better offer. Confirm inventory, pickup and delivery dates, valuation, exclusions, and any conditions in writing.</p>
+  </div>
+  <p id="quote-comparison-error" class="mt-4 min-h-5 text-sm text-rose-700" role="status" aria-live="polite"></p>
+</section>
+<script>
+  import { compareQuotes } from "../lib/quote-comparator.js";
+  const cards = [...document.querySelectorAll("[data-quote-card]")];
+  const summary = document.querySelector("#quote-comparison-summary");
+  const error = document.querySelector("#quote-comparison-error");
+  const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(value);
+  const readCard = card => ({
+    id: card.dataset.quoteCard,
+    base: card.querySelector("[data-quote-base]")?.value ?? "",
+    bindingStatus: card.querySelector("[data-quote-binding]")?.value ?? "unknown",
+    services: Object.fromEntries([...card.querySelectorAll("[data-quote-service]")].map(field => [field.dataset.quoteService, field.value])),
+    fees: Object.fromEntries([...card.querySelectorAll("[data-quote-fee]")].map(field => [field.dataset.quoteFee, field.value])),
+  });
+  const statusText = status => ({
+    binding: "Binding estimate",
+    "non-binding": "Non-binding estimate — the final amount may change",
+    "not-to-exceed": "Not-to-exceed estimate — check the stated conditions",
+    unknown: "Estimate type not confirmed",
+  })[status];
+  const render = () => {
+    const data = compareQuotes(cards.map(readCard));
+    cards.forEach((card, index) => {
+      const quote = data.valid ? data.quotes[index] : null;
+      card.querySelector("[data-quote-adjusted]").textContent = quote ? money(quote.adjustedTotal) : "Enter quote amount";
+      card.querySelector("[data-quote-fees-total]").textContent = quote ? `Additional fees entered: ${money(quote.additionalFees)}` : "Additional fees: —";
+      card.querySelector("[data-quote-status]").textContent = quote ? statusText(quote.bindingStatus) : "";
+      card.dataset.quoteValid = String(Boolean(quote));
+    });
+    summary.hidden = !data.valid;
+    if (!data.valid) {
+      error.textContent = cards.some(card => card.querySelector("[data-quote-base]")?.value !== "") ? data.error : "";
+      return;
+    }
+    error.textContent = "";
+    const [first] = data.quotes;
+    const firstLabel = cards[0].querySelector("[data-quote-label]")?.value.trim() || "Quote A";
+    const secondLabel = cards[1].querySelector("[data-quote-label]")?.value.trim() || "Quote B";
+    const winner = data.comparison.lowerQuoteId === null
+      ? "Both offers have the same entered total."
+      : `${data.comparison.lowerQuoteId === first.id ? firstLabel : secondLabel} is lower by ${money(data.comparison.difference)} based on the amounts entered.`;
+    summary.querySelector("[data-quote-winner]").textContent = winner;
+    summary.querySelector("[data-quote-scope]").textContent = data.comparison.sameScope
+      ? "The service-inclusion statuses match for all listed categories."
+      : `Service status differs or is unknown for: ${data.comparison.scopeDifferences.join(", ")}. Review these items before comparing totals.`;
+    const missing = data.comparison.missingFees.map(item => `${item.key} (Quote ${item.id})`);
+    if (missing.length) {
+      summary.querySelector("[data-quote-winner]").textContent = `${winner} Incomplete: marked as an extra fee with no amount entered: ${missing.join(", ")}.`;
+    }
+  };
+  cards.forEach(card => card.addEventListener("input", render));
+  cards.forEach(card => card.addEventListener("change", render));
+</script>

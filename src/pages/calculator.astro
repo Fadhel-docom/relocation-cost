@@ -1,5 +1,6 @@
 ---
 import PartnerOffers from "../components/PartnerOffers.astro";
+import QuoteComparator from "../components/QuoteComparator.astro";
 import FeedbackWidget from "../components/FeedbackWidget.astro";
 import Layout from "../layouts/Layout.astro";
 import routePages from "../../data/route-pages.json";
@@ -354,6 +355,8 @@ const breadcrumbJsonLd = {
       </ul>
       <p class="mt-4 text-xs leading-5 text-slate-500">Full formula and known limits: <a class="font-semibold text-sky-700 underline" href="/methodology/">methodology</a>.</p>
     </section>
+
+    <QuoteComparator />
 
     <section class="mt-10 print:hidden" aria-labelledby="compare-heading">
       <h2 id="compare-heading" class="text-2xl font-bold tracking-tight">Compare move types</h2>
