@@ -1296,3 +1296,24 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Completed B17 Prototype A as research only: `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`. 14 FAM Exhibit 612.3-1 provides both average ft³ and average net lb for 27 listed item types; 3 candidate types are deliberately blank because an item-specific pair was not verified in this pass. Source caveats and scope are recorded.
 - Prototype A stop decision: sufficient to retain a limited seed dictionary, insufficient to claim comprehensive household coverage. Stop here; do not fill blanks using estimates, dimensions, or a generic lb/ft³ rule. Prototype B and all production work remain untouched.
 - No prices, price coefficients, calculator formulas, UI, route data, or production files changed.
+
+
+## 2026-12-03 — B20 product-led visibility: first FMCSA guide prepared for publication (separate PR)
+
+- Selected `compare-moving-company-quotes.md` from the three existing FMCSA-reviewed drafts because it directly supports the quote comparator already live in the calculator and answers a clear decision-stage task.
+- Prepared the article as `/compare-moving-company-quotes/` with source-linked interstate rules, clear state-move scope, links to the quote comparator, and one contextual inbound link from the existing “reading a moving quote” guide. Existing source-reviewed draft retained; the other two drafts remain unpublished and untouched.
+- This is a separate content PR. It is not merged or published yet; CI/build/render checks and Claude's editorial/legal-source review remain required. No claim of search uplift or indexing is made.
+- B25 remains separate and blocked on authenticated Search Console UI evidence; do not conflate article publication with resolving URL discovery.
+## 2026-12-03 — B17 Prototype A full Exhibit 612.3-1 audit (PR only)
+
+- Re-read the complete item table in the official U.S. Department of State 14 FAM Exhibit 612.3-1 (CT:LOG-363; 2022-10-05), alongside 14 FAM 612.3-1 guidance (CT:LOG-418; 2025-06-05). This is a Foreign Service planning reference, not a representative U.S. household survey or consumer-price dataset.
+- The prior three blanks were incorrect: the exhibit contains Sofa, 2-cushion (35 ft³ / 245 lb), Sofa, 3-cushion (50 / 350), three refrigerator capacity bands (30 / 210; 45 / 315; 60 / 420), and Washing machine (25 / 200). All values are average cubic feet per piece and average estimated net pounds per piece, copied as listed.
+- B17 dictionary now has 33 rows with both source fields. It keeps sofa and refrigerator subtypes distinct; it does not use the general unlisted-item density rule as item-specific evidence. No conversions, quantities, presets, coefficients, prices or formula changes.
+- This change is proposed in a PR branch only. No direct push to main. Prototype B remains NOT STARTED by explicit owner instruction.
+- Official source: https://fam.state.gov/FAM/14FAM/14FAM0610.html
+## 2026-12-03 — B25 read-only refresh (PR only)
+
+- Re-ran cached URL Inspection on /calculator/, /methodology/, /guides/employer-relocation-package/, /guides/relocation-budget/ and /moving-cost/ under the correct property `https://relocation-cost-psi.vercel.app/`. All five remain `URL is unknown to Google`; robots, indexing and fetch fields are unspecified. This is not a live test and does not prove a block.
+- Re-ran final Search Console performance for 2026-11-03..2026-11-30 (Pacific Time): 611 impressions / 0 clicks; homepage 498 / 0 / position 41.1. Calculator-intent queries still map to homepage: package calculator 82 / pos 32.2; expenses calculator 40 / 32.4; cost calculator 23 / 30.2; costs calculator 7 / 23.1.
+- B25 remains P0 and requires authenticated Search Console UI: Pages reason groups + examples, Live URL Test for the five URLs, then one indexing request only for URLs passing live checks. Connected API does not expose these UI actions/reports. No sitemap resubmission, SEO edit, production change or traffic-uplift claim.
+- Full refresh and exact evidence: `docs/operations/B25-GSC-REFRESH-2026-12-03.md`. This update is proposed in a PR branch; no direct main push.
