@@ -1,49 +1,63 @@
 ---
-status: draft
+status: draft — FMCSA source-reviewed 2026-12-03
 proposed_slug: /binding-vs-nonbinding-moving-estimates/
 seo_title: Binding vs Non-Binding Moving Estimates | Relocation Cost
-meta_description: Learn what to check when a mover labels an estimate binding, non-binding or not-to-exceed, and how to compare the written terms.
+meta_description: Understand binding and non-binding interstate moving estimates, the 110% at-delivery rule and what to check in the written terms.
 primary_intent: binding vs non-binding moving estimate
 review_before_publication:
-  - Recheck every legal/regulatory statement against current FMCSA material.
-  - Preserve the distinction between federal interstate rules and intrastate moves.
-  - Add direct citations to current official pages before publication.
+  - Editorial review and link check.
+  - Recheck all regulatory wording against current FMCSA material immediately before publication.
+  - Keep the interstate scope explicit; do not imply the same federal rules govern intrastate moves.
 ---
 
 # Binding vs. Non-Binding Moving Estimates: What Should You Check?
 
-The estimate type matters because it describes how the mover says the price may change. But the label alone is not the whole agreement. The inventory, requested services, written conditions and any later changes also matter.
+For an interstate household-goods move, the estimate type affects how the mover calculates and collects charges. The label is only one part of the document: the inventory, services, written conditions and later changes also matter.
 
-This article is a practical reading aid, not legal advice. Rules can differ for interstate and moves within one state.
+This is a practical reading aid, not legal advice. FMCSA's federal consumer guidance discussed here applies to interstate moves. Requirements for moves within one state can differ.
 
 ## Binding estimate
 
-If a mover describes an estimate as binding, read the document to see exactly which inventory and services the stated amount covers. Check whether the estimate lists the items being moved, the requested services and any conditions that could require a revised document.
+A binding estimate is a written agreement based on the quantities and services shown in the estimate. FMCSA says it guarantees that you will not have to pay more than the estimate at delivery for the listed shipment and services.
 
-Do not assume that a label covers work that is not listed. Ask the mover to confirm in writing how changes to inventory, access or services affect the amount.
+That does not mean you can add items or services and assume the original amount covers them. If additional items or services are included, or certain unforeseen circumstances arise (FMCSA gives examples such as stairs, elevators or parking permits), the mover must prepare a new binding estimate to include the additional work. Read the complete estimate and any revised document. [FMCSA: What is a binding move estimate?](https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/what-binding-move-estimate)
 
 ## Non-binding estimate
 
-A non-binding estimate should not be treated as a guaranteed final bill. Compare the estimate with the actual inventory and services, and ask what could cause the amount to change. If a mover gives you a revised estimate, keep both versions and ask what changed.
+A non-binding estimate is an informed approximation, not a guaranteed final bill. FMCSA says the final charges are based on the actual weight of the shipment, services provided and the mover's published tariff.
 
-## Not-to-exceed wording
+For an interstate move under a non-binding estimate, FMCSA says the mover cannot require more than 110% of the estimate **at the time of delivery**. Do not turn that sentence into a blanket statement that every possible later charge is included in the 110% amount: additional services requested after the agreement and tariff-defined impracticable operations have separate rules. Ask the mover to explain any such charge and show the relevant written terms. [FMCSA: Estimating Charges, Subpart D](https://www.fmcsa.dot.gov/protect-your-move/how-to/subpartD)
 
-Some estimates use the phrase “not-to-exceed.” Do not rely on the phrase in isolation. Read the conditions and ask the mover to explain what the limit applies to, which services and inventory it covers, and what happens if the requested work changes.
+## What about “not-to-exceed” wording?
+
+FMCSA's consumer guidance describes two federal estimate categories: binding and non-binding. It does not present “not-to-exceed” as a separate third federal estimate category.
+
+If a mover uses “not-to-exceed,” do not rely on the phrase by itself. Ask whether the document is a binding estimate, what inventory and services it covers, what conditions can change it, and how the mover will handle added items or services. Get the explanation in writing.
+
+The Relocation Cost comparison tool includes a “not-to-exceed” wording choice so you can record the words on an offer. It is not a legal classification or an interpretation of the contract; confirm the underlying binding status and conditions with the mover.
 
 ## Compare the written terms—not just the labels
 
 For each offer, record:
 
-1. The exact estimate type stated in the document
+1. The exact estimate wording and whether it is binding or non-binding
 2. The inventory and services covered
 3. The pickup and delivery dates or windows
 4. Packing, storage and access conditions
-5. The charges listed separately or left unresolved
+5. The valuation/liability option and its written terms
+6. Charges listed separately or left unresolved
 
-The [moving quote comparison tool](/calculator/#quote-comparator) lets you record whether each offer is binding, non-binding, not-to-exceed or unknown. It displays the selection as entered; it does not interpret the contract or replace the mover's written terms.
+The [moving quote comparison tool](/calculator/#quote-comparator) lets you record the estimate wording, compare five service categories and add known extra fees. It displays your selections as entered; it does not interpret the contract or replace the mover's written terms.
 
-For a fuller walkthrough and links to official interstate moving guidance, see [how to read a moving quote](/guides/reading-a-moving-quote/).
+## Understand valuation separately
+
+Valuation is not the same as ordinary business insurance. FMCSA says interstate movers must offer Full Value Protection and Released Value. Released Value is limited liability, while Full Value Protection has its own terms, possible deductibles and cost. Ask the mover for the written explanation before choosing. [FMCSA: Understanding Valuation and Insurance Options](https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/understanding-valuation-and-insurance-options)
 
 ## The safest next step
 
-If the wording is unclear, ask the mover to explain it in writing before you sign or pay. Keep the estimate, inventory and any updated documents together. A comparison tool can organize the information, but only the written offer and applicable rules establish the terms.
+If wording is unclear, ask the mover to explain it in writing before signing. Keep the estimate, inventory, order for service, bill of lading and any updated documents together. A comparison tool can organize information, but only the written offer and applicable rules establish the terms.
+
+**Official FMCSA references**
+- [What is a binding move estimate?](https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/what-binding-move-estimate)
+- [Estimating Charges (Subpart D)](https://www.fmcsa.dot.gov/protect-your-move/how-to/subpartD)
+- [Understanding Valuation and Insurance Options](https://www.fmcsa.dot.gov/consumer-protection/protect-your-move/understanding-valuation-and-insurance-options)

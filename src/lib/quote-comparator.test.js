@@ -86,6 +86,8 @@ test("quote comparison stays local and includes a responsive stacked mobile layo
   assert.doesNotMatch(component, /localStorage|sessionStorage|fetch\s*\(|sendBeacon|@vercel\/analytics|track\s*\(/i);
   assert.match(component, /grid gap-5 lg:grid-cols-2/);
   assert.match(component, /not saved, sent to us, or included in analytics/);
+  assert.match(component, /Not-to-exceed wording \(confirm whether binding\)/);
+  assert.match(component, /confirm whether the written estimate is binding/);
 });
 
 test("two unknown statuses are not reported as matching scope", () => {
