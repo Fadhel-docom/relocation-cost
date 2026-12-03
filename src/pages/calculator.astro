@@ -28,12 +28,12 @@ const pageUrl = new URL("/calculator/", Astro.site).href;
 const appJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Moving Cost Calculator & Moving Quote Comparison Tool",
+  name: "Moving & Relocation Cost Calculator",
   url: pageUrl,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript",
-  description: "Estimate your US moving budget, then compare two written mover quotes by entered fees, estimate type and service coverage. No invented fees or quote requests.",
+  description: "Estimate your US moving budget, then compare two written mover quotes by entered fees, estimate type and service coverage. Not a binding quote.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
 };
 const breadcrumbJsonLd = {
@@ -45,13 +45,13 @@ const breadcrumbJsonLd = {
   ]
 };
 ---
-<Layout title="Moving Cost Calculator & Compare Mover Quotes — Relocation Cost" description="Estimate your US moving budget, then compare two written mover quotes by entered fees, estimate type and service coverage. No invented fees or quote requests.">
+<Layout title="Moving & Relocation Cost Calculator — Compare Quotes" description="Estimate your US moving budget, then compare two written mover quotes by entered fees, estimate type and service coverage. Not a binding quote.">
   <script type="application/ld+json" set:html={JSON.stringify(appJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <section class="mx-auto max-w-6xl px-5 py-14 pb-28 lg:pb-14">
     <div class="max-w-3xl print:hidden">
       <p class="text-sm font-semibold uppercase tracking-widest text-sky-700">Relocation Cost Suite</p>
-      <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Moving cost calculator and quote comparison</h1>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Moving and relocation cost calculator</h1>
       <p class="mt-5 text-lg leading-8 text-slate-600">Estimate your move, add the costs around it, then compare two written mover quotes using only the fees and service details stated in each offer.</p>
     </div>
 
