@@ -3241,3 +3241,11 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - Added `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`: 27 item rows have both source values; 3 candidate rows (standard sofa, household refrigerator, household washer) remain blank because no item-specific pair was verified in this pass. No imputation, conversions, quantities, prices, rates, or coefficients.
 - Stop decision: the source gate is met for a limited 27-item seed list, not for comprehensive household coverage. Stop Prototype A here; do not import unsupported secondary values. Prototype B is not started.
 - No production code/data/formula/price/UI/route/deployment changes.
+
+
+## 2026-12-03 — B25 read-only refresh (PR only)
+
+- Re-ran cached URL Inspection on /calculator/, /methodology/, /guides/employer-relocation-package/, /guides/relocation-budget/ and /moving-cost/ under the correct property `https://relocation-cost-psi.vercel.app/`. All five remain `URL is unknown to Google`; robots, indexing and fetch fields are unspecified. This is not a live test and does not prove a block.
+- Re-ran final Search Console performance for 2026-11-03..2026-11-30 (Pacific Time): 611 impressions / 0 clicks; homepage 498 / 0 / position 41.1. Calculator-intent queries still map to homepage: package calculator 82 / pos 32.2; expenses calculator 40 / 32.4; cost calculator 23 / 30.2; costs calculator 7 / 23.1.
+- B25 remains P0 and requires authenticated Search Console UI: Pages reason groups + examples, Live URL Test for the five URLs, then one indexing request only for URLs passing live checks. Connected API does not expose these UI actions/reports. No sitemap resubmission, SEO edit, production change or traffic-uplift claim.
+- Full refresh and exact evidence: `docs/operations/B25-GSC-REFRESH-2026-12-03.md`. This update is proposed in a PR branch; no direct main push.
