@@ -28,12 +28,12 @@ const pageUrl = new URL("/calculator/", Astro.site).href;
 const appJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Relocation Cost moving budget calculator",
+  name: "Moving Cost Calculator & Moving Quote Comparison Tool",
   url: pageUrl,
   applicationCategory: "FinanceApplication",
   operatingSystem: "Any",
   browserRequirements: "Requires JavaScript",
-  description: "Estimate a US move, then compare your budget with an employer lump sum and costs paid directly. Free planning range; no tax calculation or binding quote.",
+  description: "Estimate your US moving budget, then compare two written mover quotes by entered fees, estimate type and service coverage. No invented fees or quote requests.",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
 };
 const breadcrumbJsonLd = {
@@ -45,14 +45,14 @@ const breadcrumbJsonLd = {
   ]
 };
 ---
-<Layout title="Moving Cost & Employer Package Calculator — Relocation Cost" description="Estimate a US move, then compare your budget with an employer lump sum and costs paid directly. Free planning range; no tax calculation or binding quote.">
+<Layout title="Moving Cost Calculator & Compare Mover Quotes — Relocation Cost" description="Estimate your US moving budget, then compare two written mover quotes by entered fees, estimate type and service coverage. No invented fees or quote requests.">
   <script type="application/ld+json" set:html={JSON.stringify(appJsonLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />
   <section class="mx-auto max-w-6xl px-5 py-14 pb-28 lg:pb-14">
     <div class="max-w-3xl print:hidden">
       <p class="text-sm font-semibold uppercase tracking-widest text-sky-700">Relocation Cost Suite</p>
-      <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Build your moving budget</h1>
-      <p class="mt-5 text-lg leading-8 text-slate-600">Start with a transport planning estimate, then add the costs that can make a relocation more expensive than the move itself.</p>
+      <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Moving cost calculator and quote comparison</h1>
+      <p class="mt-5 text-lg leading-8 text-slate-600">Estimate your move, add the costs around it, then compare two written mover quotes using only the fees and service details stated in each offer.</p>
     </div>
 
     <div class="mt-10 grid gap-8 lg:grid-cols-[1.15fr_.85fr] print:hidden">
