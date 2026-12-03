@@ -1243,3 +1243,12 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Reopened B15 as stratified market-price research and B24 as operational-economics research with structural redesign. B26 removed from critical path; 400NG remains government-tariff context and FAM item-level only. B25 remains P0 in parallel.
 - No production code, prices, coefficients, formulas, data pipeline, scraping, analytics, user-data retention or deployment changed.
 - Full plan and consolidated Claude brief: docs/operations/INTELLIGENT-PRICING-AND-EVIDENCE-PLATFORM-PLAN-2026-12-02.md. Next: Phase 0 source/schema inventory, then one consolidated Claude review.
+
+
+## آخر تسليم تشغيلي — 2026-12-03 (ChatGPT)
+- PR #317 مدمج في `main` عند `3d1801a`؛ لا تدفع الفرع المحلي القديم `pr317` بعد squash.
+- أُنجزت مصفوفة المرحلة 0 في `docs/operations/B30-PHASE-0-MARKET-EVIDENCE-MATRIX-2026-12-03.md` ضمن PR #318 (وثائق فقط).
+- قرار المرحلة 0: **NO-GO لمعايرة Phase 1** بالمصادر الحالية؛ لا توجد ثلاث عائلات مستقلة ومتكافئة مثبتة في كل خلية cohort. يجب إبقاء أنواع الأدلة منفصلة وإظهار `insufficient evidence` حيث يلزم.
+- المطلوب: مراجعة Claude واحدة موحدة لـ PR #318 فقط، وفق الأسئلة داخل ملف المصفوفة. لا تبدأ Phase 2–5 قبل قرار GO/NO-GO مكتوب جديد.
+- B25 لا يزال P0 ويستمر بالتوازي؛ لا يؤخره عمل محرك الأسعار.
+- لا تغيير في الإنتاج أو الأسعار أو المعادلات أو المعاملات. سجل التفاصيل والقيود والاختبارات في `docs/operations/WORK-LOG.md`، وحالة B30 في `docs/operations/BACKLOG.md`.
