@@ -63,8 +63,8 @@ Values below are transcribed as published in Exhibit 612.3-1. “Per piece” me
 | 25 | Bedroom | Bed, king-size (including spring and mattress) | 70 | 400 | 14 FAM Exhibit 612.3-1 |
 | 26 | Bedroom | Bed, single (including spring and mattress) | 40 | 200 | 14 FAM Exhibit 612.3-1 |
 | 27 | Bedroom | Chair, boudoir | 10 | 40 | 14 FAM Exhibit 612.3-1 |
-| 28 | Living room | Sofa, 2-cushion | 35 | 245 | 14 FAM Exhibit 612.3-1 |
-| 29 | Living room | Sofa, 3-cushion | 50 | 350 | 14 FAM Exhibit 612.3-1 |
+| 28 | Miscellaneous (source section) | Sofa, 2-cushion | 35 | 245 | 14 FAM Exhibit 612.3-1 |
+| 29 | Miscellaneous (source section) | Sofa, 3-cushion | 50 | 350 | 14 FAM Exhibit 612.3-1 |
 | 30 | Appliances | Refrigerator (6 cubic feet or less) | 30 | 210 | 14 FAM Exhibit 612.3-1 |
 | 31 | Appliances | Refrigerator (7 to 10 cubic feet) | 45 | 315 | 14 FAM Exhibit 612.3-1 |
 | 32 | Appliances | Refrigerator (11 cubic feet and over) | 60 | 420 | 14 FAM Exhibit 612.3-1 |
