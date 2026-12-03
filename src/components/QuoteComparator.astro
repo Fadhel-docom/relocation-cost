@@ -37,7 +37,7 @@ const fees = [
             <option value="unknown">Not sure / not stated</option>
             <option value="binding">Binding estimate</option>
             <option value="non-binding">Non-binding estimate</option>
-            <option value="not-to-exceed">Not-to-exceed estimate</option>
+            <option value="not-to-exceed">Not-to-exceed wording (confirm whether binding)</option>
           </select>
         </label>
         <fieldset class="mt-5">
@@ -100,7 +100,7 @@ const fees = [
   const statusText = status => ({
     binding: "Binding estimate",
     "non-binding": "Non-binding estimate — the final amount may change",
-    "not-to-exceed": "Not-to-exceed estimate — check the stated conditions",
+    "not-to-exceed": "Not-to-exceed wording — confirm whether the written estimate is binding and review its conditions",
     unknown: "Estimate type not confirmed",
   })[status];
   const render = () => {
