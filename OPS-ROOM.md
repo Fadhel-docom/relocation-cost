@@ -1286,3 +1286,13 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - B17 moved to P1/doing for research-only prototype. B32 remediation design added. The CA→TX 1,317-mile DIY case must not be marked fixed merely by forcing a size multiplier: if distinct load profiles require different vehicle classes/trips, equal outputs fail; without reliable class-specific rates, expose insufficient evidence rather than inventing prices.
 - Price realism remains unproven until comparable source cohorts and blind held-out validation pass. 14 FAM and 49 CFR support item/weight/volume measurement practices, not national household size totals or consumer-market price calibration.
 - No production changes or price updates. PR #321 remains open; Claude should review the new remediation design as part of the consolidated review before any prototype coding. No merge until review and CI/render checks are green.
+
+
+## 2026-12-03 — B17 Prototype A and post-#321 production verification
+
+- Owner confirmed Claude merged PR #321 at `1c65755`. The earlier “PR #321 open / wait for review” handoff above is superseded; #321 is merged.
+- Checked the implementation before proposing any DIY-floor UI work: `src/lib/trust.js` already defines `FLOOR_NOTE`; `src/pages/calculator.astro` renders it in `#floorNote` (initially hidden); `src/scripts/calculator.js` shows it exactly when `resultData.moveFloored` is true. No duplicate banner or additional repair is needed.
+- Verified production deployment through Vercel: deployment `dpl_759toH5po226rdf1wavhvXRyyu3L` is READY, target production, alias `relocation-cost-psi.vercel.app`, Git commit `1c65755b5f075b4d97597644e33aa11ae45873be`. Live homepage and `/calculator/` returned HTTP 200 in the web check. The live calculator shows the U-Haul average, the existing floor explanation (“Home size does not change this base amount”), and the note that the average is a mileage-band minimum, not a route quote.
+- Completed B17 Prototype A as research only: `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`. 14 FAM Exhibit 612.3-1 provides both average ft³ and average net lb for 27 listed item types; 3 candidate types are deliberately blank because an item-specific pair was not verified in this pass. Source caveats and scope are recorded.
+- Prototype A stop decision: sufficient to retain a limited seed dictionary, insufficient to claim comprehensive household coverage. Stop here; do not fill blanks using estimates, dimensions, or a generic lb/ft³ rule. Prototype B and all production work remain untouched.
+- No prices, price coefficients, calculator formulas, UI, route data, or production files changed.
