@@ -31,6 +31,7 @@ This is the main market-facing price discovery engine.
 - Normalize each record: currency, price basis/status, date, route, shipment weight/cube/size, service scope, access factors, source/network, sample size, geography, taxes/fees, exclusions and methodology.
 - Detect duplicate/syndicated records and common ownership; repeated copies of one dataset count as one evidence family.
 - Produce stratified ranges/quantiles for comparable cohorts, retaining source-level distributions and provenance. Show gaps instead of silently extrapolating.
+- The repository is public: never commit source snapshots, scraped tables or page copies. Commit only the minimal facts needed (number, date, URL, retrieval date, short label) after a `license_or_terms` check that gates storage.
 - Acquisition must respect site terms, robots, rate limits and licensing. Prefer official APIs, public datasets, partner feeds, permitted structured pages and opt-in quote submissions. No bypassing access controls, deceptive scraping or unnecessary personal-data collection.
 
 ### 3. Transport Economics
@@ -64,6 +65,7 @@ A cross-engine gate, not a decorative score:
 
 ## Canonical evidence record
 Required fields at minimum: source_id, source_family, source_url_or_dataset_id, retrieved_at, observation_date, geography, origin, destination, distance_miles, shipment_weight_lb, shipment_cube_ft3, shipment_size_definition, service_type, dedicated_or_shared, price_amount, currency, price_status, taxes_fees_included, sample_size, methodology, ownership_group, license_or_terms, missing_fields, evidence_grade, known_biases, transformation_version.
+Added fields: independence_key (count evidence families, not rows), price_basis (per move / per cwt / hourly / per mile), binding_status, publication_date (separate from observation_date), weight_basis (estimated vs billed), fuel_surcharge_and_valuation_included, season_or_move_month, inclusion_flags (packing, stairs, storage), content_hash of the source text read.
 Missing values remain missing; never silently impute them into evidence records.
 
 ## Existing research findings and constraints
@@ -82,6 +84,9 @@ Missing values remain missing; never silently impute them into evidence records.
 - **B15 reopened:** Market Price Intelligence with source-stratified evidence, comparable cohorts and held-out validation. No pooled mean of CMR, booked samples, quotes, surveys and editorial estimates.
 - **B26 removed from critical path:** 400NG is methodology context only; FAM remains item-level reference.
 - **B25 remains P0 in parallel:** pursue authenticated Search Console live test/request-indexing workflow; indexing delay does not freeze product research.
+
+## Time-box and stop rule (added after Claude review, 2026-12-02)
+Phase 0 plus one offline market evidence matrix (existing sources only, no scraping, no new connectors, no UI) are the whole first deliverable. It ends with a written GO / NO-GO for Phase 1 based on coverage: fewer than about 3 independent evidence families per cohort cell means "insufficient evidence", an acceptable result. Phases 2-5 do not start without that decision. B25 stays P0 and is never paused for this work.
 
 ## Phased execution plan
 
