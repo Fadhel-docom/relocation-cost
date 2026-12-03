@@ -3231,3 +3231,13 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - Primary references checked: 49 CFR §§375.401 and 375.507 allow weight/volume estimates subject to explicit volume-to-weight conversion and certified weighing where weight-based charges apply; State Department 14 FAM 612.3-1/Exhibit 612.3-1 supplies item-level averages with caveats. These support measurement structure, not consumer prices or national household totals.
 - Updated B17 to P1/doing for research prototype and B32 with remediation plan. No production code, formula, price, coefficient, route, deployment or market-calibration claim changed.
 - Next: Claude reviews this design together with PR #321 before implementation; challenge source applicability, item-inventory assumptions, vehicle-fit constraints, dedicated/shared allocation and acceptance tests. Only after acceptance build research-only prototypes; no production changes until independent blind validation.
+
+
+## 2026-12-03 — ChatGPT — B17 Prototype A (research-only) and production verification after #321
+
+- Inspected `FLOOR_NOTE` implementation before recommending changes: the message already exists in `src/lib/trust.js`, is rendered as `#floorNote` in `src/pages/calculator.astro`, and `src/scripts/calculator.js` toggles it from `resultData.moveFloored`. No DIY-floor banner change proposed or made.
+- Vercel production deployment `dpl_759toH5po226rdf1wavhvXRyyu3L` is READY on exact Git commit `1c65755b5f075b4d97597644e33aa11ae45873be`; production alias `relocation-cost-psi.vercel.app`. Live homepage and calculator returned HTTP 200. Calculator live HTML includes the existing floor note and the U-Haul mileage-band-minimum caveat.
+- Researched the official U.S. Department of State 14 FAM 612.3-1 / Exhibit 612.3-1. The exhibit supplies average cubic feet per piece and average estimated net pounds for the named articles. It warns these are guidance averages, actual shipment weight should be weighed where possible, and fragile-item estimates may include preliminary packing/crating.
+- Added `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`: 27 item rows have both source values; 3 candidate rows (standard sofa, household refrigerator, household washer) remain blank because no item-specific pair was verified in this pass. No imputation, conversions, quantities, prices, rates, or coefficients.
+- Stop decision: the source gate is met for a limited 27-item seed list, not for comprehensive household coverage. Stop Prototype A here; do not import unsupported secondary values. Prototype B is not started.
+- No production code/data/formula/price/UI/route/deployment changes.
