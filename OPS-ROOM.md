@@ -1296,3 +1296,11 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Completed B17 Prototype A as research only: `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`. 14 FAM Exhibit 612.3-1 provides both average ft³ and average net lb for 27 listed item types; 3 candidate types are deliberately blank because an item-specific pair was not verified in this pass. Source caveats and scope are recorded.
 - Prototype A stop decision: sufficient to retain a limited seed dictionary, insufficient to claim comprehensive household coverage. Stop here; do not fill blanks using estimates, dimensions, or a generic lb/ft³ rule. Prototype B and all production work remain untouched.
 - No prices, price coefficients, calculator formulas, UI, route data, or production files changed.
+
+
+## 2026-12-03 — B20 product-led visibility: first FMCSA guide prepared for publication (separate PR)
+
+- Selected `compare-moving-company-quotes.md` from the three existing FMCSA-reviewed drafts because it directly supports the quote comparator already live in the calculator and answers a clear decision-stage task.
+- Prepared the article as `/compare-moving-company-quotes/` with source-linked interstate rules, clear state-move scope, links to the quote comparator, and one contextual inbound link from the existing “reading a moving quote” guide. Existing source-reviewed draft retained; the other two drafts remain unpublished and untouched.
+- This is a separate content PR. It is not merged or published yet; CI/build/render checks and Claude's editorial/legal-source review remain required. No claim of search uplift or indexing is made.
+- B25 remains separate and blocked on authenticated Search Console UI evidence; do not conflate article publication with resolving URL discovery.
