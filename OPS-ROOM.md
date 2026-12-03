@@ -1268,3 +1268,13 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - B20 is now executing product-led discovery work without repeating GSC: clearer calculator/homepage title, H1 and descriptions; contextual links to `/calculator/#quote-comparator` from four relevant pages; three unpublished article drafts under `docs/marketing/drafts/`.
 - No prices, estimate formula, coefficients, analytics, indexing requests, sitemap changes or production publication of the draft posts. No traffic uplift is claimed.
 - PR #320: https://github.com/Fadhel-docom/relocation-cost/pull/320. Next: one Claude review of this consolidated PR for SEO title quality, internal-link placement, editorial accuracy and tests. Do not merge before review. The Vercel preview is READY; production is unchanged. After merge, verify production title/link HTML and keep drafts unpublished pending editorial/source review.
+
+
+## 2026-12-03 — Post-#320 production verification and competitive quality audit
+
+- PR #320 was merged by Claude at `d787ab9`. Production deployment READY; homepage title/description match Claude's restoration; calculator title retains “Relocation”; comparator anchor and all four inbound links verified on the live HTML. Verify live site #284, Build #1081 and Validate #325 passed.
+- Core calculator audit (B32): PASS ease of start; FAIL validated estimate realism; FAIL shipment-size sensitivity in a reproducible 1,317-mile CA→TX DIY case where all four size choices return $1,822.70; PASS transparency; PASS bounded decision usefulness. No price/formula change. Full evidence and follow-up gates are in `docs/operations/CALCULATOR-COMPETITIVENESS-AND-FMCSA-REVIEW-2026-12-03.md`.
+- B15 remains the price-realism evidence/validation path; B17 remains the sourced shipment-size/inventory path. Do not fill these gaps with invented prices, coefficients or bedroom-to-weight assumptions.
+- All three quote-comparison article drafts were checked against official FMCSA sources and revised. They remain unpublished. Binding/non-binding interstate rules, 110% at delivery, written estimate/inspection rules, mover/broker checks and valuation-vs-insurance distinctions are linked directly to FMCSA.
+- The quote comparator's “not-to-exceed” option now says “Not-to-exceed wording (confirm whether binding)” because FMCSA's interstate guidance describes binding and non-binding categories, not a third federal estimate class. This small source-based copy correction is in the pending PR with regression assertions.
+- Current PR contains the audit report, BACKLOG/WORK-LOG updates, three revised drafts, comparator copy precision and test assertion. **Do not merge**; wait for Claude's single consolidated review and CI/build/render results.
