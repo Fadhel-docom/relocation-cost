@@ -3180,3 +3180,6 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - Remaining verification: Claude should review arithmetic, privacy/no-analytics boundary, accessibility, mobile layout and integration; CI must run all tests and Astro build. No merge authorized. If GitHub Actions does not run or a browser-level test is unavailable, state that precisely rather than claiming success.
 
 - PR handoff: https://github.com/Fadhel-docom/relocation-cost/pull/319. A consolidated review request was posted for Claude as PR comment #7369279454. Initial Build workflow run #1069 was in progress at handoff; results are not yet green/known. PR remains open and unmerged.
+
+- CI verification on PR head a741da11dff8063dd659b026c4ff185dce534f0c: Build workflow #1070 SUCCESS (npm test: 295/295, npm run build: 116 pages, verify-seo: 116 HTML pages / 115 sitemap URLs / 50 state routes / 44 city routes / 21 static pages checked / 0 failures). Validate calculator and site workflow #314 SUCCESS (regression tests 295/295 and production build successful). Both runs completed with all steps green.
+- Remaining gate: Claude's consolidated review and a manual rendered/mobile accessibility pass are still pending. No physical-device or screen-reader verification was performed by ChatGPT. PR #319 remains OPEN and UNMERGED; no production release.
