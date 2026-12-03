@@ -1296,3 +1296,11 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Completed B17 Prototype A as research only: `docs/operations/B17-PROTOTYPE-A-ITEM-REFERENCE-2026-12-03.md`. 14 FAM Exhibit 612.3-1 provides both average ft³ and average net lb for 27 listed item types; 3 candidate types are deliberately blank because an item-specific pair was not verified in this pass. Source caveats and scope are recorded.
 - Prototype A stop decision: sufficient to retain a limited seed dictionary, insufficient to claim comprehensive household coverage. Stop here; do not fill blanks using estimates, dimensions, or a generic lb/ft³ rule. Prototype B and all production work remain untouched.
 - No prices, price coefficients, calculator formulas, UI, route data, or production files changed.
+
+
+## 2026-12-03 — B25 read-only refresh (PR only)
+
+- Re-ran cached URL Inspection on /calculator/, /methodology/, /guides/employer-relocation-package/, /guides/relocation-budget/ and /moving-cost/ under the correct property `https://relocation-cost-psi.vercel.app/`. All five remain `URL is unknown to Google`; robots, indexing and fetch fields are unspecified. This is not a live test and does not prove a block.
+- Re-ran final Search Console performance for 2026-11-03..2026-11-30 (Pacific Time): 611 impressions / 0 clicks; homepage 498 / 0 / position 41.1. Calculator-intent queries still map to homepage: package calculator 82 / pos 32.2; expenses calculator 40 / 32.4; cost calculator 23 / 30.2; costs calculator 7 / 23.1.
+- B25 remains P0 and requires authenticated Search Console UI: Pages reason groups + examples, Live URL Test for the five URLs, then one indexing request only for URLs passing live checks. Connected API does not expose these UI actions/reports. No sitemap resubmission, SEO edit, production change or traffic-uplift claim.
+- Full refresh and exact evidence: `docs/operations/B25-GSC-REFRESH-2026-12-03.md`. This update is proposed in a PR branch; no direct main push.
