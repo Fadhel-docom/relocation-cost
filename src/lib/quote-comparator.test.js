@@ -83,7 +83,7 @@ test("preserves all declared estimate types and treats invalid types as unknown"
 
 test("quote comparison stays local and includes a responsive stacked mobile layout", () => {
   const component = readFileSync(new URL("../components/QuoteComparator.astro", import.meta.url), "utf8");
-  assert.doesNotMatch(component, /localStorage|sessionStorage|fetch\\s*\\(|sendBeacon|@vercel\\/analytics|track\\s*\\(/i);
+  assert.doesNotMatch(component, /localStorage|sessionStorage|fetch\s*\(|sendBeacon|@vercel\/analytics|track\s*\(/i);
   assert.match(component, /grid gap-5 lg:grid-cols-2/);
   assert.match(component, /not saved, sent to us, or included in analytics/);
 });
