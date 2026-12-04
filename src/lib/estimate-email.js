@@ -28,7 +28,9 @@ export function buildEstimateEmail({ route, miles, sizeLabel, typeLabel, result,
   const publishedRangeLine = result.publishedRange
     ? [`CMR booked-price range (${result.publishedRange.distanceBand}; n=${result.publishedRange.n}): ${money(result.publishedRange.totalLow)}–${money(result.publishedRange.totalHigh)}. One mover network, not the whole market.`]
     : [];
-  const subject = `Moving budget: ${route}, ${money(result.total)} (range ${range})`;
+  const subject = isQuote
+    ? `Moving budget: ${route}, ${money(result.total)} (provider quote)`
+    : `Moving budget: ${route}, ${money(result.total)} (CMR market reference)`;
   const priceBasisLine = isQuote
     ? "Price basis: the provider quote you entered; no statistical range is inferred."
     : "Price basis: CMR booked median and middle-half range from one mover network.";
