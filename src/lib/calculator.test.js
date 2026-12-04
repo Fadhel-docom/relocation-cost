@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateBudget, costBreakdown, costLines, employerGap, getUhaulBenchmark, getFullServiceRange, HOME_SIZES, ITEMIZED_KEYS, MOVE_TYPES, pickAllowed, RESERVE_WEEKS, savingsTips } from "./calculator.js";
+import { calculateBudget, calculateVerifiedBudget, costBreakdown, costLines, employerGap, getUhaulBenchmark, getFullServiceRange, HOME_SIZES, ITEMIZED_KEYS, MOVE_TYPES, pickAllowed, RESERVE_WEEKS, savingsTips } from "./calculator.js";
 
 const assertClose = (actual, expected) => {
   assert.ok(Math.abs(actual - expected) < 1e-9, `expected ${expected}, got ${actual}`);
@@ -457,4 +457,55 @@ test("published CMR range is available only for full-service and never changes t
 test("CMR range lookup rejects invalid sizes and distances", () => {
   assert.throws(() => getFullServiceRange(1000, 1.5), RangeError);
   assert.throws(() => getFullServiceRange(0, 1), RangeError);
+});
+
+
+test("public price gate requires a real quote for DIY and truck plus labor", () => {
+  for (const type of [DIY, TRUCK]) {
+    const result = calculateVerifiedBudget({ distance: 1317, size: 2.4, type });
+    assert.equal(result.available, false);
+    assert.equal(result.priceBasis, "quote_required");
+    assert.match(result.reason, /quote/i);
+  }
+});
+
+test("public price gate uses the CMR booked median and published range for full service", () => {
+  const result = calculateVerifiedBudget({ distance: 1317, size: 2.4, type: FULL });
+  assert.equal(result.available, true);
+  assert.equal(result.priceBasis, "cmr_booked_median");
+  assert.equal(result.move, 9000);
+  assert.equal(result.publishedRange.n, 47);
+  assert.equal(result.rangeLow, (7620 * 1.1));
+  assert.equal(result.rangeHigh, (11020 * 1.1));
+  assert.equal(result.total, 9900);
+});
+
+test("a visitor-entered provider quote overrides model assumptions for every move type", () => {
+  for (const type of [DIY, TRUCK, FULL]) {
+    const result = calculateVerifiedBudget({
+      distance: 1317, size: 2.4, type, moveQuote: 4200, travel: 100,
+    });
+    assert.equal(result.available, true);
+    assert.equal(result.priceBasis, "user_quote");
+    assert.equal(result.move, 4200);
+    assert.equal(result.other, 100);
+    assert.equal(result.total, 4730);
+    assert.equal(result.rangeLow, result.total);
+    assert.equal(result.rangeHigh, result.total);
+  }
+});
+
+test("verified price gate rejects invalid user quote values", () => {
+  for (const moveQuote of [-1, 1000001, Number.NaN, Number.POSITIVE_INFINITY]) {
+    assert.throws(
+      () => calculateVerifiedBudget({ distance: 500, size: 1, type: DIY, moveQuote }),
+      RangeError,
+    );
+  }
+});
+
+test("full-service without a matching CMR cell also requires a written quote", () => {
+  const result = calculateVerifiedBudget({ distance: 50, size: 1, type: FULL });
+  assert.equal(result.available, false);
+  assert.equal(result.priceBasis, "quote_required");
 });
