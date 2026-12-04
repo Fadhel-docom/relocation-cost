@@ -1334,3 +1334,11 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Proposed a tiered evidence gate: (1) validated cohort requires 2+ distinct first-party families with matched definitions and blind holdout (preferably a third for triangulation); (2) one booked/paid source with n≥30 in an exact cell may be shown only as an attributed source-specific benchmark, never a market average or production calibration; (3) otherwise insufficient evidence/no numeric output. This proposal does not weaken the validated-market standard and requires Claude/owner approval.
 - Added docs/operations/B15-BOOKED-PRICE-EVIDENCE-COVERAGE-2026-12-04.md. Next steps: retrieve/inspect iMoving's openly licensed CSV; reconcile CMR 2,046 vs 1,136; inspect Moving APT cross-tabs; ask for aggregate overlap counts; then build source-specific benchmarks and blind validation.
 - No pooled prices, coefficients, formula, calculator UI or production changes. B15 remains research-only pending one consolidated review.
+
+
+## 2026-12-04 — B15 — added 543-booking weight × driving-mile benchmark
+
+- Found a highly relevant first-party 2026 report from Long Distance Moving: 543 full-service interstate bookings (June 1–Nov 5, 2026), grouped by shipment weight and actual driving-mile bands (<600, 600–1,700, >1,700). It publishes booked-estimate medians for each weight × distance cell and says 135/543 hit a minimum shipment charge near 2,100 lb.
+- This is the first newly found public cohort with explicit shipment-weight × driving-mile cross-tabs, so it can test whether the model responds more strongly to load than distance. Important caveats: booked estimate, not final invoice; one network only; over-9,000-lb cells have 19–61 moves; public CSV is state-level aggregate only; existing repo records flag possible CMR/LDM lineage overlap, so do not count as an independent family until reconciled.
+- Added this source and the cell medians/caveats to B15 booked evidence coverage. It is a structural benchmark, not a universal market curve and not an operating-cost formula. No per-mile rate or production price derived.
+- CI for PR #326 was still running at last check; Claude has one consolidated review request covering iMoving CSV schema, CMR denominator reconciliation, Moving APT distance semantics, LDM lineage and tiered evidence gate.
