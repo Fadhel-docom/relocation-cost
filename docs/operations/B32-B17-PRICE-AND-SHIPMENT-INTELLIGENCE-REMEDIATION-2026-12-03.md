@@ -91,3 +91,15 @@ service_type × dedicated/shared × shipment_weight_band × shipment_cube_band �
 
 ## قرار المراجعة
 يُطلب من Claude مراجعة هذا التصميم كحزمة واحدة قبل أي كود: تحدي نموذج السعر، تعريف cohort، أدلة 14 FAM/49 CFR، حدود dedicated/shared، vehicle-fit، واختبارات CA→TX. المطلوب قبول/تعديل/رفض مع ذكر دليل كل اعتراض. لا دمج ولا تعديل أسعار حتى إغلاق البوابات.
+
+## 2026-12-04 — public price evidence gate implemented (PR review pending)
+
+The calculator's public price output has been changed to stop presenting the legacy mileage-only coefficient model as a market price.
+
+- **DIY and rental truck + labor:** no public total is produced until the visitor enters a provider quote specific to the route, truck size and move date. The U-Haul mileage-band average remains visible only as context; it is no longer used as a minimum or as a price substitute.
+- **Full service:** when a matching CMR distance/shipment-size cell exists, the public calculator uses that cell's published booked median as its central budget reference and displays its published 25th–75th percentile range. It identifies CMR as one mover network, not a national market or route-specific quote. If no matching cell exists, a written provider quote is required.
+- **Visitor-entered quote:** overrides the central move amount. Fuel, insurance, packing and other separately entered expenses remain separate to avoid double counting. A quote is shown as entered; no uncertainty band is fabricated.
+- The existing coefficient-based calculator function remains for historical tests/audit only. The public calculator, comparison cards, print and email flows now use the evidence-gated calculation.
+- The 10% contingency remains an explicit planning buffer; it is not represented as a provider fee or statistical error margin.
+
+**Boundary:** this is an evidence gate and quote-first product correction, not completion of the multi-source Market Price Engine. The DIY market dataset still lacks comparable route/date/truck-size quotes; full-service public reference currently depends on one network. No new price coefficients were fitted or invented. CI and independent review are required before merge.
