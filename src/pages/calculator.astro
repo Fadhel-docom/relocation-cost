@@ -269,7 +269,7 @@ const breadcrumbJsonLd = {
         <div id="printCashRow" class="flex justify-between" hidden><dt class="font-bold">Cash to have ready</dt><dd id="printCash" class="font-bold"></dd></div>
       </dl>
       <p class="mt-4 text-xs leading-5 text-slate-600">Price reference, not a binding quote. DIY and rental-truck moves require a route-specific provider quote. Full-service reference is from one mover network where a matching cell exists. Distance is an approximate driving distance between state center points unless you entered your own miles.</p>
-      <p class="mt-2 text-xs leading-5 text-slate-600">The model band is fixed at {margin.label}. A separate CMR booked-price middle-half range is shown for full-service moves where a matching distance and size cell exists. Benchmark data reviewed {reviewDate}; U-Haul figures from {uhaulPeriod}. Sources: {methodologyUrl}</p>
+      <p class="mt-2 text-xs leading-5 text-slate-600">No statistical confidence band is invented. CMR full-service references are the middle half of booked estimates from one mover network. U-Haul mileage-band averages are context only and are not used as route-specific prices. Sources: {methodologyUrl}</p>
     </section>
 
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="breakdown-heading">
@@ -318,7 +318,7 @@ const breadcrumbJsonLd = {
           <dd class="text-slate-600">A 10% planning buffer added on top of the move and your other costs.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-900">Model planning band</dt>
+          <dt class="font-semibold text-slate-900">Market range / quote basis</dt>
           <dd class="text-slate-600">A CMR middle-half booked-price range for full-service moves where a matching distance/size cell exists, or the entered provider quote. It is not a statistical confidence interval.</dd>
         </div>
         <div>
@@ -341,8 +341,8 @@ const breadcrumbJsonLd = {
           <dd class="text-slate-600">Benchmark data reviewed on {reviewDate}. The U-Haul figures describe {uhaulPeriod}.{uhaulChecked && ` They are compared with U-Haul's published page every week; last matched on ${uhaulChecked}.`}</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-900">Model planning band</dt>
-          <dd class="text-slate-600">The model band is a fixed {margin.label} planning band, not a statistical margin of error. Full-service moves also show a separate CMR middle-half booked-price range by distance and shipment-size group; that is one mover network, not the whole market.</dd>
+          <dt class="font-semibold text-slate-900">Price evidence</dt>
+          <dd class="text-slate-600">DIY and rental-truck moves require an actual route/date-specific quote. Full-service uses CMR booked estimates from one mover network where a matching distance and shipment-size cell exists; this is a market reference, not a route-specific quote or national guarantee.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">What is assumed</dt>
@@ -442,7 +442,7 @@ const breadcrumbJsonLd = {
       </div>
       <div class="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
         <p><strong class="text-slate-900">Source notes:</strong> the one-way truck-rental average by mileage band comes from <a class="font-semibold text-sky-700 underline" href="https://www.uhaul.com/Tips/Loading/How-To-Save-Money-ON-Truck-Rentals-35820/" rel="noopener">U-Haul</a> (September 2025 data). It sets the minimum base for the move cost. A BLS labor-wage figure is stored for reference and does not change the result.</p>
-        <p class="mt-3"><strong class="text-slate-900">Current model status:</strong> the DIY base is the larger of a simple distance model and the U-Haul average for the mileage band. Rental-truck and full-service types add a labor/service premium on top of that base, and that premium is still an explicit MVP assumption. Because the U-Haul figures are band averages, the estimate can step up when the distance crosses a band boundary (for example at 1,000 miles). U-Haul notes that one-way rates vary by origin, destination, truck size, move date, and inventory. Validate the result against route-specific provider quotes.</p>
+        <p class="mt-3"><strong class="text-slate-900">Current price rule:</strong> we do not turn a mileage-band average into your rental price. U-Haul says one-way pricing depends on the selected truck size, origin, destination and move date. DIY and rental-truck + labor therefore require a route-specific quote. Full-service references use CMR booked-price data by distance and shipment-size group, from one network only.</p>
       </div>
     </section>
   </section>
