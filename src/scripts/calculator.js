@@ -377,6 +377,7 @@ const clearResults = () => {
     .forEach(el => { if (el) el.textContent = dash; });
   if (floorNote) floorNote.hidden = true;
   if (priceStatus) priceStatus.textContent = "Fix the inputs above to see the price evidence.";
+  if (rangeNote) rangeNote.textContent = "No statistical band is invented. A source-backed market range or an entered provider quote is required.";
   if (publishedRangeBox) publishedRangeBox.hidden = true;
   if (cashBox) cashBox.hidden = true;
   if (depositReserveRow) depositReserveRow.hidden = true;
@@ -424,6 +425,8 @@ const calculate = () => {
   if (!resultData.available) {
     clearResults();
     result.textContent = "Quote needed";
+    if (mobileTotal) mobileTotal.textContent = "Quote needed";
+    if (mobileRange) mobileRange.textContent = "No verified price";
     if (priceStatus) priceStatus.textContent = resultData.reason;
     if (range) range.textContent = "No verified price available";
     if (rangeNote) rangeNote.textContent = "Enter a written quote for this route, date and service before a total can be calculated. The old mileage-only model is not shown as a price.";
