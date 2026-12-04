@@ -51,7 +51,25 @@ Latest report: https://www.imoving.com/moving-cost-report/2026-q3/
 
 **Allowed use:** downloadable, attributed, quarter-specific benchmark data. First retrieve and inspect the CSV and its exact columns; retain quarter, local/long-distance flag, move-size class, sample count and binding-price definition. Do not claim Q3 2026 supports long-distance prices when its report says it does not.
 
-### D. moveBuddha — large mixed-source aggregator, not a booked-only family
+### D. Long Distance Moving — 543 booked interstate moves (important weight × driving-mile evidence)
+
+First-party report: https://longdistancemoving.com/national-moving/moving-cost-report-2026
+
+- 543 full-service interstate household moves booked through one national moving network, June 1–November 5, 2026.
+- Price is the booked estimate at reservation, not final invoice; final bills may differ.
+- Shipment size is grouped by shipment weight; bedroom labels are approximate.
+- Distance is actual driving miles, grouped under 600, 600–1,700 and over 1,700 miles.
+- Published weight × distance medians:
+  - Under 4,000 lb: $3,300 / $3,420 / $3,540.
+  - 4,000–9,000 lb: $6,160 / $6,630 / $7,890.
+  - Over 9,000 lb: $15,070 / $16,790 / $14,960; the report says these cells have only 19–61 moves, so noise is substantial.
+- 135 of 543 moves (about one quarter) hit a minimum shipment charge near 2,100 lb; the report says most of those booked between $2,650 and $3,340.
+- A public CSV is available but contains state-level aggregate totals only, not individual move records; it reports booked-price summaries, middle-half ranges, typical distance and shipment weight without personal details.
+- The report explicitly describes these as one network's prices, not the whole market. Its methodology and underlying-network lineage must be compared with CMR and the repository's existing LDM references before counting it as an independent family.
+
+**Allowed use:** the strongest newly found structural benchmark for weight × *driving-mile* effects and minimum-charge behavior. Use as an external test of model shape and source-specific cohort benchmark only where cell n is adequate. Do not treat booked estimates as final invoices, do not infer per-mile rates from three broad bands, do not generalize one network to the whole market, and do not count it as independent of CMR/LDM records until lineage is resolved.
+
+### E. moveBuddha — large mixed-source aggregator, not a booked-only family
 
 Methodology: https://www.movebuddha.com/blog/moving-pricing-methodology/
 
@@ -62,7 +80,7 @@ Methodology: https://www.movebuddha.com/blog/moving-pricing-methodology/
 
 **Allowed use:** external reasonableness comparison or a candidate quote/price signal with source class clearly labeled. Do not count its listed collection channels as separate independent source families, and do not treat all 10,000 points as booked moves.
 
-### E. HireAHelper / MovingPlace — retain the quarantine
+### F. HireAHelper / MovingPlace — retain the quarantine
 
 The earlier screen remains unchanged: similar local-cost methodology and potential shared lineage mean they cannot be counted as two independent families until the data owner clarifies ownership and record overlap. HireAHelper's separate truck/container transaction dataset is not interstate full-service mover-price evidence.
 
@@ -82,11 +100,11 @@ Do not demand three independent sources in every cell before building the eviden
 
 1. **iMoving CSV retrieval and schema audit:** download the Q3 2026 CSV under CC BY 4.0, inspect its actual columns, row granularity, route/size/service dimensions and license attribution. Add the CSV plus a provenance manifest to the research evidence folder only if repository policy and file size permit; otherwise record a reproducible source URL and extraction date.
 2. **CMR report reconciliation:** obtain the exact 2026 report tables and explain 2,046 vs the repository's 1,136 extract by dates, filters, service, and deduplication. Preserve both source populations separately.
-3. **Moving APT cohort cross-tab:** verify whether the published report has size × distance tables and exact distance semantics; if not, use it only for separate marginal checks, never fabricate cross-tabs.
-4. **Source overlap request:** ask iMoving, CMR and Moving APT for aggregate cross-platform overlap and sample definitions. No PII is needed; ask only for counts and lineage.
-5. **Build the source-specific benchmark prototype:** do not pool; produce a side-by-side comparison only for cells with matching definitions. Record missingness and confidence.
-6. **Then B24:** build a separate operational cost ledger; never use carrier operating cost as consumer retail price without independently observed pricing evidence.
-7. **Then blind validation:** choose source/time holdouts before fitting; report median absolute percentage error, signed bias and interval coverage by cohort. No production change until the owner separately approves a passing result.
+3. **Moving APT cohort cross-tab:** verify its published size × state-centre distance tables and retain that distance definition; do not fabricate road-mile cross-tabs. 4. **Long Distance Moving:** compare its 543-booking weight × driving-mile matrix against CMR/LDM references already in the repo; resolve possible lineage overlap and check each cell n before using it.
+5. **Source overlap request:** ask iMoving, CMR, Moving APT and Long Distance Moving for aggregate cross-platform overlap and sample definitions. No PII is needed; ask only for counts and lineage.
+6. **Build the source-specific benchmark prototype:** do not pool; produce a side-by-side comparison only for cells with matching definitions. Record missingness and confidence.
+7. **Then B24:** build a separate operational cost ledger; never use carrier operating cost as consumer retail price without independently observed pricing evidence.
+8. **Then blind validation:** choose source/time holdouts before fitting; report median absolute percentage error, signed bias and interval coverage by cohort. No production change until the owner separately approves a passing result.
 
 ## Decision
 
