@@ -3281,3 +3281,12 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - moveBuddha remains a large mixed-source aggregator claim (10,000+ monthly price points), not a booked-only or proven independent family; do not count its collection channels separately. HireAHelper/MovingPlace remain quarantined as potential overlap.
 - Proposed a tiered gate: 2+ matched independent families plus blind holdout for validated market cohorts; one source with n≥30 may appear only as attributed benchmark; otherwise insufficient evidence. Claude/owner review required before adopting.
 - Created docs/operations/B15-BOOKED-PRICE-EVIDENCE-COVERAGE-2026-12-04.md. Next: retrieve/schema-audit iMoving CC BY CSV; reconcile CMR 2,046 vs 1,136; check Moving APT cross-tabs; ask for aggregate overlap counts; then source-specific benchmark and blind holdout. No scraping, PII, pooling, price, formula or production change.
+
+
+## 2026-12-04 — ChatGPT — Long Distance Moving 543-booking weight × driving-mile source
+
+- Verified original 2026 report: 543 full-service interstate moves booked June 1–Nov 5 2026; prices are booked estimates at reservation, not final invoices. Shipment groups use weight; distance groups use driving miles (<600, 600–1,700, >1,700).
+- Published median matrix (weight rows × distance columns): under 4,000 lb = $3,300 / $3,420 / $3,540; 4,000–9,000 lb = $6,160 / $6,630 / $7,890; over 9,000 lb = $15,070 / $16,790 / $14,960. The report warns the largest-load cells have only 19–61 observations. 135/543 jobs hit a minimum shipment near 2,100 lb, with most between $2,650 and $3,340.
+- The public CSV is aggregate state-level data, not row-level bookings. The report describes one network's data, not the whole market. Existing repo notes flag possible CMR/LDM lineage overlap; do not count as independent until reconciled.
+- This is useful as a held-out structural check for weight × driving-mile behavior and minimum-charge floors, not a universal market-price model, not a final-invoice dataset, and not a source for $/mile coefficients.
+- Updated B15 booked-price evidence note. No formula, price, coefficient, UI or production change.
