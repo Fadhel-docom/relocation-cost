@@ -3314,3 +3314,13 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - Accepted as research notes. Checked: Moving APT size and distance counts each sum to 801; iMoving 273+103=376 and 185+145=330; LDM 135/543 is about one quarter. External source pages and figures NOT verified by Claude.
 - The tiered evidence gate (single-source benchmark at n>=30) is NOT approved: it needs the owner's decision; nothing new may be shown to users until then.
 - Not delivered in these PRs: the 3 short posts and an FMCSA link check. No GSC refresh before 2026-12-10.
+
+
+## 2026-12-04 — B32 owner decision: one-source calibration / independent-source holdout gate
+
+- Owner decision: do not present one source's numbers as the product. V1 may calibrate on one source and test on another source not used for fitting; the prior requirement for three sources is replaced for this first version. This does not waive comparability or blind-holdout requirements.
+- Created `docs/operations/B32-LDM-MOVINGAPT-COMPATIBILITY-GATE-2026-12-04.md`. The first branch commit (`9006e35025441ca4cfe145ef8b67b116106ba28c`) contains the acceptance criteria before any fitting: MdAPE <=20%, signed percentage bias, and the percentage of held-out cell medians inside the precomputed prediction range. Bias and coverage are reported explicitly; no unapproved numeric pass threshold is invented.
+- Compatibility check: LDM is full-service interstate, reservation booked-estimate price, actual driving-mile bands, and shipment-weight bands. Moving APT is broker-arranged long-distance, final job total, straight-line state-centre distance, and volume/bedroom size bands. Published tables do not provide matched weight x road-mile x common-price-basis cells.
+- Explicitly rejected conversions: centroid miles to road miles via a generic multiplier; volume to pounds via generic density/bedroom factor; booked estimate to final paid total via an invented adjustment. 14 FAM item rows are not a representative household shipment crosswalk.
+- **NO-GO / STOP:** service scopes are directionally related but price basis, distance basis and shipment-size basis are incompatible; the source tables lack common exact cells. Therefore no fit, coefficients, fabricated per-cell error table, or holdout coverage score. The simple candidate remains P = max(M, b_w*W + b_d*D), unfit and unvalidated.
+- No new sources, no open-ended research, no production code/data/prices/UI/coefficient/deployment changes. Reopen only with existing-source common data meeting the listed matched definitions. PR remains unmerged pending Claude review.
