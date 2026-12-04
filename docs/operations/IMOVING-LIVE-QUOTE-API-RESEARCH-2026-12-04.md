@@ -50,3 +50,8 @@ Permitted current use in this research: ChatGPT acting as an assistant may inspe
 - iMoving for AI Assistants: https://www.imoving.com/ai-assistants/
 - Official LA → Austin live quote example: https://www.imoving.com/api/agent/v1/quotes?from=Los%20Angeles%2CCA&to=Austin%2CTX&size=3-bedroom
 - iMoving Terms and Conditions (updated 2026-11-26): https://www.imoving.com/terms-and-conditions/
+
+
+## DIY / U-Haul API finding
+
+U-Haul's own FAQ confirms that a one-way rate depends on truck size, origin, destination and move date, with a route-specific mileage/day allowance: https://www.uhaul.com/FrequentlyAskedQuestions/Truck-Rentals/?questionId=689. The search found no official U-Haul developer API. A third-party wrapper (Scavio) advertises rates read from U-Haul's public quote form, but it requires its own API key and metered credits; it is not an official U-Haul API and is not suitable for this project under the no-payment constraint. Do not scrape U-Haul or add a third-party metered dependency. For DIY, keep the actual route/date/truck-size quote as a required visitor input until U-Haul provides an authorized free API or we obtain a permitted data arrangement.
