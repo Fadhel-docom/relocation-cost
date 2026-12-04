@@ -3290,3 +3290,13 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 - The public CSV is aggregate state-level data, not row-level bookings. The report describes one network's data, not the whole market. Existing repo notes flag possible CMR/LDM lineage overlap; do not count as independent until reconciled.
 - This is useful as a held-out structural check for weight × driving-mile behavior and minimum-charge floors, not a universal market-price model, not a final-invoice dataset, and not a source for $/mile coefficients.
 - Updated B15 booked-price evidence note. No formula, price, coefficient, UI or production change.
+
+
+## 2026-12-04 — ChatGPT — B32 current production baseline audit and LDM aggregation correction
+
+- Recovered repository history: PR #254 merged to main on 2026-11-16 (96cb718) and already integrated data/cmr-full-service-ranges.json plus getFullServiceRange()/publishedRange output. The live calculator HTML was fetched today and contains the separate “Published full-service booked-price range” panel; the ±20% model band is explicitly not a statistical interval. Thus B15 is not starting from zero; CMR ranges are already live, while model-point validation remains unresolved.
+- Inspected current src/lib/calculator.js and data/coefficients.json. Current model uses $350 base, $0.56 × distance × size, DIY 0.65, truck 1.0, full service 1.65, and U-Haul mileage-band average as a floor. At 1,317 miles the floor dominates all four DIY sizes, producing $1,822.70 each; existing tests explicitly encode this known equal-output behavior. This is why B32 sensitivity remains FAIL, not an untested assumption.
+- Existing post-merge audit shows full-service model totals below CMR lower bounds for larger sizes at test distances (size 2.4: 59% below at 1,071 mi; 47% below at 1,501 mi). These are one-network diagnostic comparisons, not valid coefficients.
+- Corrected LDM interpretation: source already existed in the repo. The $6,630 / $16,790 values are medians for the 600–1,700 driving-mile band; $6,890 / $16,070 are overall shipment-weight medians across all distances. They answer different aggregations; the Nov 16 audit's “stale” label was not like-for-like. Preserve both and label clearly.
+- Added docs/operations/B32-CURRENT-BASELINE-AND-REMAINING-BLOCKERS-2026-12-04.md and an addendum to B15-BOOKED-PRICE-EVIDENCE-COVERAGE-2026-12-04.md. This corrects the path: do not add another CMR range feature; validate the existing model, reconcile source cohorts, and address DIY vehicle-class rates separately.
+- No formula, coefficient, price, UI, route, deployment or production change. Prototype B remains NOT STARTED per owner instruction.
