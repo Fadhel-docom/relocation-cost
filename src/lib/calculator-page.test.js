@@ -54,3 +54,15 @@ test("reset closes optional sections without changing calculator values or formu
   assert.match(script, /if \(section\) section\.open = false/);
   assert.match(script, /closeOptionalDetails\(\);/);
 });
+
+
+test("public price output requires a route-specific quote or a published full-service cell", () => {
+  assert.match(page, /id="moveQuote"/);
+  assert.match(page, /For DIY, enter the one-way truck rental quote/);
+  assert.match(page, /DIY and rental-truck moves require a provider quote/);
+  assert.match(script, /calculateVerifiedBudget/);
+  assert.match(script, /if \(!resultData\.available\)/);
+  assert.match(script, /result\.textContent = "Quote needed"/);
+  assert.doesNotMatch(script, /calculateBudget\(/);
+  assert.match(page, /The legacy mileage-only model is not used as a public price/);
+});
