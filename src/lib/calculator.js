@@ -214,6 +214,7 @@ export function calculateVerifiedBudget(input) {
   if (input.type !== 1.65 || !cmr) {
     return {
       available: false,
+      marketBenchmark: legacy.marketBenchmark,
       priceBasis: "quote_required",
       reason: input.type === 1.65
         ? "No matching published full-service market cell is available for this distance and shipment size. Enter a written provider quote."
