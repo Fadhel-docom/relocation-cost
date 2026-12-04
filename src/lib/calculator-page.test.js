@@ -64,5 +64,5 @@ test("public price output requires a route-specific quote or a published full-se
   assert.match(script, /if \(!resultData\.available\)/);
   assert.match(script, /result\.textContent = "Quote needed"/);
   assert.doesNotMatch(script, /calculateBudget\(/);
-  assert.match(page, /The legacy mileage-only model is not used as a public price/);
+  assert.match(page, /This historical mileage-band average is context only/);
 });
