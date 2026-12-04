@@ -431,6 +431,34 @@ const calculate = () => {
     if (range) range.textContent = "No verified price available";
     if (rangeNote) rangeNote.textContent = "Enter a written quote for this route, date and service before a total can be calculated. The old mileage-only model is not shown as a price.";
     if (marketBenchmark) marketBenchmark.textContent = money(resultData.marketBenchmark ?? 0);
+    compareCards.forEach(card => {
+      const typeValue = Number(card.dataset.compareType);
+      const alt = calculateVerifiedBudget(inputs({ type: typeValue, moveQuote: typeValue === num("type") ? num("moveQuote") : 0 }));
+      card.querySelector("[data-compare-total]").textContent = alt.available ? money(alt.total) : "Quote needed";
+      card.querySelector("[data-compare-range]").textContent = !alt.available
+        ? "Enter a quote for this service type"
+        : alt.priceBasis === "user_quote" ? "Uses entered quote" : "CMR booked range: " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
+      const published = card.querySelector("[data-compare-published-range]");
+      if (published) {
+        published.hidden = !alt.available || !alt.publishedRange;
+        published.textContent = alt.publishedRange ? `CMR booked range: ${money(alt.publishedRange.totalLow)}–${money(alt.publishedRange.totalHigh)}` : "";
+      }
+      card.dataset.selected = String(typeValue === num("type"));
+    });
+    sizeCompareCards.forEach(card => {
+      const sizeValue = Number(card.dataset.compareSize);
+      const alt = calculateVerifiedBudget(inputs({ size: sizeValue, moveQuote: sizeValue === num("size") ? num("moveQuote") : 0 }));
+      card.querySelector("[data-compare-total]").textContent = alt.available ? money(alt.total) : "Quote needed";
+      card.querySelector("[data-compare-range]").textContent = !alt.available
+        ? "A separate quote is needed for this size"
+        : alt.priceBasis === "user_quote" ? "Uses entered quote" : "CMR booked range: " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
+      const published = card.querySelector("[data-compare-published-range]");
+      if (published) {
+        published.hidden = !alt.available || !alt.publishedRange;
+        published.textContent = alt.publishedRange ? `CMR booked range: ${money(alt.publishedRange.totalLow)}–${money(alt.publishedRange.totalHigh)}` : "";
+      }
+      card.dataset.selected = String(sizeValue === num("size"));
+    });
     return null;
   }
 
