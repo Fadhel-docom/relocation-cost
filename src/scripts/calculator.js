@@ -445,7 +445,9 @@ const calculate = () => {
     ? "The entered quote is shown as supplied; no uncertainty band is invented."
     : "The range is CMR’s published 25th–75th percentile of booked estimates for one network, plus the costs you entered and the 10% contingency. It is not a confidence interval.";
   if (mobileTotal) mobileTotal.textContent = money(resultData.total);
-  if (mobileRange) mobileRange.textContent = money(resultData.rangeLow) + "–" + money(resultData.rangeHigh);
+  if (mobileRange) mobileRange.textContent = resultData.priceBasis === "user_quote"
+    ? money(resultData.total) + " · entered quote"
+    : money(resultData.rangeLow) + "–" + money(resultData.rangeHigh);
   marketBenchmark.textContent = money(resultData.marketBenchmark);
   if (publishedRangeBox) {
     publishedRangeBox.hidden = !resultData.publishedRange;
