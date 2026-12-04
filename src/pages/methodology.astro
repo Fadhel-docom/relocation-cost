@@ -30,31 +30,30 @@ const percent = value => `${Math.round(value * 100)}%`;
   <article class="mx-auto max-w-3xl px-5 py-14">
     <p class="text-sm font-semibold uppercase tracking-widest text-sky-700">Methodology</p>
     <h1 class="mt-2 text-4xl font-bold tracking-tight">How the estimates are built</h1>
-    <p class="mt-5 text-lg leading-8 text-slate-600">Relocation Cost gives planning estimates, not quotes. This page shows exactly how the numbers are produced, which parts come from published sources, and which parts are assumptions.</p>
+    <p class="mt-5 text-lg leading-8 text-slate-600">The public calculator now displays only a visitor-entered provider quote or a published full-service booked-price reference where a matching source cell exists. It does not display the legacy mileage-only model as a market price. This page documents the evidence rules and the older model audit.</p>
     <p class="mt-3 text-sm text-slate-500">Model benchmarks (U-Haul, BLS, Census) last reviewed: {benchmarkData.last_reviewed}. The comparisons and the CMR range table on this page carry their own dates.</p>
 
     <h2 class="mt-10 text-2xl font-bold">Inputs</h2>
     <ul class="mt-4 list-disc space-y-3 pl-6 leading-7 text-slate-700">
       <li><strong>Distance:</strong> filled from a table of approximate driving distances between one central point in each of the two states you pick (calculated with openrouteservice by HeiGIT from OpenStreetMap data; results licensed CC-BY-SA 4.0; © openrouteservice by HeiGIT | Data from OpenStreetMap), or typed by you. Where no road route was found (Alaska, Hawaii) a straight-line calculation is used instead. It is not the distance between your addresses, and the table was calculated once, so it can differ from a route calculated today. Replace it with your actual driving miles when you know them.</li>
       <li><strong>Home size:</strong> Studio / 1 bedroom (under 400 cu ft), about 2 bedrooms (400–800 cu ft), about 3 bedrooms (800–1,200 cu ft), or 4+ bedrooms (1,200+ cu ft). The existing numeric values in shared links are preserved; bedroom labels are approximations of shipment volume.</li>
-      <li><strong>Move type:</strong> DIY (×{DIY_TYPE_MULTIPLIER}), rental truck with labor (×1), full-service movers (×1.65).</li>
+      <li><strong>Move type:</strong> DIY, rental truck + labor, or full-service. DIY and rental-truck + labor require a route-, truck-size- and move-date-specific quote. Full-service can use the CMR booked-price reference when a matching distance and shipment-size cell exists.</li>
       <li><strong>Other costs:</strong> travel, temporary housing, nonrefundable setup fees, packing and extras, plus optional itemized amounts (fuel, insurance, packing materials, equipment rental, utility connection, storage, crew tips, specialty items, access fees), added exactly as you enter them. The site never guesses these amounts. Refundable deposits are entered separately and shown only under cash to have ready, not as an expense.</li>
     </ul>
 
     <h2 class="mt-10 text-2xl font-bold">The formula</h2>
     <div tabindex="0" role="region" aria-label="Scrollable formula" class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm leading-7 text-slate-800">
-      <p>diy model = {money(MOVE_BASE_COST)} + distance × ${MOVE_PER_MILE} × home size × {DIY_TYPE_MULTIPLIER}</p>
-      <p>diy base = the larger of the diy model and the U-Haul average for the distance band</p>
-      <p>premium = distance × ${MOVE_PER_MILE} × home size × (move type − {DIY_TYPE_MULTIPLIER}), never below zero</p>
-      <p>move = diy base + premium</p>
-      <p>total = (move + other costs) × {(1 + DEFAULT_CONTINGENCY_RATE).toFixed(2)}</p>
-      <p>model planning band = total × {DEFAULT_RANGE_LOW.toFixed(2)} to total × {DEFAULT_RANGE_HIGH.toFixed(2)}</p>
-      <p>full-service reference total range = (CMR 25th–75th percentile + entered other costs) × 1.10</p>
+      <p>if provider quote is entered: move = entered quote</p>
+      <p>else if full-service CMR cell exists: move = CMR booked median</p>
+      <p>else: no move price is displayed; a written provider quote is required</p>
+      <p>budget total = (move + visitor-entered other costs) × 1.10</p>
+      <p>full-service market range = (CMR 25th–75th percentile + entered other costs) × 1.10</p>
+      <p>provider quote = shown as entered; no statistical band is invented</p>
     </div>
     <p class="mt-4 leading-7 text-slate-700">The {money(MOVE_BASE_COST)} base, the ${MOVE_PER_MILE} per mile rate, the home-size and move-type multipliers, the {percent(DEFAULT_CONTINGENCY_RATE)} buffer and the {percent(DEFAULT_RANGE_LOW)}–{percent(DEFAULT_RANGE_HIGH)} range are explicit planning assumptions. They are not published market prices.</p>
 
     <h2 class="mt-10 text-2xl font-bold">What comes from a published source</h2>
-    <p class="mt-4 leading-7 text-slate-700">U-Haul’s one-way rental average by distance band sets a minimum for the DIY base. Separately, full-service moves show CMR’s published middle-half (25th–75th percentile) booked-price range for the matching distance and shipment-size group. The calculator does not average unlike publishers or replace the current model point estimate with a blended mean. It adds the visitor’s entered costs and the 10% contingency to both published range bounds. This is a source-specific reference from one mover network, not a national-market range or a quote.</p>
+    <p class="mt-4 leading-7 text-slate-700">U-Haul’s published one-way averages by mileage band are displayed for context only. They do not set a DIY price because U-Haul says one-way rental pricing depends on origin, destination, selected truck size and move date. The public calculator therefore requires a written quote for DIY and rental truck + labor. For full-service moves, it uses CMR’s published booked median and middle-half (25th–75th percentile) range where a matching distance/size cell exists. This is one mover network, not a national-market range or a route-specific quote.</p>
     <div tabindex="0" role="region" aria-label="Scrollable table" class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
       <table class="w-full text-left text-sm leading-6">
         <thead class="border-b border-slate-200 bg-slate-50"><tr><th class="p-3 font-semibold">Distance band</th><th class="p-3 font-semibold">U-Haul one-way average</th></tr></thead>
@@ -97,15 +96,15 @@ const percent = value => `${Math.round(value * 100)}%`;
       </table>
     </div>
     <p class="mt-3 text-xs leading-5 text-slate-500">Source: <a class="font-semibold text-sky-700 underline" href={cmrRangeData.source.url} rel="noopener">{cmrRangeData.source.name}</a>. Data period: {cmrRangeData.source.data_period}. Last reviewed: {cmrRangeData.last_reviewed}. Method: {cmrRangeData.source.method} {cmrRangeData.source.limitation}</p>
-    <p class="mt-3 leading-7 text-slate-700">For a matching full-service input, the calculator adds the visitor’s entered other costs and 10% contingency to the low and high values. It keeps the current model point estimate separate so visitors can see where the model and the booked-price reference differ. DIY and rental-truck-with-labor continue to use the existing planning model because this CMR table covers full-service bookings only.</p>
+    <p class="mt-3 leading-7 text-slate-700">For a matching full-service input with no provider quote entered, the calculator uses the CMR median as its central budget reference and displays the CMR middle-half range. The visitor’s other costs and 10% contingency are added to the median and both bounds. If a written provider quote is entered, that quote replaces the median; the CMR range remains visible as a separate comparison where available. DIY and rental-truck + labor do not use this table and require their own route-specific quote.</p>
 
 
-    <h2 class="mt-10 text-2xl font-bold">A check against published full-service ranges</h2>
+    <h2 class="mt-10 text-2xl font-bold">Retired model audit (not used for public prices)</h2>
     <p class="mt-4 leading-7 text-slate-700">{PUBLISHED_PRICE_CHECK_LEAD}</p>
-    <p class="mt-3 leading-7 text-slate-700">We checked these examples against the current model on November 16, 2026. Each example uses the home size whose bedroom label matches the published home; for a published combined 2–3 bedroom group we use the 3-bedroom size, the more favourable end for our estimate. The underlying model multipliers remain provisional and are not calibrated by this comparison.</p>
+    <p class="mt-3 leading-7 text-slate-700">We checked these examples against the retired model on November 16, 2026. Each example uses the home size whose bedroom label matches the published home; for a published combined 2–3 bedroom group we use the 3-bedroom size, the more favourable end for our estimate. The underlying model multipliers remain provisional and are not calibrated by this comparison.</p>
     <div tabindex="0" role="region" aria-label="Scrollable published moving-price comparison" class="mt-4 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
       <table class="w-full min-w-[42rem] text-left text-sm leading-6">
-        <thead class="border-b border-slate-200 bg-slate-50"><tr><th class="p-3 font-semibold">Published example</th><th class="p-3 font-semibold">Published full-service range</th><th class="p-3 font-semibold">Our point estimate</th><th class="p-3 font-semibold">Our planning band</th></tr></thead>
+        <thead class="border-b border-slate-200 bg-slate-50"><tr><th class="p-3 font-semibold">Published example</th><th class="p-3 font-semibold">Published full-service range</th><th class="p-3 font-semibold">Retired model point</th><th class="p-3 font-semibold">Retired model band</th></tr></thead>
         <tbody class="text-slate-700">
           {PUBLISHED_PRICE_CHECKS.map((check) => {
             const result = calculateBudget({ distance: check.distance, size: check.size, type: 1.65 });
@@ -121,17 +120,17 @@ const percent = value => `${Math.round(value * 100)}%`;
         </tbody>
       </table>
     </div>
-    <p class="mt-4 leading-7 text-slate-700">In these selected examples, our estimate and its planning band are below the published range for the 20-mile local move and the 500-, 1,000- and 1,280-mile examples. At 2,000 miles, the point estimate is inside the published range. This suggests a gap worth investigating; it does not establish a universal distance threshold or prove which source is closer to an actual quote.</p>
+    <p class="mt-4 leading-7 text-slate-700">In these selected examples, the retired model and its planning band were below the published range for the 20-mile local move and the 500-, 1,000- and 1,280-mile examples. At 2,000 miles, the point estimate is inside the published range. This suggests a gap worth investigating; it does not establish a universal distance threshold or prove which source is closer to an actual quote.</p>
 
     <h3 class="mt-7 text-xl font-bold">How to read this comparison</h3>
     <ul class="mt-3 list-disc space-y-3 pl-6 leading-7 text-slate-700">
       <li>HireAHelper's 20-mile, 2-bedroom example reports $1,038–$1,441 for full service and notes that local movers often have a two-mover, two-hour minimum. Its New York City–Miami example reports $5,359–$8,226 for a 2–3-bedroom move over 1,280 miles.</li>
       <li>Opendoor's article, updated April 20, 2026, reproduces distance bands attributed to North American Van Lines. We treat these as one secondary compilation, not independent observations. The underlying provider table was not independently verified in this review.</li>
-      <li>The sources differ in their included services and methods. Opendoor says packing, specialty items and insurance add to its long-distance ranges. Our total includes the model's 10% contingency, but costs left blank by a visitor remain excluded.</li>
+      <li>The sources differ in their included services and methods. Opendoor says packing, specialty items and insurance add to its long-distance ranges. The retired model included a 10% contingency, but costs left blank by a visitor remained excluded.</li>
       <li>HireAHelper's page gives inconsistent years for its sample in two sections (the introduction refers to 2025 moves; its methodology paragraph refers to 2024). We therefore do not repeat its sample count as a verified denominator.</li>
-      <li>Our 80%–120% band is a fixed planning range, not a statistical confidence interval. The source ranges are not a representative national sample, and the bedroom-to-room mapping remains an assumption.</li>
+      <li>The retired 80%–120% band was a fixed planning range, not a statistical confidence interval. The CMR source ranges are not a representative national sample, and the bedroom-to-volume mapping remains approximate.</li>
     </ul>
-    <p class="mt-3 leading-7 text-slate-700">We have not changed the base amount, per-mile rate, home-size multipliers or service multipliers based on this comparison. Calibration requires several independent, dated observations for the same route, home size and service scope, with a model tested on observations not used to fit it.</p>
+    <p class="mt-3 leading-7 text-slate-700">The retired formula was not recalibrated from these comparisons. Reintroducing any model-based public price would require several independent, dated observations for the same route, shipment size and service scope, followed by blind holdout validation.</p>
 
     <h2 class="mt-10 text-2xl font-bold">Sources</h2>
     <ul class="mt-4 list-disc space-y-3 pl-6 leading-7 text-slate-700">
@@ -145,15 +144,15 @@ const percent = value => `${Math.round(value * 100)}%`;
 
     <h2 class="mt-10 text-2xl font-bold">Known limits</h2>
     <ul class="mt-4 list-disc space-y-3 pl-6 leading-7 text-slate-700">
-      <li>U-Haul publishes averages for distance bands. The estimate can therefore step up when the distance crosses a band boundary, for example at 1,000 miles.</li>
+      <li>U-Haul publishes historical averages for distance bands. They are context only and are not used to calculate a route-specific rental price.</li>
       <li>U-Haul states that one-way prices depend on origin, destination, truck size, move date and inventory. A band average is not a quote for your route.</li>
-      <li>The labor and service premium for rental-truck and full-service moves is an assumption, not a market price.</li>
+      <li>DIY and rental-truck + labor do not receive a calculated market price until a visitor enters a route-specific provider quote. Full-service references rely on one mover network and may not match a specific route/date quote.</li>
       <li>{SEASON_NOTE}</li>
       <li>State-center distance can differ substantially from the road distance between your actual addresses.</li>
       <li>The estimate does not include insurance, taxes, utility fees or real-estate costs unless you enter them under other costs. A cost left at $0 is left out of the total. It is not known to be free.</li>
-      <li>For DIY moves, the U-Haul average often sets the minimum base, so several home sizes can show the same total. That is a rule of the model and does not mean a larger home costs the same. The model has no separate truck-size price. Rental truck + labor and full-service moves add a home-size premium, so their totals differ by size.</li>
+      <li>The previous DIY model could show the same price for different home sizes because a mileage-only rental average overrode the size-dependent component. That model is no longer shown as a public price. Inventory-based vehicle fit and reliable route/date truck pricing remain separate work items.</li>
       <li>The {percent(DEFAULT_RANGE_LOW)}–{percent(DEFAULT_RANGE_HIGH)} range is a fixed planning band. It is not a statistically validated confidence interval.</li>
-      <li>The base amount, per-mile rate, home-size and move-type multipliers have not been calibrated against real quotes. Calibrating them needs a set of dated, route-specific quotes, and until then they stay unchanged.</li>
+      <li>The legacy base amount, per-mile rate and multipliers are not used for public prices. Any future model must pass independent source and holdout tests before it can replace quote-based output.</li>
       <li>Amounts are rounded to the nearest dollar for display, so the parts can differ from the total by a dollar.</li>
     </ul>
 
