@@ -1,6 +1,7 @@
 ---
 import PartnerOffers from "../components/PartnerOffers.astro";
 import QuoteComparator from "../components/QuoteComparator.astro";
+import ShipmentInventory from "../components/ShipmentInventory.astro";
 import FeedbackWidget from "../components/FeedbackWidget.astro";
 import Layout from "../layouts/Layout.astro";
 import routePages from "../../data/route-pages.json";
@@ -84,6 +85,8 @@ const breadcrumbJsonLd = {
             <option value="0.65">DIY</option><option value="1">Rental truck + labor</option><option value="1.65">Full-service movers</option>
           </select>
         </label>
+
+        <ShipmentInventory />
 
         <h2 class="mt-10 text-xl font-bold">Other relocation costs</h2>
         <details id="other-costs-details" class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">

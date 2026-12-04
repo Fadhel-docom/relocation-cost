@@ -1317,3 +1317,13 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Re-ran final Search Console performance for 2026-11-03..2026-11-30 (Pacific Time): 611 impressions / 0 clicks; homepage 498 / 0 / position 41.1. Calculator-intent queries still map to homepage: package calculator 82 / pos 32.2; expenses calculator 40 / 32.4; cost calculator 23 / 30.2; costs calculator 7 / 23.1.
 - B25 remains P0 and requires authenticated Search Console UI: Pages reason groups + examples, Live URL Test for the five URLs, then one indexing request only for URLs passing live checks. Connected API does not expose these UI actions/reports. No sitemap resubmission, SEO edit, production change or traffic-uplift claim.
 - Full refresh and exact evidence: `docs/operations/B25-GSC-REFRESH-2026-12-03.md`. This update is proposed in a PR branch; no direct main push.
+
+
+## 2026-12-04 — ChatGPT — shipment inventory worksheet implementation (PR #327)
+
+- Owner explicitly resumed implementation and authorized work with no billing or payment. No social-media promotion, paid placements, subscriptions, or GSC refresh.
+- Opened PR #327: `feat(calculator): add sourced shipment inventory worksheet` — https://github.com/Fadhel-docom/relocation-cost/pull/327
+- Added the 33 exact item rows from the already-audited 14 FAM Exhibit 612.3-1, with source-average cubic feet and net pounds kept independent. Quantities are entered by the visitor; no household quantity presets, bedroom-to-weight conversion, vehicle-fit logic, or price integration.
+- Added an optional calculator inventory worksheet, validation, clear/reset behavior, and five unit tests. The feature explicitly warns that the 33-item reference is incomplete and that totals do not alter the current price estimate or select a truck.
+- No production code, prices, coefficients, model formulas, route data, GSC data, or deployment changed. PR #327 is open for CI and review; do not merge before Astro build, tests, mobile/accessibility and rendered checks pass.
+- External distribution: verified the live calculator is publicly accessible without an account and identified free directory submission routes. Attempt to open a contribution PR in an external calculator directory was rejected by the connected GitHub integration (HTTP 403: resource not accessible); the available automated browser submission path requires an active paid subscription. No payment, account creation, or submission was made. Continue only with verified no-cost channels; do not report a listing as published until the public listing URL exists.

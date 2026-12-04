@@ -1,0 +1,84 @@
+---
+import itemData from "../../data/shipment-items.json" with { type: "json" };
+const groups = [
+  { id: "living", label: "Living room" },
+  { id: "dining", label: "Dining room" },
+  { id: "bedroom", label: "Bedroom" },
+  { id: "other", label: "Other listed furniture" },
+  { id: "appliance", label: "Appliances" }
+];
+---
+<section class="mt-8 rounded-xl border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="shipment-inventory-title">
+  <h2 id="shipment-inventory-title" class="text-xl font-bold">Estimate shipment volume and weight</h2>
+  <p class="mt-2 text-sm leading-6 text-slate-600">Enter quantities for the listed belongings you plan to move. We total the published average cubic feet and net pounds separately, so you can share a clearer inventory with movers.</p>
+  <details id="shipment-inventory-details" class="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
+    <summary class="cursor-pointer font-semibold text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-600">Add items to your inventory (optional)</summary>
+    <p class="mt-3 text-xs leading-5 text-slate-600">The reference contains 33 item types, not every household belonging. Unlisted items are not included. Values are planning averages per piece from the U.S. Department of State 14 FAM Exhibit 612.3-1; actual shipment weight can differ and should be weighed when possible. This worksheet does not change the moving-cost estimate or select a truck.</p>
+    {groups.map(group => (
+      <fieldset class="mt-4">
+        <legend class="text-sm font-semibold text-slate-800">{group.label}</legend>
+        <div class="mt-2 grid gap-2 sm:grid-cols-2">
+          {itemData.items.filter(item => item.group === group.id).map(item => (
+            <label class="flex items-center justify-between gap-3 rounded-lg bg-white p-2 text-sm">
+              <span class="min-w-0">{item.name}<span class="block text-xs text-slate-500">{item.cubicFeet} ft³ · {item.netPounds} lb each</span></span>
+              <input type="number" min="0" max="10000" step="1" value="0" inputmode="numeric" data-shipment-quantity={item.id} aria-label={`Quantity: ${item.name}`} class="w-20 rounded-lg border border-slate-300 px-2 py-2 text-right" />
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    ))}
+    <div class="mt-5 grid gap-3 rounded-lg bg-sky-50 p-3 sm:grid-cols-3" aria-live="polite" aria-atomic="true">
+      <div><span class="block text-xs text-slate-600">Listed pieces</span><strong id="shipment-piece-total" class="text-lg tabular-nums">0</strong></div>
+      <div><span class="block text-xs text-slate-600">Reference volume</span><strong id="shipment-volume-total" class="text-lg tabular-nums">0 ft³</strong></div>
+      <div><span class="block text-xs text-slate-600">Estimated net weight</span><strong id="shipment-weight-total" class="text-lg tabular-nums">0 lb</strong></div>
+    </div>
+    <p id="shipment-inventory-error" class="mt-2 text-sm text-red-700" role="alert"></p>
+    <button id="shipment-inventory-clear" type="button" class="mt-3 text-sm font-semibold text-sky-800 underline underline-offset-2">Clear inventory quantities</button>
+    <p class="mt-2 text-xs text-slate-500">Inventory quantities stay in this browser tab and are not added to shared budget links.</p>
+  </details>
+</section>
+<script>
+  import itemData from "../../data/shipment-items.json" with { type: "json" };
+  import { calculateShipmentInventory } from "../lib/shipment-inventory.js";
+
+  const root = document.querySelector("#shipment-inventory-details");
+  if (root) {
+    const inputs = [...root.querySelectorAll("[data-shipment-quantity]")];
+    const pieces = root.querySelector("#shipment-piece-total");
+    const volume = root.querySelector("#shipment-volume-total");
+    const weight = root.querySelector("#shipment-weight-total");
+    const error = root.querySelector("#shipment-inventory-error");
+    const clear = root.querySelector("#shipment-inventory-clear");
+    const format = value => new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value);
+
+    const update = () => {
+      try {
+        const quantities = Object.fromEntries(inputs.map(input => [input.dataset.shipmentQuantity, input.value]));
+        const totals = calculateShipmentInventory(itemData.items, quantities);
+        pieces.textContent = format(totals.listedPieces);
+        volume.textContent = `${format(totals.totalCubicFeet)} ft³`;
+        weight.textContent = `${format(totals.totalNetPounds)} lb`;
+        error.textContent = "";
+        inputs.forEach(input => input.removeAttribute("aria-invalid"));
+      } catch (cause) {
+        error.textContent = cause.message;
+        const invalid = inputs.find(input => {
+          const n = Number(input.value);
+          return !Number.isSafeInteger(n) || n < 0 || n > 10000;
+        });
+        invalid?.setAttribute("aria-invalid", "true");
+      }
+    };
+
+    inputs.forEach(input => input.addEventListener("input", update));
+    clear?.addEventListener("click", () => {
+      inputs.forEach(input => { input.value = "0"; input.removeAttribute("aria-invalid"); });
+      update();
+    });
+    document.querySelector("#reset")?.addEventListener("click", () => {
+      inputs.forEach(input => { input.value = "0"; input.removeAttribute("aria-invalid"); });
+      update();
+    });
+    update();
+  }
+</script>
