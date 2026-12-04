@@ -118,3 +118,10 @@ This evidence materially improves the path forward but does **not** yet validate
 - iMoving Q2 2026 archived report: https://www.imoving.com/moving-cost-report/2026-q2/
 - iMoving Q2 2025 archived report: https://www.imoving.com/moving-cost-report/2025-q2/
 - moveBuddha 2026 methodology: https://www.movebuddha.com/blog/moving-pricing-methodology/
+
+
+## Repository history and aggregation correction
+
+Long Distance Moving is **not a newly discovered source**: it was already part of the repository's B15 matrix and post-merge audit from November 2026. This pass rechecked its current first-party report and clarified the aggregation semantics. The 600–1,700 driving-mile medians ($3,420 / $6,630 / $16,790) are distance-specific cells; the overall shipment-weight medians ($3,420 / $6,890 / $16,070) are all-distance marginals. They are not stale replacements for one another. The 2026-11-16 post-merge audit's statement that the distance-specific figures were stale compared with the overall medians is not a like-for-like comparison. Preserve both with explicit labels. See docs/operations/B32-CURRENT-BASELINE-AND-REMAINING-BLOCKERS-2026-12-04.md.
+
+Also, the CMR range is already implemented in the live calculator from PR #254 (merged 2026-11-16). The new candidate sources Moving APT and iMoving may extend validation, but they do not mean B15 has no existing production output. The outstanding problem is validating the model estimate and resolving the larger-load discrepancy, not adding a duplicate CMR range panel.
