@@ -7,7 +7,8 @@ const IDS = ["fromState", "toState", "distance", "size", "type", "moveQuote", "t
 const shareUrlFor = values => "https://relocation-cost-psi.vercel.app/calculator/?" + new URLSearchParams(IDS.map(id => [id, String(values[id] ?? "0")])).toString();
 
 function scenario(extra = {}) {
-  const input = { distance: 1317, size: 1.35, type: 1, moveQuote: 2200, ...extra };
+  const type = extra.type ?? 1;
+  const input = { distance: 1317, size: 1.35, type, moveQuote: extra.moveQuote ?? (type === 1.65 ? 0 : 2200), ...extra };
   const result = calculateVerifiedBudget(input);
   return {
     route: "California to Texas",
