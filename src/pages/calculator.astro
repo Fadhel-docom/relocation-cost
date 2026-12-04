@@ -84,6 +84,10 @@ const breadcrumbJsonLd = {
             <option value="0.65">DIY</option><option value="1">Rental truck + labor</option><option value="1.65">Full-service movers</option>
           </select>
         </label>
+        <label class="mt-5 block text-sm font-semibold">Provider's moving quote <span class="font-normal text-slate-500">(USD, optional for full-service)</span>
+          <input id="moveQuote" type="number" min="0" max="1000000" step="1" value="0" inputmode="decimal" aria-describedby="moveQuoteHelp inputError" class="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3" />
+        </label>
+        <p id="moveQuoteHelp" class="mt-2 text-xs leading-5 text-slate-500">For DIY, enter the one-way truck rental quote. For rental truck + labor, enter the truck rental plus hired loading/unloading labor. For full-service, enter a written quote to replace the market reference. Put fuel, insurance, packing and other separate charges in the fields below; do not count them twice.</p>
 
         <h2 class="mt-10 text-xl font-bold">Other relocation costs</h2>
         <details id="other-costs-details" class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
@@ -181,22 +185,22 @@ const breadcrumbJsonLd = {
       </form>
 
       <aside class="h-fit rounded-2xl bg-slate-950 p-7 text-white sm:p-8 lg:sticky lg:top-6">
-        <p class="text-sm text-slate-400">Current model estimate</p>
+        <p class="text-sm text-slate-400">Price evidence reference</p>
         <div id="result" class="mt-3 text-4xl font-bold">$0</div>
-        <p class="mt-3 text-sm leading-6 text-slate-300">Planning estimate, not a quote. Replace assumptions with provider quotes as you get them.</p>
+        <p id="priceStatus" class="mt-3 text-sm leading-6 text-slate-300" aria-live="polite">DIY and rental-truck moves need a route-specific provider quote. Full-service uses a published booked-price reference when a matching source cell exists.</p>
         <div class="mt-7 space-y-3 border-t border-slate-800 pt-5 text-sm">
           <div class="flex justify-between"><span class="text-slate-400">Move</span><strong id="moveResult">$0</strong></div>
           <div class="flex justify-between"><span class="text-slate-400">Other costs</span><strong id="otherResult">$0</strong></div>
           <div class="flex justify-between"><span class="text-slate-400">Contingency (10%)</span><strong id="contingencyResult">$0</strong></div>
         </div>
-        <div class="mt-6 border-t border-slate-800 pt-5 text-sm text-slate-400">Model planning band <strong id="range" class="text-white">$0–$0</strong></div>
-        <p class="mt-2 text-xs leading-5 text-slate-500">A fixed {margin.label} band around the current planning model, not a market percentile or statistical confidence interval.</p>
+        <div class="mt-6 border-t border-slate-800 pt-5 text-sm text-slate-400">Market range / quote basis <strong id="range" class="text-white">—</strong></div>
+        <p id="rangeNote" class="mt-2 text-xs leading-5 text-slate-500">No statistical confidence band is invented. A matching full-service cell shows its published middle-half range; a provider quote is shown as entered.</p>
         <div id="publishedRangeBox" class="mt-5 rounded-xl border border-sky-900 bg-slate-900 p-4 text-sm" hidden>
-          <p class="font-semibold text-slate-200">Published full-service booked-price range</p>
+          <p class="font-semibold text-slate-200">CMR published full-service booked-price reference</p>
           <p id="publishedRange" class="mt-2 text-2xl font-bold text-white">$0–$0</p>
           <p id="publishedRangeNote" class="mt-2 text-xs leading-5 text-slate-400"></p>
         </div>
-        <p class="mt-3 text-xs leading-5 text-slate-500">Model planning band: fixed at {margin.label}, not a market percentile or statistical interval. Full-service moves also show a separate CMR booked-price range where available. Benchmark data reviewed {reviewDate}. <a class="font-semibold text-sky-300 underline" href="#trust-heading">Sources</a></p>
+        <p class="mt-3 text-xs leading-5 text-slate-500">The public price output uses a visitor-entered provider quote or a CMR booked-price median/range for full-service moves. The legacy mileage model is not presented as a market price. <a class="font-semibold text-sky-300 underline" href="#trust-heading">Sources and limits</a></p>
         <div id="cashBox" class="mt-5 space-y-2 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm" hidden>
           <div id="depositReserveRow" class="flex justify-between" hidden><span class="text-slate-400">Refundable deposit cash</span><strong id="depositReserveResult">$0</strong></div>
           <div id="livingReserveRow" class="flex justify-between" hidden><span class="text-slate-400">Living cash buffer</span><strong id="reserveResult">$0</strong></div>
@@ -212,10 +216,10 @@ const breadcrumbJsonLd = {
           <p class="text-xs leading-5 text-slate-500">Estimated budget minus the employer support amounts you entered. This is not a tax calculation or quote, and it does not model when a reimbursement arrives. Confirm whether you must pay first.</p>
         </div>
         <div class="mt-5 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm">
-          <p class="font-semibold text-slate-200">Published truck-rental average</p>
+          <p class="font-semibold text-slate-200">Truck-rental benchmark (context only)</p>
           <p class="mt-1 text-slate-400">U-Haul published one-way rental average for this mileage band: <strong id="marketBenchmark" class="text-white">$0</strong>.</p>
           <p id="floorNote" class="mt-2 text-xs leading-5 text-sky-300" hidden>{FLOOR_NOTE}</p>
-          <p class="mt-2 text-xs leading-5 text-slate-500">It is used only as a minimum in the DIY base for the move cost. It is an average for the whole mileage band, not a quote for your route.</p>
+          <p class="mt-2 text-xs leading-5 text-slate-500">This historical mileage-band average is context only. It is not used to calculate the price because U-Haul says one-way pricing depends on route, truck size and move date.</p>
           <p id="bandNote" class="mt-2 text-xs leading-5 text-slate-500">{BAND_NOTE}</p>
         </div>
         <div id="nextSteps" class="mt-5 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm" data-route-slugs={JSON.stringify(routeSlugs)}>
@@ -255,8 +259,8 @@ const breadcrumbJsonLd = {
         <div class="flex justify-between"><dt class="text-slate-700">Move</dt><dd id="printMove" class="font-semibold"></dd></div>
         <div class="flex justify-between"><dt class="text-slate-700">Other costs</dt><dd id="printOther" class="font-semibold"></dd></div>
         <div class="flex justify-between"><dt class="text-slate-700">Contingency (10%)</dt><dd id="printContingency" class="font-semibold"></dd></div>
-        <div class="flex justify-between border-t border-slate-300 pt-1 text-base"><dt class="font-bold">Current model estimate</dt><dd id="printTotal" class="font-bold"></dd></div>
-        <div class="flex justify-between"><dt class="text-slate-700">Model planning band</dt><dd id="printRange" class="font-semibold"></dd></div>
+        <div class="flex justify-between border-t border-slate-300 pt-1 text-base"><dt class="font-bold">Price reference total</dt><dd id="printTotal" class="font-bold"></dd></div>
+        <div class="flex justify-between"><dt class="text-slate-700">Market range / quote basis</dt><dd id="printRange" class="font-semibold"></dd></div>
         <div id="printPublishedRangeRow" class="flex justify-between" hidden><dt class="text-slate-700">Published full-service range</dt><dd id="printPublishedRange" class="font-semibold"></dd></div>
         <div id="printEmployerRow" class="flex justify-between" hidden><dt class="text-slate-700">Covered by your employer</dt><dd id="printEmployer" class="font-semibold"></dd></div>
         <div id="printEmployerGapRow" class="flex justify-between" hidden><dt class="font-bold">Employer gap</dt><dd id="printEmployerGap" class="font-bold"></dd></div>
@@ -264,8 +268,8 @@ const breadcrumbJsonLd = {
         <div id="printReserveRow" class="flex justify-between" hidden><dt class="text-slate-700">Living cash buffer</dt><dd id="printReserve" class="font-semibold"></dd></div>
         <div id="printCashRow" class="flex justify-between" hidden><dt class="font-bold">Cash to have ready</dt><dd id="printCash" class="font-bold"></dd></div>
       </dl>
-      <p class="mt-4 text-xs leading-5 text-slate-600">Planning estimate, not a quote. Distance is an approximate driving distance between state center points (a straight line where no road route was found) unless you entered your own miles. Costs left at $0 are left out of the total. Replace these assumptions with route-specific provider quotes.</p>
-      <p class="mt-2 text-xs leading-5 text-slate-600">The model band is fixed at {margin.label}. A separate CMR booked-price middle-half range is shown for full-service moves where a matching distance and size cell exists. Benchmark data reviewed {reviewDate}; U-Haul figures from {uhaulPeriod}. Sources: {methodologyUrl}</p>
+      <p class="mt-4 text-xs leading-5 text-slate-600">Price reference, not a binding quote. DIY and rental-truck moves require a route-specific provider quote. Full-service reference is from one mover network where a matching cell exists. Distance is an approximate driving distance between state center points unless you entered your own miles.</p>
+      <p class="mt-2 text-xs leading-5 text-slate-600">No statistical confidence band is invented. CMR full-service references are the middle half of booked estimates from one mover network. U-Haul mileage-band averages are context only and are not used as route-specific prices. Sources: {methodologyUrl}</p>
     </section>
 
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="breakdown-heading">
@@ -299,7 +303,7 @@ const breadcrumbJsonLd = {
       <dl class="mt-5 grid gap-x-8 gap-y-4 text-sm leading-6 md:grid-cols-2">
         <div>
           <dt class="font-semibold text-slate-900">Move</dt>
-          <dd class="text-slate-600">The modelled cost of transporting your move. It comes from the distance, home size and move type, and it is a planning assumption.</dd>
+          <dd class="text-slate-600">The amount comes from the provider quote you enter, or from the CMR booked median for a matching full-service market cell. DIY and truck + labor do not receive a fabricated price.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Other costs</dt>
@@ -314,12 +318,12 @@ const breadcrumbJsonLd = {
           <dd class="text-slate-600">A 10% planning buffer added on top of the move and your other costs.</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-900">Model planning band</dt>
-          <dd class="text-slate-600">A fixed ±20% band around the current planning model. It is not a market range or a statistically validated confidence interval. For full-service moves, the calculator separately displays CMR’s published middle-half booked-price range where a matching cell exists.</dd>
+          <dt class="font-semibold text-slate-900">Market range / quote basis</dt>
+          <dd class="text-slate-600">A CMR middle-half booked-price range for full-service moves where a matching distance/size cell exists, or the entered provider quote. It is not a statistical confidence interval.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Published truck-rental average</dt>
-          <dd class="text-slate-600">U-Haul's published average one-way truck rental for your mileage band. The DIY base never goes below it. It is not your actual quote.</dd>
+          <dd class="text-slate-600">U-Haul's historical average one-way truck rental for a mileage band. It is context only; the calculator does not use it as your route-specific rental price.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Distance</dt>
@@ -337,12 +341,12 @@ const breadcrumbJsonLd = {
           <dd class="text-slate-600">Benchmark data reviewed on {reviewDate}. The U-Haul figures describe {uhaulPeriod}.{uhaulChecked && ` They are compared with U-Haul's published page every week; last matched on ${uhaulChecked}.`}</dd>
         </div>
         <div>
-          <dt class="font-semibold text-slate-900">Model planning band</dt>
-          <dd class="text-slate-600">The model band is a fixed {margin.label} planning band, not a statistical margin of error. Full-service moves also show a separate CMR middle-half booked-price range by distance and shipment-size group; that is one mover network, not the whole market.</dd>
+          <dt class="font-semibold text-slate-900">Price evidence</dt>
+          <dd class="text-slate-600">DIY and rental-truck moves require an actual route/date-specific quote. Full-service uses CMR booked estimates from one mover network where a matching distance and shipment-size cell exists; this is a market reference, not a route-specific quote or national guarantee.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">What is assumed</dt>
-          <dd class="text-slate-600">The base amount, per-mile rate, home-size and move-type multipliers and the {margin.contingency}% contingency are planning assumptions, not market prices.</dd>
+          <dd class="text-slate-600">DIY and rental-truck prices are not inferred from mileage averages: enter a route/date-specific quote. Full-service market references use CMR booked estimates from one mover network. A {margin.contingency}% contingency is added to the quote/reference and costs you enter.</dd>
         </div>
       </dl>
       <p class="mt-5 text-sm leading-6 text-slate-600"><strong class="text-slate-900">Timing:</strong> {SEASON_NOTE}</p>
@@ -360,7 +364,7 @@ const breadcrumbJsonLd = {
 
     <section class="mt-10 print:hidden" aria-labelledby="compare-heading">
       <h2 id="compare-heading" class="text-2xl font-bold tracking-tight">Compare move types</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Same distance, home size and other costs as above, with each move type. Planning estimates, not quotes.</p>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Same distance, home size and other costs as above. A provider quote is required for DIY and rental truck + labor; full-service uses the published reference where available.</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-3">
         <div data-compare-type="0.65" data-selected="false" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm data-[selected=true]:border-sky-500 data-[selected=true]:ring-2 data-[selected=true]:ring-sky-200">
           <p class="text-sm font-semibold text-slate-500">DIY</p>
@@ -383,7 +387,7 @@ const breadcrumbJsonLd = {
 
     <section class="mt-10 print:hidden" aria-labelledby="compare-size-heading">
       <h2 id="compare-size-heading" class="text-2xl font-bold tracking-tight">Compare home sizes</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Same distance, move type and other costs as above, with each home size. Planning estimates, not quotes.</p>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Same distance, move type and other costs as above. Size comparisons require a matching full-service market cell or a separate provider quote for each size.</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div data-compare-size="1" data-selected="false" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm data-[selected=true]:border-sky-500 data-[selected=true]:ring-2 data-[selected=true]:ring-sky-200">
           <p class="text-sm font-semibold text-slate-500">Studio / 1 bedroom</p>
@@ -438,7 +442,7 @@ const breadcrumbJsonLd = {
       </div>
       <div class="mt-6 border-t border-slate-200 pt-5 text-sm leading-6 text-slate-600">
         <p><strong class="text-slate-900">Source notes:</strong> the one-way truck-rental average by mileage band comes from <a class="font-semibold text-sky-700 underline" href="https://www.uhaul.com/Tips/Loading/How-To-Save-Money-ON-Truck-Rentals-35820/" rel="noopener">U-Haul</a> (September 2025 data). It sets the minimum base for the move cost. A BLS labor-wage figure is stored for reference and does not change the result.</p>
-        <p class="mt-3"><strong class="text-slate-900">Current model status:</strong> the DIY base is the larger of a simple distance model and the U-Haul average for the mileage band. Rental-truck and full-service types add a labor/service premium on top of that base, and that premium is still an explicit MVP assumption. Because the U-Haul figures are band averages, the estimate can step up when the distance crosses a band boundary (for example at 1,000 miles). U-Haul notes that one-way rates vary by origin, destination, truck size, move date, and inventory. Validate the result against route-specific provider quotes.</p>
+        <p class="mt-3"><strong class="text-slate-900">Current price rule:</strong> we do not turn a mileage-band average into your rental price. U-Haul says one-way pricing depends on the selected truck size, origin, destination and move date. DIY and rental-truck + labor therefore require a route-specific quote. Full-service references use CMR booked-price data by distance and shipment-size group, from one network only.</p>
       </div>
     </section>
   </section>

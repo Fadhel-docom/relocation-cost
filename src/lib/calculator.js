@@ -37,6 +37,7 @@ export const SOURCE_BENCHMARKS = Object.freeze({
 
 const INPUT_LIMITS = {
   distance: { min: 1, max: 30000 },
+  moveQuote: { min: 0, max: 1000000 },
   travel: { min: 0, max: 1000000 },
   housing: { min: 0, max: 1000000 },
   setup: { min: 0, max: 1000000 },
@@ -166,6 +167,86 @@ export function calculateBudget(
     rangeHigh: total * DEFAULT_RANGE_HIGH,
     publishedRange,
     marketBenchmark,
+  };
+}
+
+
+// Public-facing price gate. The legacy coefficient model is retained for audit/research
+// compatibility, but it is no longer presented as a market price. A visitor must enter
+// a route/date/provider quote for DIY or truck+labor. Full-service can use CMR's
+// published booked-price median/range for the matching distance and shipment-size cell.
+export function calculateVerifiedBudget(input) {
+  const legacy = calculateBudget(input);
+  const quote = input.moveQuote ?? 0;
+  validateNumber("moveQuote", quote, INPUT_LIMITS.moveQuote);
+  const other = legacy.other;
+  const contingencyFor = move => (move + other) * DEFAULT_CONTINGENCY_RATE;
+  const reserve = legacy.reserve;
+  const cmr = input.type === 1.65 ? getFullServiceRange(input.distance, input.size) : null;
+
+  if (quote > 0) {
+    const move = quote;
+    const contingency = contingencyFor(move);
+    const total = move + other + contingency;
+    const publishedRange = cmr ? {
+      ...cmr,
+      totalLow: (cmr.low + other) * (1 + DEFAULT_CONTINGENCY_RATE),
+      totalMedian: (cmr.median + other) * (1 + DEFAULT_CONTINGENCY_RATE),
+      totalHigh: (cmr.high + other) * (1 + DEFAULT_CONTINGENCY_RATE),
+    } : null;
+    return {
+      ...legacy,
+      available: true,
+      priceBasis: "user_quote",
+      move,
+      moveFloored: false,
+      other,
+      contingency,
+      total,
+      rangeLow: total,
+      rangeHigh: total,
+      publishedRange,
+      reserve,
+      cashNeeded: total + legacy.depositReserve + reserve,
+    };
+  }
+
+  if (input.type !== 1.65 || !cmr) {
+    return {
+      available: false,
+      marketBenchmark: legacy.marketBenchmark,
+      priceBasis: "quote_required",
+      reason: input.type === 1.65
+        ? "No matching published full-service market cell is available for this distance and shipment size. Enter a written provider quote."
+        : "A route-, truck-size- and move-date-specific rental/labor quote is required. The published mileage-band average is not a substitute.",
+      publishedRange: null,
+    };
+  }
+
+  // CMR median is a single-network booked-price reference, not a national quote.
+  const move = cmr.median;
+  const contingency = contingencyFor(move);
+  const total = move + other + contingency;
+  const publishedRange = {
+    ...cmr,
+    totalLow: (cmr.low + other) * (1 + DEFAULT_CONTINGENCY_RATE),
+    totalMedian: (cmr.median + other) * (1 + DEFAULT_CONTINGENCY_RATE),
+    totalHigh: (cmr.high + other) * (1 + DEFAULT_CONTINGENCY_RATE),
+  };
+  return {
+    ...legacy,
+    available: true,
+    priceBasis: "cmr_booked_median",
+    move,
+    moveFloored: false,
+    other,
+    contingency,
+    total,
+    rangeLow: publishedRange.totalLow,
+    rangeHigh: publishedRange.totalHigh,
+    publishedRange,
+    reserve,
+    cashNeeded: total + legacy.depositReserve + reserve,
   };
 }
 

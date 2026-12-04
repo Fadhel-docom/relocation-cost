@@ -2,14 +2,14 @@ import { track } from "@vercel/analytics";
 import stateData from "../../data/state-distances.json";
 import roadTable from "../../data/road-distances.json";
 import { distanceFor } from "../lib/distances.js";
-import { calculateBudget, costBreakdown, costLines, employerGap, HOME_SIZES, MOVE_TYPES, pickAllowed, RESERVE_WEEKS, savingsTips } from "../lib/calculator.js";
+import { calculateVerifiedBudget, costBreakdown, costLines, employerGap, HOME_SIZES, MOVE_TYPES, pickAllowed, RESERVE_WEEKS, savingsTips } from "../lib/calculator.js";
 import { createFunnel } from "../lib/calculator-analytics.js";
 import { buildEstimateEmail } from "../lib/estimate-email.js";
 import { buildEmployerRequest } from "../lib/employer-coverage.js";
 
 const form = document.querySelector("#calculator");
-const ids = ["fromState","toState","distance","size","type","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"];
-const defaults = { fromState: "CA", toState: "TX", distance: "", size: "1", type: "0.65", travel: "0", housing: "0", setup: "0", depositReserve: "0", extras: "0", fuel: "0", insurance: "0", packing: "0", equipment: "0", utilities: "0", storage: "0", tips: "0", specialty: "0", access: "0", employerCash: "0", employerDirect: "0", reserveWeeks: "0", weeklyLiving: "0" };
+const ids = ["fromState","toState","distance","size","type","moveQuote","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"];
+const defaults = { fromState: "CA", toState: "TX", distance: "", size: "1", type: "0.65", moveQuote: "0", travel: "0", housing: "0", setup: "0", depositReserve: "0", extras: "0", fuel: "0", insurance: "0", packing: "0", equipment: "0", utilities: "0", storage: "0", tips: "0", specialty: "0", access: "0", employerCash: "0", employerDirect: "0", reserveWeeks: "0", weeklyLiving: "0" };
 const fields = Object.fromEntries(ids.map(id => [id, document.querySelector("#" + id)]));
 const legacyDepositNotice = document.querySelector("#legacyDepositNotice");
 const dismissLegacyDepositNotice = document.querySelector("#dismissLegacyDepositNotice");
@@ -76,6 +76,8 @@ const employerBufferLabel = document.querySelector("#employerBufferLabel");
 const employerBufferGap = document.querySelector("#employerBufferGap");
 const marketBenchmark = document.querySelector("#marketBenchmark");
 const floorNote = document.querySelector("#floorNote");
+const priceStatus = document.querySelector("#priceStatus");
+const rangeNote = document.querySelector("#rangeNote");
 const inputError = document.querySelector("#inputError");
 const share = document.querySelector("#share");
 const reset = document.querySelector("#reset");
@@ -95,6 +97,7 @@ const money = n => new Intl.NumberFormat("en-US", {
 
 const limits = {
   distance: { min: 1, max: 30000 },
+  moveQuote: { min: 0, max: 1000000 },
   travel: { min: 0, max: 1000000 },
   housing: { min: 0, max: 1000000 },
   setup: { min: 0, max: 1000000 },
@@ -212,6 +215,7 @@ const inputs = (overrides = {}) => ({
   distance: num("distance"),
   size: num("size"),
   type: num("type"),
+  moveQuote: num("moveQuote"),
   travel: num("travel"),
   housing: num("housing"),
   setup: num("setup"),
@@ -372,6 +376,8 @@ const clearResults = () => {
   [result, moveResult, otherResult, contingencyResult, range, publishedRange, mobileTotal, mobileRange, marketBenchmark, depositReserveResult, reserveResult, cashNeededResult]
     .forEach(el => { if (el) el.textContent = dash; });
   if (floorNote) floorNote.hidden = true;
+  if (priceStatus) priceStatus.textContent = "Fix the inputs above to see the price evidence.";
+  if (rangeNote) rangeNote.textContent = "No statistical band is invented. A source-backed market range or an entered provider quote is required.";
   if (publishedRangeBox) publishedRangeBox.hidden = true;
   if (cashBox) cashBox.hidden = true;
   if (depositReserveRow) depositReserveRow.hidden = true;
@@ -415,15 +421,64 @@ const calculate = () => {
   }
 
   const currentInputs = inputs();
-  const resultData = calculateBudget(currentInputs);
+  const resultData = calculateVerifiedBudget(currentInputs);
+  if (!resultData.available) {
+    clearResults();
+    result.textContent = "Quote needed";
+    if (mobileTotal) mobileTotal.textContent = "Quote needed";
+    if (mobileRange) mobileRange.textContent = "No verified price";
+    if (priceStatus) priceStatus.textContent = resultData.reason;
+    if (range) range.textContent = "No verified price available";
+    if (rangeNote) rangeNote.textContent = "Enter a written quote for this route, date and service before a total can be calculated. The old mileage-only model is not shown as a price.";
+    if (marketBenchmark) marketBenchmark.textContent = money(resultData.marketBenchmark ?? 0);
+    compareCards.forEach(card => {
+      const typeValue = Number(card.dataset.compareType);
+      const alt = calculateVerifiedBudget(inputs({ type: typeValue, moveQuote: typeValue === num("type") ? num("moveQuote") : 0 }));
+      card.querySelector("[data-compare-total]").textContent = alt.available ? money(alt.total) : "Quote needed";
+      card.querySelector("[data-compare-range]").textContent = !alt.available
+        ? "Enter a quote for this service type"
+        : alt.priceBasis === "user_quote" ? "Uses entered quote" : "CMR booked range: " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
+      const published = card.querySelector("[data-compare-published-range]");
+      if (published) {
+        published.hidden = !alt.available || !alt.publishedRange;
+        published.textContent = alt.publishedRange ? `CMR booked range: ${money(alt.publishedRange.totalLow)}–${money(alt.publishedRange.totalHigh)}` : "";
+      }
+      card.dataset.selected = String(typeValue === num("type"));
+    });
+    sizeCompareCards.forEach(card => {
+      const sizeValue = Number(card.dataset.compareSize);
+      const alt = calculateVerifiedBudget(inputs({ size: sizeValue, moveQuote: sizeValue === num("size") ? num("moveQuote") : 0 }));
+      card.querySelector("[data-compare-total]").textContent = alt.available ? money(alt.total) : "Quote needed";
+      card.querySelector("[data-compare-range]").textContent = !alt.available
+        ? "A separate quote is needed for this size"
+        : alt.priceBasis === "user_quote" ? "Uses entered quote" : "CMR booked range: " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
+      const published = card.querySelector("[data-compare-published-range]");
+      if (published) {
+        published.hidden = !alt.available || !alt.publishedRange;
+        published.textContent = alt.publishedRange ? `CMR booked range: ${money(alt.publishedRange.totalLow)}–${money(alt.publishedRange.totalHigh)}` : "";
+      }
+      card.dataset.selected = String(sizeValue === num("size"));
+    });
+    return null;
+  }
 
   result.textContent = money(resultData.total);
   moveResult.textContent = money(resultData.move);
   otherResult.textContent = money(resultData.other);
   contingencyResult.textContent = money(resultData.contingency);
-  range.textContent = money(resultData.rangeLow) + "–" + money(resultData.rangeHigh);
+  range.textContent = resultData.priceBasis === "user_quote"
+    ? money(resultData.total) + " (entered quote)"
+    : money(resultData.rangeLow) + "–" + money(resultData.rangeHigh);
+  if (priceStatus) priceStatus.textContent = resultData.priceBasis === "user_quote"
+    ? "Uses the provider quote you entered, plus the other costs and 10% contingency. Confirm the quote’s inventory, dates, coverage and included services."
+    : "Uses CMR’s published median of booked full-service estimates for this distance and shipment-size group. This is one mover network, not a route-specific quote or a national guarantee.";
+  if (rangeNote) rangeNote.textContent = resultData.priceBasis === "user_quote"
+    ? "The entered quote is shown as supplied; no uncertainty band is invented."
+    : "The range is CMR’s published 25th–75th percentile of booked estimates for one network, plus the costs you entered and the 10% contingency. It is not a confidence interval.";
   if (mobileTotal) mobileTotal.textContent = money(resultData.total);
-  if (mobileRange) mobileRange.textContent = money(resultData.rangeLow) + "–" + money(resultData.rangeHigh);
+  if (mobileRange) mobileRange.textContent = resultData.priceBasis === "user_quote"
+    ? money(resultData.total) + " · entered quote"
+    : money(resultData.rangeLow) + "–" + money(resultData.rangeHigh);
   marketBenchmark.textContent = money(resultData.marketBenchmark);
   if (publishedRangeBox) {
     publishedRangeBox.hidden = !resultData.publishedRange;
@@ -435,7 +490,7 @@ const calculate = () => {
       publishedRangeNote.textContent = `CMR middle half (25th–75th percentile) of booked full-service estimates for ${sourceRange.distanceBand}; ${sourceRange.n} bookings in this size/distance cell.${sample}${period} One mover network, not the whole market. Includes the costs you entered and the 10% contingency.`;
     }
   }
-  if (floorNote) floorNote.hidden = !resultData.moveFloored;
+  if (floorNote) floorNote.hidden = true;
   if (cashBox) {
     cashBox.hidden = resultData.reserve <= 0 && resultData.depositReserve <= 0;
     depositReserveResult.textContent = money(resultData.depositReserve);
@@ -451,13 +506,15 @@ const calculate = () => {
 
   compareCards.forEach(card => {
     const typeValue = Number(card.dataset.compareType);
-    const alt = calculateBudget(inputs({ type: typeValue }));
-    card.querySelector("[data-compare-total]").textContent = money(alt.total);
-    card.querySelector("[data-compare-range]").textContent =
-      "Model band " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
+    const altInput = inputs({ type: typeValue, moveQuote: typeValue === num("type") ? num("moveQuote") : 0 });
+    const alt = calculateVerifiedBudget(altInput);
+    card.querySelector("[data-compare-total]").textContent = alt.available ? money(alt.total) : "Quote needed";
+    card.querySelector("[data-compare-range]").textContent = !alt.available
+      ? "Enter a quote for this service type"
+      : alt.priceBasis === "user_quote" ? "Uses entered quote" : "CMR booked range: " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
     const typePublished = card.querySelector("[data-compare-published-range]");
     if (typePublished) {
-      typePublished.hidden = !alt.publishedRange;
+      typePublished.hidden = !alt.available || !alt.publishedRange;
       typePublished.textContent = alt.publishedRange ? `CMR booked range: ${money(alt.publishedRange.totalLow)}–${money(alt.publishedRange.totalHigh)}` : "";
     }
     card.dataset.selected = String(typeValue === num("type"));
@@ -465,13 +522,15 @@ const calculate = () => {
 
   sizeCompareCards.forEach(card => {
     const sizeValue = Number(card.dataset.compareSize);
-    const alt = calculateBudget(inputs({ size: sizeValue }));
-    card.querySelector("[data-compare-total]").textContent = money(alt.total);
-    card.querySelector("[data-compare-range]").textContent =
-      "Model band " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
+    const altInput = inputs({ size: sizeValue, moveQuote: sizeValue === num("size") ? num("moveQuote") : 0 });
+    const alt = calculateVerifiedBudget(altInput);
+    card.querySelector("[data-compare-total]").textContent = alt.available ? money(alt.total) : "Quote needed";
+    card.querySelector("[data-compare-range]").textContent = !alt.available
+      ? "A separate quote is needed for this size"
+      : alt.priceBasis === "user_quote" ? "Uses entered quote" : "CMR booked range: " + money(alt.rangeLow) + "–" + money(alt.rangeHigh);
     const sizePublished = card.querySelector("[data-compare-published-range]");
     if (sizePublished) {
-      sizePublished.hidden = !alt.publishedRange;
+      sizePublished.hidden = !alt.available || !alt.publishedRange;
       sizePublished.textContent = alt.publishedRange ? `CMR booked range: ${money(alt.publishedRange.totalLow)}–${money(alt.publishedRange.totalHigh)}` : "";
     }
     card.dataset.selected = String(sizeValue === num("size"));
@@ -586,7 +645,7 @@ form?.addEventListener("change", event => {
 fields.fromState?.addEventListener("change", applyStateDistance);
 fields.toState?.addEventListener("change", applyStateDistance);
 
-["distance","size","type","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"].forEach(id =>
+["distance","size","type","moveQuote","travel","housing","setup","depositReserve","extras","fuel","insurance","packing","equipment","utilities","storage","tips","specialty","access","employerCash","employerDirect","reserveWeeks","weeklyLiving"].forEach(id =>
   fields[id]?.addEventListener("input", calculate)
 );
 
@@ -668,7 +727,7 @@ emailButton?.addEventListener("click", () => {
   }
 
   const currentInputs = inputs();
-  const resultData = calculateBudget(currentInputs);
+  const resultData = calculateVerifiedBudget(currentInputs);
   const from = stateData.states[fields.fromState.value]?.name ?? fields.fromState.value;
   const to = stateData.states[fields.toState.value]?.name ?? fields.toState.value;
   const email = buildEstimateEmail({

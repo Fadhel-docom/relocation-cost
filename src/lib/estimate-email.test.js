@@ -1,14 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { MAX_HREF_LENGTH, buildEstimateEmail } from "./estimate-email.js";
-import { calculateBudget, costLines, employerGap, ITEMIZED_KEYS } from "./calculator.js";
+import { calculateVerifiedBudget, costLines, employerGap, ITEMIZED_KEYS } from "./calculator.js";
 
-const IDS = ["fromState", "toState", "distance", "size", "type", "travel", "housing", "setup", "depositReserve", "extras", ...ITEMIZED_KEYS, "employerCash", "employerDirect", "reserveWeeks", "weeklyLiving"];
+const IDS = ["fromState", "toState", "distance", "size", "type", "moveQuote", "travel", "housing", "setup", "depositReserve", "extras", ...ITEMIZED_KEYS, "employerCash", "employerDirect", "reserveWeeks", "weeklyLiving"];
 const shareUrlFor = values => "https://relocation-cost-psi.vercel.app/calculator/?" + new URLSearchParams(IDS.map(id => [id, String(values[id] ?? "0")])).toString();
 
 function scenario(extra = {}) {
-  const input = { distance: 1317, size: 1.35, type: 1, ...extra };
-  const result = calculateBudget(input);
+  const type = extra.type ?? 1;
+  const input = { distance: 1317, size: 1.35, type, moveQuote: extra.moveQuote ?? (type === 1.65 ? 0 : 2200), ...extra };
+  const result = calculateVerifiedBudget(input);
   return {
     route: "California to Texas",
     miles: input.distance,
@@ -42,7 +43,7 @@ test("a simple estimate becomes a mailto link with the real figures", () => {
   assert.ok(body.includes("Route: California to Texas (about 1,317 miles)"));
   assert.ok(body.includes("Home size: 2 bedrooms") && body.includes("Move type: Rental truck + labor"));
   assert.ok(body.includes(input.shareUrl));
-  assert.match(body, /planning estimate, not a quote/);
+  assert.match(body, /provider quote you entered/);
   assert.equal(email.trimmed, false);
   assert.equal(email.hasLink, true);
   assert.ok(email.href.length <= MAX_HREF_LENGTH);
@@ -128,5 +129,5 @@ test("full-service estimate email includes the source-backed CMR range and sampl
   assert.ok(input.result.publishedRange);
   assert.ok(body.includes("CMR booked-price range (1,000–1,499 miles; n=39): " + fmt(input.result.publishedRange.totalLow) + "–" + fmt(input.result.publishedRange.totalHigh) + "."));
   assert.match(body, /One mover network, not the whole market/);
-  assert.match(body, /Model planning band:/);
+  assert.match(body, /CMR booked median and middle-half range/);
 });
