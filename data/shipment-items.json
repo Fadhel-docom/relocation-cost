@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "name": "U.S. Department of State, 14 FAM Exhibit 612.3-1",
+    "url": "https://fam.state.gov/FAM/14FAM/14FAM0610.html",
+    "revision": "CT:LOG-363 (2022-10-05)",
+    "note": "Planning averages per listed piece, not measurements or a representative household survey. Actual shipment weight should be weighed where possible."
+  },
+  "items": [
+    {
+      "group": "living",
+      "id": "bench",
+      "name": "Bench (fireplace or piano type)",
+      "cubicFeet": 5,
+      "netPounds": 35
+    },
+    {
+      "group": "living",
+      "id": "bookcase",
+      "name": "Bookcase",
+      "cubicFeet": 20,
+      "netPounds": 125
+    },
+    {
+      "group": "living",
+      "id": "sectional-bookshelves",
+      "name": "Bookshelves, sectional",
+      "cubicFeet": 3,
+      "netPounds": 25
+    },
+    {
+      "group": "living",
+      "id": "occasional-chair",
+      "name": "Chair, occasional",
+      "cubicFeet": 15,
+      "netPounds": 90
+    },
+    {
+      "group": "living",
+      "id": "occasional-table",
+      "name": "Table, occasional",
+      "cubicFeet": 12,
+      "netPounds": 85
+    },
+    {
+      "group": "living",
+      "id": "portable-tv",
+      "name": "Television, table model, portable",
+      "cubicFeet": 10,
+      "netPounds": 70
+    },
+    {
+      "group": "living",
+      "id": "tv-42-52",
+      "name": "Television, flat screen, 42–52 inches",
+      "cubicFeet": 35,
+      "netPounds": 100
+    },
+    {
+      "group": "living",
+      "id": "tv-under-37",
+      "name": "Television, flat screen, 37-inch or less",
+      "cubicFeet": 20,
+      "netPounds": 70
+    },
+    {
+      "group": "living",
+      "id": "tv-over-52",
+      "name": "Television, flat screen, 52-inch or larger",
+      "cubicFeet": 45,
+      "netPounds": 110
+    },
+    {
+      "group": "dining",
+      "id": "portable-bar",
+      "name": "Bar, portable",
+      "cubicFeet": 15,
+      "netPounds": 100
+    },
+    {
+      "group": "dining",
+      "id": "buffet",
+      "name": "Buffet",
+      "cubicFeet": 30,
+      "netPounds": 210
+    },
+    {
+      "group": "dining",
+      "id": "corner-cabinet",
+      "name": "Cabinet, corner",
+      "cubicFeet": 20,
+      "netPounds": 140
+    },
+    {
+      "group": "dining",
+      "id": "tea-cart",
+      "name": "Cart, tea",
+      "cubicFeet": 10,
+      "netPounds": 50
+    },
+    {
+      "group": "dining",
+      "id": "straight-chair",
+      "name": "Chair, straight",
+      "cubicFeet": 5,
+      "netPounds": 35
+    },
+    {
+      "group": "dining",
+      "id": "china-closet",
+      "name": "Closet, china",
+      "cubicFeet": 25,
+      "netPounds": 175
+    },
+    {
+      "group": "dining",
+      "id": "large-rug-pad",
+      "name": "Pad for large rug",
+      "cubicFeet": 8,
+      "netPounds": 40
+    },
+    {
+      "group": "dining",
+      "id": "small-rug-pad",
+      "name": "Pad for small rug",
+      "cubicFeet": 3,
+      "netPounds": 15
+    },
+    {
+      "group": "dining",
+      "id": "large-rug",
+      "name": "Rug, large",
+      "cubicFeet": 10,
+      "netPounds": 70
+    },
+    {
+      "group": "dining",
+      "id": "small-rug",
+      "name": "Rug, small",
+      "cubicFeet": 3,
+      "netPounds": 20
+    },
+    {
+      "group": "dining",
+      "id": "server",
+      "name": "Server",
+      "cubicFeet": 15,
+      "netPounds": 100
+    },
+    {
+      "group": "dining",
+      "id": "extension-table",
+      "name": "Table, extension type",
+      "cubicFeet": 30,
+      "netPounds": 210
+    },
+    {
+      "group": "bedroom",
+      "id": "bunk-bed-set",
+      "name": "Bed, bunk (set of 2, including spring and mattress)",
+      "cubicFeet": 70,
+      "netPounds": 300
+    },
+    {
+      "group": "bedroom",
+      "id": "double-bed",
+      "name": "Bed, double (including spring and mattress)",
+      "cubicFeet": 60,
+      "netPounds": 300
+    },
+    {
+      "group": "bedroom",
+      "id": "queen-bed",
+      "name": "Bed, queen (including spring and mattress)",
+      "cubicFeet": 40,
+      "netPounds": 200
+    },
+    {
+      "group": "bedroom",
+      "id": "king-bed",
+      "name": "Bed, king-size (including spring and mattress)",
+      "cubicFeet": 70,
+      "netPounds": 400
+    },
+    {
+      "group": "bedroom",
+      "id": "single-bed",
+      "name": "Bed, single (including spring and mattress)",
+      "cubicFeet": 40,
+      "netPounds": 200
+    },
+    {
+      "group": "bedroom",
+      "id": "boudoir-chair",
+      "name": "Chair, boudoir",
+      "cubicFeet": 10,
+      "netPounds": 40
+    },
+    {
+      "group": "other",
+      "id": "sofa-2-cushion",
+      "name": "Sofa, 2-cushion",
+      "cubicFeet": 35,
+      "netPounds": 245
+    },
+    {
+      "group": "other",
+      "id": "sofa-3-cushion",
+      "name": "Sofa, 3-cushion",
+      "cubicFeet": 50,
+      "netPounds": 350
+    },
+    {
+      "group": "appliance",
+      "id": "fridge-under-6",
+      "name": "Refrigerator (6 cubic feet or less)",
+      "cubicFeet": 30,
+      "netPounds": 210
+    },
+    {
+      "group": "appliance",
+      "id": "fridge-7-10",
+      "name": "Refrigerator (7 to 10 cubic feet)",
+      "cubicFeet": 45,
+      "netPounds": 315
+    },
+    {
+      "group": "appliance",
+      "id": "fridge-over-11",
+      "name": "Refrigerator (11 cubic feet and over)",
+      "cubicFeet": 60,
+      "netPounds": 420
+    },
+    {
+      "group": "appliance",
+      "id": "washing-machine",
+      "name": "Washing machine",
+      "cubicFeet": 25,
+      "netPounds": 200
+    }
+  ]
+}
