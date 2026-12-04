@@ -3,8 +3,6 @@
 // mailto: link can be, so when the message is too long it drops the least useful parts in a fixed order
 // (the cost lines, then the employer lines, then the three-part breakdown) and only as a last resort the
 // share link. The core summary is never cut.
-import { marginSummary } from "./trust.js";
-
 export const MAX_HREF_LENGTH = 1900;
 
 const money = value => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
@@ -17,30 +15,34 @@ function requireNumbers(object, keys, label) {
   }
 }
 
-// route: "California to Texas". miles: number. result: calculateBudget() output. lines: costLines() output.
+// route: "California to Texas". miles: number. result: calculateVerifiedBudget() output. lines: costLines() output.
 // employer: employerGap() output or null. shareUrl: link that reopens the same inputs.
 export function buildEstimateEmail({ route, miles, sizeLabel, typeLabel, result, lines = [], employer = null, shareUrl = "" }) {
   if (!route || !sizeLabel || !typeLabel) throw new TypeError("route, sizeLabel and typeLabel are required.");
   if (!Number.isFinite(miles)) throw new TypeError("miles must be a finite number.");
   requireNumbers(result, ["move", "other", "contingency", "total", "rangeLow", "rangeHigh", "depositReserve", "reserve", "cashNeeded"], "result");
 
-  const range = `${money(result.rangeLow)}–${money(result.rangeHigh)}`;
+  const isQuote = result.priceBasis === "user_quote";
+  const range = isQuote ? `${money(result.total)} (entered provider quote)` : `${money(result.rangeLow)}–${money(result.rangeHigh)}`;
   if (result.publishedRange) requireNumbers(result.publishedRange, ["totalLow", "totalHigh", "n"], "result.publishedRange");
   const publishedRangeLine = result.publishedRange
     ? [`CMR booked-price range (${result.publishedRange.distanceBand}; n=${result.publishedRange.n}): ${money(result.publishedRange.totalLow)}–${money(result.publishedRange.totalHigh)}. One mover network, not the whole market.`]
     : [];
   const subject = `Moving budget: ${route}, ${money(result.total)} (range ${range})`;
-  const margin = marginSummary().label;
+  const priceBasisLine = isQuote
+    ? "Price basis: the provider quote you entered; no statistical range is inferred."
+    : "Price basis: CMR booked median and middle-half range from one mover network.";
 
   const parts = {
     core: [
-      "Relocation budget estimate",
+      "Relocation budget reference",
       `Route: ${route} (about ${Math.round(miles).toLocaleString("en-US")} miles)`,
       `Home size: ${sizeLabel}`,
       `Move type: ${typeLabel}`,
       "",
-      `Estimated budget: ${money(result.total)}`,
-      `Model planning band: ${range}`,
+      `Budget reference total: ${money(result.total)}`,
+      priceBasisLine,
+      `Market range / quote basis: ${range}`,
       ...publishedRangeLine,
       ...(result.depositReserve > 0 ? [`Refundable deposit cash (not an expense): ${money(result.depositReserve)}`] : []),
       ...(result.reserve > 0 ? [`Living cash buffer: ${money(result.reserve)}`] : []),
@@ -50,7 +52,9 @@ export function buildEstimateEmail({ route, miles, sizeLabel, typeLabel, result,
     employer: employer ? [`Covered by your employer: ${money(employer.covered)}`, `Employer gap: ${gapWording(employer.gap)}`] : [],
     lines: lines.length ? ["Costs you entered:", ...lines.map(line => `- ${line.label}: ${money(line.amount)}`)] : [],
     link: shareUrl ? ["Reopen or change this estimate:", shareUrl] : [],
-    caveat: [`This is a planning estimate, not a quote. The model band is fixed at ${margin}; the CMR booked-price range, when shown, is one mover network middle half, not the whole market. Keep written quotes from movers.`],
+    caveat: [isQuote
+      ? "This budget uses the provider quote you entered. Confirm the route, move date, inventory, coverage and included services; the quote was not independently verified by this calculator."
+      : "This reference uses CMR booked full-service estimates from one mover network, not a route-specific quote or a national-market guarantee. Keep written quotes from movers."],
   };
 
   const compose = include => {
