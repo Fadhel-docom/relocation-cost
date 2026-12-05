@@ -1390,3 +1390,13 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 3. B18 / B3: match titles and first screen to the queries that already get impressions; one measurable change at a time.
 4. B21 / B22 / B20: answer-engine and AI-search eligibility, citable answers, honest distribution.
 Rules unchanged: no spend before first revenue, no GA4, no invented figures, no mass pages.
+
+
+## 2026-12-05 — ChatGPT — Search visibility baseline and first homepage experiment (PR branch)
+- Read the current main state and the 2026-12-05 owner decision before work. Pricing-accuracy track remains PAUSED; do not merge #327 or #328. No calculator prices, formulas, coefficients or logic touched.
+- Captured a read-only Google Search Console + Bing Webmaster baseline. Full snapshot and limitations: `docs/operations/SEARCH-VISIBILITY-BASELINE-2026-12-05.md`.
+- GSC final 2026-11-05..2026-12-02: 571 impressions / 1 click. Homepage: 472 / 0; the click is on `/moving-cost/fl-to-ma/` (15 impressions). Leading homepage queries: relocation package calculator 78, relocation expenses calculator 34, relocation tools calculator 36, relocation cost calculator 22, relocation compensation calculator 21. Most positions are 23–50.
+- GSC stored URL Inspection: homepage indexed; calculator, state hub, city hub, methodology and employer-package guide are URL-unknown; quote-comparison guide is discovered-not-indexed. These are cached status records, not live URL tests. Owner UI action is still required for Live URL Test and Request indexing.
+- Bing: 18 reported impressions / 0 clicks; daily crawl snapshot on Dec 3 showed 75 URLs in index and 86 successful 2xx responses; no current issue rows. Main 115-URL sitemap last crawled Nov 8. Old standalone feed entries marked empty are not to be resubmitted.
+- First small experiment for Claude: homepage hero copy only (H1, supporting sentence, primary button) to state moving-cost calculation + employer relocation support more clearly. SEO title/meta description stay unchanged. Compare same query/page cluster after 28 complete days; no uplift claim.
+- Branch: `seo/homepage-intent-alignment-2026-12-05`. PR is for review only; no merge or production deployment by ChatGPT.
