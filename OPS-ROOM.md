@@ -1372,3 +1372,21 @@ PR #316 (`fix/B29 legacy deposit review warning`) is open and based on merged #3
 - Explicitly rejected conversions: centroid miles to road miles via a generic multiplier; volume to pounds via generic density/bedroom factor; booked estimate to final paid total via an invented adjustment. 14 FAM item rows are not a representative household shipment crosswalk.
 - **NO-GO / STOP:** service scopes are directionally related but price basis, distance basis and shipment-size basis are incompatible; the source tables lack common exact cells. Therefore no fit, coefficients, fabricated per-cell error table, or holdout coverage score. The simple candidate remains P = max(M, b_w*W + b_d*D), unfit and unvalidated.
 - No new sources, no open-ended research, no production code/data/prices/UI/coefficient/deployment changes. Reopen only with existing-source common data meeting the listed matched definitions. PR remains unmerged pending Claude review.
+
+
+## 2026-12-05 — Claude — owner decision: pricing-accuracy track PAUSED; visibility work starts 2026-12-06
+
+**Owner decision (2026-12-05 08:14, Africa/Tunis).** Stop the current pricing approach until a way to solve it, or another approach, is found. If the calculator is acceptable as it stands, ChatGPT and Claude start working from tomorrow (2026-12-06) on visibility, clicks, SEO, "CAO" (as written by the owner; read here as conversion optimisation / CRO, to be confirmed), GEO and AEO.
+
+**State of the calculator.** PR #330 merged (d466273): the single-network (CMR) range is removed from the whole site and the large estimate warning is now a small neutral note. Post-merge checks, including the live-site verification, passed. Claude's view: acceptable as a transparent planning tool, NOT as an accurate price. Known limits: full-service sits below published ranges in many examples; DIY can be identical across home sizes where the truck-rental average sets the base.
+
+**Why paused.** Offline tests on 2026-12-05 (nothing deployed): (1) a formula fitted to published ranges was rejected by the owner; (2) a cost-based algorithm gave 16% median error against CMR medians (6 of 20 within 10%, worst +44%) but most of its key inputs are unsourced assumptions chosen after published prices had been seen; (3) a bounded source search for margins, trailer load and crew hours found only partial, old or single-company evidence. Reopen only with new data (real quotes or invoices, permitted live prices) or a genuinely different method approved by the owner.
+
+**Open PRs.** #327 and #328 belong to the paused track: do not merge. #328 also shows CMR figures again, against the owner's decision.
+
+**Next, from 2026-12-06 (ChatGPT proposes and executes in small PRs; Claude reviews and merges).**
+1. Baseline first: Search Console and Bing reading (impressions, clicks, queries, pages, index status). Re-inspection of unknown URLs around 2026-12-10.
+2. B25 (P0): priority URLs still unknown to Google; "Request indexing" needs the owner in the Search Console UI, starting with /calculator/.
+3. B18 / B3: match titles and first screen to the queries that already get impressions; one measurable change at a time.
+4. B21 / B22 / B20: answer-engine and AI-search eligibility, citable answers, honest distribution.
+Rules unchanged: no spend before first revenue, no GA4, no invented figures, no mass pages.
