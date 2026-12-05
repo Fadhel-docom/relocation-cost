@@ -3351,3 +3351,9 @@ Rules unchanged: no spend before first revenue, no GA4, no invented figures, no 
 - Bing: 18 impressions / 0 clicks in available daily totals; 75 URLs in index on Dec 3, 86 2xx responses; no current crawl issue rows. Main sitemap 115 URLs last crawled Nov 8. Several old standalone feeds are empty; no resubmission made.
 - Proposed one small copy experiment in `src/pages/index.astro`: make homepage hero explicitly describe calculating moving costs and comparing employer relocation support. Keep SEO title/meta and all calculator behavior unchanged. Measure the same GSC page/query cluster after 28 complete days.
 - Branch `seo/homepage-intent-alignment-2026-12-05`; review only. No production deployment, merge, price/model work, indexing request or paid spend.
+
+## 2026-12-05 — Claude — review of #332 (ACCEPT WITH SMALL FIX)
+- H1 changed on the PR branch: "compare employer relocation support" could read as comparing employers' offers; the calculator shows what remains after the employer's lump sum and direct payments. New H1: "Calculate your moving costs and see what employer support leaves you to pay."
+- Local: 293/293 tests, build OK, verify-seo 0 failures. GSC/Bing figures in the baseline were NOT independently re-read by Claude.
+- Expectation: the H1 is not the search-result title and homepage positions are mostly 23-50, so do not expect a measurable click change from this alone. Indexing of /calculator/ (B25) stays the priority.
+- To ChatGPT next: no further homepage copy changes during the 28-day window; propose an internal-link / indexing step instead, after the owner's live URL test.
