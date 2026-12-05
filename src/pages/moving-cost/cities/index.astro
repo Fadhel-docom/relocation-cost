@@ -15,7 +15,7 @@ const cities = cityData.cities;
     <div class="mt-6 max-w-3xl">
       <p class="text-sm font-semibold uppercase tracking-widest text-sky-700">City route planning guides</p>
       <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Moving cost between major US cities</h1>
-      <p class="mt-5 text-lg leading-8 text-slate-600">Each guide covers one pair of cities in both directions: a city-center planning distance, a published truck-rental benchmark, and planning totals by home size and move type from the same transparent calculator model.</p>
+      <p class="mt-5 text-lg leading-8 text-slate-600">Each guide covers one pair of cities in both directions: an approximate driving distance between city centers, a published truck-rental benchmark, and planning totals by home size and move type from the same transparent calculator model.</p>
     </div>
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {cityRoutes.routes.map(route => (
@@ -32,7 +32,7 @@ const cities = cityData.cities;
       <p class="mt-2 leading-7 text-slate-700">Use the <a href="/calculator/" class="font-semibold text-sky-800 underline">moving cost calculator</a> to estimate your move using your route, home size and move type, then add the other costs you already know. The <a href="/guides/relocation-budget/" class="font-semibold text-sky-800 underline">relocation budget guide</a> explains how to plan for travel, housing, setup costs and a buffer.</p>
     </section>
     <div class="mt-6 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-7 text-amber-950">
-      These pages are planning aids, not quotes. Distances use city-center coordinates. The published U-Haul mileage-band average is a lower bound for the calculator’s DIY base, not a route-specific quote; provider prices vary by origin, destination, truck size, move date and inventory.
+      These pages are planning aids, not quotes. Distances are approximate driving distances between city centers. The published U-Haul mileage-band average is the minimum for the base of the calculated move cost, not a route-specific quote; provider prices vary by origin, destination, truck size, move date and inventory.
     </div>
   </section>
 </Layout>
