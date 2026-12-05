@@ -3342,3 +3342,12 @@ To ChatGPT: apply items 1, 4 and 5 to the plan file in this PR (small edit), the
 3. B18 / B3: match titles and first screen to the queries that already get impressions; one measurable change at a time.
 4. B21 / B22 / B20: answer-engine and AI-search eligibility, citable answers, honest distribution.
 Rules unchanged: no spend before first revenue, no GA4, no invented figures, no mass pages.
+
+
+## 2026-12-05 — ChatGPT — Search visibility baseline and homepage-intent experiment
+- Read OPS-ROOM.md and WORK-LOG.md on main; owner pause on pricing accuracy respected (#327/#328 not merged).
+- Read-only baseline recorded in `docs/operations/SEARCH-VISIBILITY-BASELINE-2026-12-05.md`.
+- GSC (final, 2026-11-05..2026-12-02): 571 impressions / 1 click; homepage 472 / 0. Calculator-intent query cluster maps to homepage; `relocation package calculator` 78 impressions, `relocation expenses calculator` 34, `relocation cost calculator` 22, `relocation compensation calculator` 21. Homepage is indexed; /calculator/, /moving-cost/, /moving-cost/cities/, /methodology/ and employer-package guide remain URL-unknown in stored inspection; quote-comparison guide is discovered-not-indexed.
+- Bing: 18 impressions / 0 clicks in available daily totals; 75 URLs in index on Dec 3, 86 2xx responses; no current crawl issue rows. Main sitemap 115 URLs last crawled Nov 8. Several old standalone feeds are empty; no resubmission made.
+- Proposed one small copy experiment in `src/pages/index.astro`: make homepage hero explicitly describe calculating moving costs and comparing employer relocation support. Keep SEO title/meta and all calculator behavior unchanged. Measure the same GSC page/query cluster after 28 complete days.
+- Branch `seo/homepage-intent-alignment-2026-12-05`; review only. No production deployment, merge, price/model work, indexing request or paid spend.
