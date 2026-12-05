@@ -1,12 +1,11 @@
-// Guards for the bedroom-based home-size vocabulary (B16) and the distance-band lookup of the
-// published full-service range (B15). The stored numeric size values never change:
+// Guards for the bedroom-based home-size vocabulary (B16). The stored numeric size values never change:
 // 1 = studio / 1 bedroom, 1.35 = 2 bedrooms, 1.8 = 3 bedrooms, 2.4 = 4+ bedrooms.
 
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { getFullServiceRange, HOME_SIZES } from "./calculator.js";
+import { HOME_SIZES } from "./calculator.js";
 import { PUBLISHED_PRICE_CHECKS } from "./published-price-comparison.js";
 
 function sourceFiles(dir) {
@@ -40,13 +39,8 @@ test("each published comparison example uses the calculator size that matches it
   }
 });
 
-test("the published range is found for every distance from 100 miles, including typed decimals", () => {
-  for (const distance of [100, 499, 499.5, 499.99, 500, 999.5, 1000, 1499.5, 1500, 1999.5, 2000, 2500.25, 30000]) {
-    for (const size of HOME_SIZES) {
-      assert.ok(getFullServiceRange(distance, size), `${distance} mi size ${size}`);
-    }
+test("the calculator never presents a single mover network's prices to visitors", () => {
+  for (const file of sourceFiles("src")) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /\bCMR\b|cmr-full-service|consumermovingreviews/i, `${file} still refers to the removed range`);
   }
-  assert.equal(getFullServiceRange(99.9, 1), null, "no extrapolation below 100 miles");
-  assert.equal(getFullServiceRange(499.5, 1).distanceBand, "100–499 miles");
-  assert.equal(getFullServiceRange(500, 1).distanceBand, "500–999 miles");
 });

@@ -191,12 +191,7 @@ const breadcrumbJsonLd = {
         </div>
         <div class="mt-6 border-t border-slate-800 pt-5 text-sm text-slate-400">Model planning band <strong id="range" class="text-white">$0–$0</strong></div>
         <p class="mt-2 text-xs leading-5 text-slate-500">A fixed {margin.label} band around the current planning model, not a market percentile or statistical confidence interval.</p>
-        <div id="publishedRangeBox" class="mt-5 rounded-xl border border-sky-900 bg-slate-900 p-4 text-sm" hidden>
-          <p class="font-semibold text-slate-200">Published full-service booked-price range</p>
-          <p id="publishedRange" class="mt-2 text-2xl font-bold text-white">$0–$0</p>
-          <p id="publishedRangeNote" class="mt-2 text-xs leading-5 text-slate-400"></p>
-        </div>
-        <p class="mt-3 text-xs leading-5 text-slate-500">Model planning band: fixed at {margin.label}, not a market percentile or statistical interval. Full-service moves also show a separate CMR booked-price range where available. Benchmark data reviewed {reviewDate}. <a class="font-semibold text-sky-300 underline" href="#trust-heading">Sources</a></p>
+        <p class="mt-3 text-xs leading-5 text-slate-500">Model planning band: fixed at {margin.label}, not a market percentile or statistical interval. Benchmark data reviewed {reviewDate}. <a class="font-semibold text-sky-300 underline" href="#trust-heading">Sources</a></p>
         <div id="cashBox" class="mt-5 space-y-2 rounded-xl border border-slate-800 bg-slate-900 p-4 text-sm" hidden>
           <div id="depositReserveRow" class="flex justify-between" hidden><span class="text-slate-400">Refundable deposit cash</span><strong id="depositReserveResult">$0</strong></div>
           <div id="livingReserveRow" class="flex justify-between" hidden><span class="text-slate-400">Living cash buffer</span><strong id="reserveResult">$0</strong></div>
@@ -257,7 +252,6 @@ const breadcrumbJsonLd = {
         <div class="flex justify-between"><dt class="text-slate-700">Contingency (10%)</dt><dd id="printContingency" class="font-semibold"></dd></div>
         <div class="flex justify-between border-t border-slate-300 pt-1 text-base"><dt class="font-bold">Current model estimate</dt><dd id="printTotal" class="font-bold"></dd></div>
         <div class="flex justify-between"><dt class="text-slate-700">Model planning band</dt><dd id="printRange" class="font-semibold"></dd></div>
-        <div id="printPublishedRangeRow" class="flex justify-between" hidden><dt class="text-slate-700">Published full-service range</dt><dd id="printPublishedRange" class="font-semibold"></dd></div>
         <div id="printEmployerRow" class="flex justify-between" hidden><dt class="text-slate-700">Covered by your employer</dt><dd id="printEmployer" class="font-semibold"></dd></div>
         <div id="printEmployerGapRow" class="flex justify-between" hidden><dt class="font-bold">Employer gap</dt><dd id="printEmployerGap" class="font-bold"></dd></div>
         <div id="printDepositReserveRow" class="flex justify-between" hidden><dt class="text-slate-700">Refundable deposit cash</dt><dd id="printDepositReserve" class="font-semibold"></dd></div>
@@ -265,7 +259,7 @@ const breadcrumbJsonLd = {
         <div id="printCashRow" class="flex justify-between" hidden><dt class="font-bold">Cash to have ready</dt><dd id="printCash" class="font-bold"></dd></div>
       </dl>
       <p class="mt-4 text-xs leading-5 text-slate-600">Planning estimate, not a quote. Distance is an approximate driving distance between state center points (a straight line where no road route was found) unless you entered your own miles. Costs left at $0 are left out of the total. Replace these assumptions with route-specific provider quotes.</p>
-      <p class="mt-2 text-xs leading-5 text-slate-600">The model band is fixed at {margin.label}. A separate CMR booked-price middle-half range is shown for full-service moves where a matching distance and size cell exists. Benchmark data reviewed {reviewDate}; U-Haul figures from {uhaulPeriod}. Sources: {methodologyUrl}</p>
+      <p class="mt-2 text-xs leading-5 text-slate-600">The model band is fixed at {margin.label}. Benchmark data reviewed {reviewDate}; U-Haul figures from {uhaulPeriod}. Sources: {methodologyUrl}</p>
     </section>
 
     <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" aria-labelledby="breakdown-heading">
@@ -315,7 +309,7 @@ const breadcrumbJsonLd = {
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Model planning band</dt>
-          <dd class="text-slate-600">A fixed ±20% band around the current planning model. It is not a market range or a statistically validated confidence interval. For full-service moves, the calculator separately displays CMR’s published middle-half booked-price range where a matching cell exists.</dd>
+          <dd class="text-slate-600">A fixed ±20% band around the current planning model. It is not a market range or a statistically validated confidence interval.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Published truck-rental average</dt>
@@ -338,7 +332,7 @@ const breadcrumbJsonLd = {
         </div>
         <div>
           <dt class="font-semibold text-slate-900">Model planning band</dt>
-          <dd class="text-slate-600">The model band is a fixed {margin.label} planning band, not a statistical margin of error. Full-service moves also show a separate CMR middle-half booked-price range by distance and shipment-size group; that is one mover network, not the whole market.</dd>
+          <dd class="text-slate-600">The model band is a fixed {margin.label} planning band, not a statistical margin of error.</dd>
         </div>
         <div>
           <dt class="font-semibold text-slate-900">What is assumed</dt>
@@ -376,7 +370,6 @@ const breadcrumbJsonLd = {
           <p class="text-sm font-semibold text-slate-500">Full-service movers</p>
           <p data-compare-total class="mt-2 text-3xl font-bold">$0</p>
           <p data-compare-range class="mt-1 text-xs text-slate-500">$0–$0</p>
-          <p data-compare-published-range class="mt-1 text-xs text-sky-700" hidden></p>
         </div>
       </div>
     </section>
@@ -389,34 +382,30 @@ const breadcrumbJsonLd = {
           <p class="text-sm font-semibold text-slate-500">Studio / 1 bedroom</p>
           <p data-compare-total class="mt-2 text-3xl font-bold">$0</p>
           <p data-compare-range class="mt-1 text-xs text-slate-500">$0–$0</p>
-          <p data-compare-published-range class="mt-1 text-xs text-sky-700" hidden></p>
         </div>
         <div data-compare-size="1.35" data-selected="false" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm data-[selected=true]:border-sky-500 data-[selected=true]:ring-2 data-[selected=true]:ring-sky-200">
           <p class="text-sm font-semibold text-slate-500">2 bedrooms</p>
           <p data-compare-total class="mt-2 text-3xl font-bold">$0</p>
           <p data-compare-range class="mt-1 text-xs text-slate-500">$0–$0</p>
-          <p data-compare-published-range class="mt-1 text-xs text-sky-700" hidden></p>
         </div>
         <div data-compare-size="1.8" data-selected="false" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm data-[selected=true]:border-sky-500 data-[selected=true]:ring-2 data-[selected=true]:ring-sky-200">
           <p class="text-sm font-semibold text-slate-500">3 bedrooms</p>
           <p data-compare-total class="mt-2 text-3xl font-bold">$0</p>
           <p data-compare-range class="mt-1 text-xs text-slate-500">$0–$0</p>
-          <p data-compare-published-range class="mt-1 text-xs text-sky-700" hidden></p>
         </div>
         <div data-compare-size="2.4" data-selected="false" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm data-[selected=true]:border-sky-500 data-[selected=true]:ring-2 data-[selected=true]:ring-sky-200">
           <p class="text-sm font-semibold text-slate-500">4+ bedrooms</p>
           <p data-compare-total class="mt-2 text-3xl font-bold">$0</p>
           <p data-compare-range class="mt-1 text-xs text-slate-500">$0–$0</p>
-          <p data-compare-published-range class="mt-1 text-xs text-sky-700" hidden></p>
         </div>
       </div>
-      <p class="mt-3 max-w-3xl text-xs leading-5 text-slate-500">The size labels now use bedroom and shipment-volume groups that match the CMR benchmark definitions. Existing share-link numeric values are preserved. DIY and rental-truck calculations still use the current planning model; the CMR published range applies only to full-service moves. See the <a class="font-semibold text-sky-700 underline" href="/methodology/">methodology</a>.</p>
+      <p class="mt-3 max-w-3xl text-xs leading-5 text-slate-500">Home sizes are approximate bedroom and shipment-volume groups. See the <a class="font-semibold text-sky-700 underline" href="/methodology/">methodology</a>.</p>
     </section>
 
     <div class="print:hidden"><PartnerOffers heading="Next: get real quotes" /></div>
 
     <div class="mt-10 rounded-2xl border border-amber-200 bg-amber-50 p-6 text-sm leading-7 text-amber-950">
-      <strong>About this estimate:</strong> the main point estimate still comes from a transparent planning model, not a live mover quote. For full-service moves, a separate CMR middle-half booked-price range is shown where a matching distance and shipment-size cell exists. CMR represents one mover network, not the whole market. Replace assumptions with written quotes for your exact inventory.
+      <strong>About this estimate:</strong> the main point estimate still comes from a transparent planning model, not a live mover quote. Relocation Cost is not a moving company and does not sell moves. Replace assumptions with written quotes for your exact inventory.
     </div>
 
     <section class="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8 print:hidden" aria-labelledby="methodology-heading">
