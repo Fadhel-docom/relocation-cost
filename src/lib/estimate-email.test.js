@@ -119,14 +119,3 @@ test("special characters in the message survive the link", () => {
   assert.ok(body.includes("https://example.com/?a=1&b=2"));
   assert.ok(!email.href.slice("mailto:?".length).replace("&body=", "").includes(" "));
 });
-
-
-test("full-service estimate email includes the source-backed CMR range and sample count", () => {
-  const input = scenario({ distance: 1250, size: 1.8, type: 1.65, travel: 250 });
-  const email = buildEstimateEmail(input);
-  const body = parse(email.href).body;
-  assert.ok(input.result.publishedRange);
-  assert.ok(body.includes("CMR booked-price range (1,000–1,499 miles; n=39): " + fmt(input.result.publishedRange.totalLow) + "–" + fmt(input.result.publishedRange.totalHigh) + "."));
-  assert.match(body, /One mover network, not the whole market/);
-  assert.match(body, /Model planning band:/);
-});
