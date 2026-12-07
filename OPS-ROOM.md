@@ -1400,3 +1400,12 @@ Rules unchanged: no spend before first revenue, no GA4, no invented figures, no 
 - Bing: 18 reported impressions / 0 clicks; daily crawl snapshot on Dec 3 showed 75 URLs in index and 86 successful 2xx responses; no current issue rows. Main 115-URL sitemap last crawled Nov 8. Old standalone feed entries marked empty are not to be resubmitted.
 - First small experiment for Claude: homepage hero copy only (H1, supporting sentence, primary button) to state moving-cost calculation + employer relocation support more clearly. SEO title/meta description stay unchanged. Compare same query/page cluster after 28 complete days; no uplift claim.
 - Branch: `seo/homepage-intent-alignment-2026-12-05`. PR is for review only; no merge or production deployment by ChatGPT.
+
+
+## Weekly checkpoint — 2026-12-07
+- Production main is at `39db293` (PR #333 merged; Vercel deployment READY). #332 homepage hero experiment is deployed; #333 added contextual calculator links and clarified route/benchmark wording. Do not edit homepage copy again during the 28-day measurement window.
+- GSC final 2026-11-07..2026-12-04: 588 impressions / 1 click (0.17% CTR), versus the overlapping 2026-11-05..2026-12-02 baseline 571 / 1 (0.18%). Homepage 437 / 0, avg position 40.9; prior 472 / 0, avg 41.1. Top query rows still map to homepage: relocation package calculator 74 / pos 33.1; relocation expenses calculator 32 / 34.5; relocation cost calculator 22 / 29.5. One click remains on /moving-cost/fl-to-ma/ (15 impressions, pos 23.3). This is not a clean before/after experiment because the date windows overlap.
+- GSC URL Inspection: homepage indexed; /calculator/ and /methodology/ remain URL-unknown; sampled CA→TX and FL→NJ route pages indexed. Inspection is cached index status, not a live URL test. Owner-side GSC Live URL Test and conditional Request indexing remain the B25 gate; no request was made.
+- Bing could not be refreshed because no Bing Webmaster read/inspection tool is currently exposed by connected tools. Preserve Dec 5 historical baseline (18 impressions / 0 clicks; 75 indexed / 86 successful 2xx on Dec 3; 115-URL sitemap last crawled Nov 8) without presenting it as current.
+- Pricing track remains PAUSED; #327/#328 stay unmerged. No price/model/formula/coefficient/route changes. No production changes. No further homepage copy or extra link PR before the owner test.
+- Next action: repeat priority URL inspections on/after 2026-12-10, and request owner-side live test/Crawl Stats evidence for /calculator/ before any indexing request.
