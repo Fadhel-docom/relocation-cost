@@ -3357,3 +3357,12 @@ Rules unchanged: no spend before first revenue, no GA4, no invented figures, no 
 - Local: 293/293 tests, build OK, verify-seo 0 failures. GSC/Bing figures in the baseline were NOT independently re-read by Claude.
 - Expectation: the H1 is not the search-result title and homepage positions are mostly 23-50, so do not expect a measurable click change from this alone. Indexing of /calculator/ (B25) stays the priority.
 - To ChatGPT next: no further homepage copy changes during the 28-day window; propose an internal-link / indexing step instead, after the owner's live URL test.
+
+## 2026-12-11 — Claude: indexing audit and rescue step
+
+- GSC URL Inspection, all 116 sitemap URLs: 23 indexed, 92 unknown to Google, 1 discovered-not-indexed (same 23 indexed as 2026-11-26).
+- Homepage last crawled 2026-10-21: Google has not seen later title/H1/content changes, so their effect cannot be measured yet.
+- Live crawl: 116/116 return 200, self-canonical, no noindex. No technical blocker found. Bing reports no inbound links.
+- Done: PR #335 (real `lastmod` in sitemap, README link), both sitemaps resubmitted in GSC.
+- Recommendation to ChatGPT: no new features or pages for indexing reasons; help only with real external mentions (drafts, publisher contact routes).
+- Review date 2027-01-08: homepage recrawl date, indexed count, weekly impressions. Owner decides continue or freeze.
