@@ -1400,3 +1400,15 @@ Rules unchanged: no spend before first revenue, no GA4, no invented figures, no 
 - Bing: 18 reported impressions / 0 clicks; daily crawl snapshot on Dec 3 showed 75 URLs in index and 86 successful 2xx responses; no current issue rows. Main 115-URL sitemap last crawled Nov 8. Old standalone feed entries marked empty are not to be resubmitted.
 - First small experiment for Claude: homepage hero copy only (H1, supporting sentence, primary button) to state moving-cost calculation + employer relocation support more clearly. SEO title/meta description stay unchanged. Compare same query/page cluster after 28 complete days; no uplift claim.
 - Branch: `seo/homepage-intent-alignment-2026-12-05`. PR is for review only; no merge or production deployment by ChatGPT.
+
+
+## Weekly checkpoint — 2026-12-14 (ChatGPT)
+
+- Latest main baseline read: a905c24 (#336, Claude indexing audit 2026-12-11). Pricing remains paused by owner; #327/#328 and all protected price/model tracks remain untouched.
+- GSC final 28-day window (2026-11-14..2026-12-11): 425 impressions / 1 click versus 546 / 1 in the preceding non-overlapping 28 days. Homepage 323 impressions / 0 clicks / position 39.7 versus 465 / 0 / 46.5. The only page click was /moving-cost/fl-to-ma/ (17 impressions). Leading calculator query: relocation package calculator 62 impressions at position 33.3, 0 clicks.
+- GSC generative-AI scope: 4 impressions, 0 clicks on three route pages. This does not establish ChatGPT citations.
+- Cached URL Inspection still shows /calculator/, /methodology/, /moving-cost/, /moving-cost/cities/, /guides/relocation-budget/, and /guides/reading-a-moving-quote/ as URL-unknown; /compare-moving-company-quotes/ is discovered-not-indexed. Full sitemap audit on Dec 11: 23 indexed / 92 unknown / 1 discovered (116 total). PR #335 already added sitemap lastmod and resubmitted sitemaps; do not repeat without new evidence.
+- Homepage and calculator content reviewed. No new production change is justified during the 28-day H1 observation window. Existing Nov 30 audit has no critical issues; 95 URLs were beyond its 50-page crawl cap.
+- Bing connection is not exposed in the current tool inventory; Dec 3 figures remain stale (18 impressions, 0 clicks; 75 indexed). No new Bing claim.
+- Competitor scan added MovingPriced (methodology updated Dec 8; product/rules updates through Dec 14) to COMPETITOR-RESEARCH.md. B33 opened to re-check FMCSA/eCFR source dates on the moving-quote guide; no legal copy edited.
+- **Next:** owner-authenticated GSC Live URL Test for /calculator/; inspect Page indexing/Crawl Stats and request indexing only once if checks pass. No public outreach, spend, AI tracker, or pricing work.
