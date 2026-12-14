@@ -300,3 +300,19 @@ A source-date clarity issue is now visible: the methodology page still has a glo
 2. Keep B15 open. Haulest's review index and This Old House's quote/survey tables are possible external cross-checks only; their populations and statistics differ from CMR bookings. No data was collected, no CSV downloaded, and no coefficients or production values changed.
 
 Home Scan was also directly observed at https://haulest.com/estimator: it claims to produce an inventory, volume/weight range, box list and truck/crew size from room photos, but no launch/update date was visible. It is not classified as a new weekly change; it is additional evidence for existing backlog item B17, not a new build approval.
+
+
+## Weekly competitor review — 2026-12-14
+
+### MovingPriced — newly identified active competitor; material dated product updates
+- Primary pages reviewed: https://www.movingpriced.com/ and https://www.movingpriced.com/methodology/ (accessed 2026-12-14; methodology says last updated Dec 8, 2026).
+- Its homepage displays a live 2-bedroom / 1,000-mile worked comparison across rental truck, container and full-service options, with each figure labelled by source and scope. It decomposes a truck total into rental, fuel and lodging, while explicitly labelling the 500-mile/day pace as its own assumption and excluding loading labor. Container and full-service figures are presented as single published figures, not blended estimates.
+- Its methodology says it preserves public company price-page readings with source URL and read date; uses FMCSA/BLS for regulatory and wage context; compares sources only after matching home size, distance band and service level; and acknowledges that some ranges rely on one secondary publisher. It also has a public price log and source-specific dates. These are the competitor's stated methods, not independently audited evidence of accuracy.
+- Homepage's dated update list reports new tools Dec 12–13 (moving expense deduction, claim deadline, weight-ticket check, state pay comparison) and a Pennsylvania rules update Dec 14. Its Dec 3 correction log says 17 overlapping guides were merged and 12 state pages consolidated, showing active pruning as well as feature additions.
+- User-value implications: source-by-source dates, explicit separation of assumptions from published amounts, itemized trip-cost decomposition and regulatory utility are useful trust/decision patterns. Do not copy its content or assume its figures are accurate. Our calculator already lets users enter travel/fuel/lodging and itemized extras, but does not automatically calculate those components; no automated trip-cost feature is approved because B24 remains paused and inputs need validation.
+- New actionable gap: our live /guides/reading-a-moving-quote/ says FMCSA pages were last read 2026-10-18 and eCFR pages last verified 2026-10-19. Add B33 to re-check primary sources and update visible verification dates only after direct review. No legal statement is changed by this competitor scan.
+
+### Existing competitor watchlist check
+- moveBuddha's current calculator page still claims monthly collection of 1,000+ new pricing points and a mixed feed/API, direct quote and user-submitted data process; its methodology page remains dated Nov 4, 2026. These are self-published claims, not independently validated by this review: https://www.movebuddha.com/moving-cost-calculator/ and https://www.movebuddha.com/blog/moving-pricing-methodology/.
+- RelocateMath's methodology page is currently crawled with a recent update (search result indexed four days before this review) and describes truck fuel, mileage, lodging and toll components. It remains a competitor model, not a source for our coefficients: https://relocatemath.com/methodology/.
+- No competitor figures were imported; no prices, formulas, route data or production content were changed.
