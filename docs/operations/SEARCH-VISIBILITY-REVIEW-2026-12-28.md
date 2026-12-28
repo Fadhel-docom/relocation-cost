@@ -2,7 +2,7 @@
 
 ## Executive decision
 
-Read-only audit of the verified production property `https://relocation-cost-psi.vercel.app/`, current GSC and Bing data, live calculator/methodology content, the value-before-publishing law, backlog, competitor research and latest Claude handoff (2026-12-11). No production change is justified this week. Keep B25 as the single P0 task: authenticated Google Search Console Live URL Test for `/calculator/`, followed by one indexing request only if the live test passes.
+Read-only audit of the verified production property `https://relocation-cost-psi.vercel.app/`, current GSC and Bing data, live calculator/methodology content, the value-before-publishing law, backlog, competitor research and latest Claude handoff (2026-12-11). No production change is justified this week. Keep B25 as the active P0 indexing task: authenticated Google Search Console Live URL Test for `/calculator/`, followed by one indexing request only if the live test passes.
 
 ## Google Search Console
 
