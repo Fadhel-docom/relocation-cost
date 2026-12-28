@@ -60,7 +60,7 @@ Opportunity is documentation discipline, not imitation: keep our source periods,
 
 ## Actions, limits and next task
 
-- Inspected main branch, current open PR #337 and its branch divergence. #337 is 8 commits ahead and 2 behind main, has no submitted reviews, and is not safe to append to without syncing. This report is prepared on a fresh branch from current main instead.
+- Inspected main branch and open PR #337. It was 8 commits ahead and 2 behind main with no submitted reviews, so it was not safe to append to. After creating this current report on a fresh branch, closed #337 unmerged as superseded; PR #338 is the sole current review target.
 - No application code, metadata, sitemap, robots, routes, prices, equations, coefficients, analytics, indexing submissions or production settings changed.
 - No build/test was run because this PR is documentation-only. No production deployment is claimed.
 - Live URL Test, GSC Page indexing reason groups / Crawl Stats UI, and Bing's exact URL for the Dec 24 4xx remain unavailable from the connected APIs.
