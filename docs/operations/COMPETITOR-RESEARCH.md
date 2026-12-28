@@ -300,3 +300,17 @@ A source-date clarity issue is now visible: the methodology page still has a glo
 2. Keep B15 open. Haulest's review index and This Old House's quote/survey tables are possible external cross-checks only; their populations and statistics differ from CMR bookings. No data was collected, no CSV downloaded, and no coefficients or production values changed.
 
 Home Scan was also directly observed at https://haulest.com/estimator: it claims to produce an inventory, volume/weight range, box list and truck/crew size from room photos, but no launch/update date was visible. It is not classified as a new weekly change; it is additional evidence for existing backlog item B17, not a new build approval.
+
+
+## Weekly competitor refresh — 2026-12-28
+
+### MovingPriced — dated methodology and calculator hub updates
+- Directly reviewed https://www.movingpriced.com/methodology/ (page says last updated 2026-12-26) and https://www.movingpriced.com/calculators/ (page says updated 2026-12-27).
+- The methodology describes logging publicly visible company prices with source URLs and read dates, using FMCSA/BLS for regulatory and wage context, matching service/distance/size definitions before comparisons, and keeping a corrections log. It names its sources and explicitly says its calculators cannot price an individual move. The hub claims 25 tools.
+- Evidence is limited to the competitor's own public descriptions; no accuracy, traffic, adoption or data quality was independently verified.
+- Relocation Cost implication: source-level dates and explicit assumptions are already part of our methodology, but our benchmark source vintage is older. Do not copy its price values or expand our tool count. B15/B16/B24 remain paused; no formula, price, data, or product change follows from this review.
+
+### moveBuddha — current calculator claim check
+- Current calculator page continues to claim monthly additions to a multi-source pricing dataset and live market signals: https://www.movebuddha.com/moving-cost-calculator/.
+- These are publisher claims, not independently audited. No newly dated December change was found in the checked page.
+- No action: preserve our independent planning-budget positioning and do not imply comparable live-market pricing.
